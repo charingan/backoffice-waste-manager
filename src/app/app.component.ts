@@ -28,7 +28,7 @@ export class AppComponent {
   ngOnInit() {
 
     const user = JSON.parse(sessionStorage.getItem('user') as string);
-    this.accountService.setCurrentUser(user);
+    this.accountService.setUser(user);
 
     if (user == null) return;
     

@@ -2,7 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { environment } from '../../environments/environment';
 import { BehaviorSubject, Observable, ReplaySubject } from 'rxjs';
-import { map } from 'rxjs/operators';
+import { map, tap } from 'rxjs/operators';
 
 @Injectable({
   providedIn: 'root'
@@ -15,32 +15,34 @@ export class AccountService
 
   constructor(private http: HttpClient) { }
 
-  private currentUserSource = new ReplaySubject<any | null>(1);
+  private currentUserSource = new BehaviorSubject<string | null>(this.getUser());
   currentUser$ = this.currentUserSource.asObservable();
 
-  login(model: any)
+  login(credentials: { username: string; password: string })
   {
-    return this.http.post(this.baseURL + "/" + this.controllerName + "/Login", model)
+    return this.http.post(this.baseURL + "/" + this.controllerName + "/Login", credentials)
       .pipe(
-        map((response: any) =>
+        tap((response: any) =>
           {
-            const user = response;
-
-            if (user)
-            {
-              sessionStorage.setItem('user', JSON.stringify(user));
-              this.currentUserSource.next(user);
-            }
+            this.setUser(response)
           }
         )
       );
   }
-  
-  setCurrentUser(user)
+
+  setUser(user:string): void
   {
+    sessionStorage.setItem('user', JSON.stringify(user));
     this.currentUserSource.next(user);
   }
-  logout()
+
+
+  getUser(): string | null {
+    return localStorage.getItem('user');
+  }
+  
+
+  logout(): void
   {
     sessionStorage.removeItem('user');
     this.currentUserSource.next(null);

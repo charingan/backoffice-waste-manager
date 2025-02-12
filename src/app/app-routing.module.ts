@@ -9,6 +9,10 @@ import { RegisterCitizenComponent } from './components/register-citizen/register
 import { ListCitizensComponent } from './components/list-citizens/list-citizens.component';
 import { ListDepositsComponent } from './components/list-deposits/list-deposits.component';
 import { VerifyCitizenComponent } from './components/verify-citizen/verify-citizen.component';
+import { UserTrackingComponent } from './components/user-tracking/user-tracking.component';
+import { AccountListComponent } from './components/account-management/account-list/account-list.component';
+import { AccountModificationComponent } from './components/account-management/account-modification/account-modification.component';
+import { AccountCreationComponent } from './components/account-management/account-creation/account-creation.component';
 
 const routes: Routes = [
   { path: '', redirectTo: 'login', pathMatch: 'full'},
@@ -16,10 +20,10 @@ const routes: Routes = [
 
   { path: 'dashboard', component: DashboardComponent, pathMatch: 'full', canActivate: [] },
   { path: 'measure-trash', component: MeasureTrashComponent, pathMatch: 'full', canActivate: [] },
-  { path: 'register-citizen', component: RegisterCitizenComponent, pathMatch: 'full', canActivate: [] },
-  { path: 'list-citizens', component: ListCitizensComponent, pathMatch: 'full', canActivate: [] },
-  { path: 'list-deposits', component: ListDepositsComponent, pathMatch: 'full', canActivate: [] },
-  { path: 'verify-citizen', component: VerifyCitizenComponent, pathMatch: 'full', canActivate: [] },
+  { path: 'users-tracking', component: UserTrackingComponent, pathMatch: 'full', canActivate: [] },
+  { path: 'account-list', component: AccountListComponent, pathMatch: 'full', canActivate: [] },
+  { path: 'account-modification', component: AccountModificationComponent, pathMatch: 'full', canActivate: [] },
+  { path: 'account-creation', component: AccountCreationComponent, pathMatch: 'full', canActivate: [] },
 ];
 
 @NgModule({

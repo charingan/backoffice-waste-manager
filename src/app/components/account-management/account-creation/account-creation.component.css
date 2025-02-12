@@ -1,0 +1,14 @@
+.register-area{
+    text-align: right;
+}
+
+
+.register-area button{
+    margin-left: 1rem;
+}
+
+.container form{
+    max-width: 60%;
+    margin: 0 auto;
+    margin-top: 3rem;
+}

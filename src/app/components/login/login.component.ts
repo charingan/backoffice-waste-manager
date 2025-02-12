@@ -46,23 +46,22 @@ export class LoginComponent implements OnInit
       this.isLoading = true;
 
       const loginRequest = {
-        phoneNumber: this.username,
+        username: this.username,
         password: this.password
       }
 
-      this.accountService.login(loginRequest).subscribe((data) =>
-      {
-        this.route.navigate(['/dashboard']).then(() =>
-        {
-          window.location.reload();
-        });
-      },
-        (error) =>
-        {
+      this.accountService.login(loginRequest).subscribe({
+        next: () => {
+          this.route.navigate(['/dashboard']).then(() =>
+            {
+              window.location.reload();
+            });
+        },
+        error: (error) => {
           this.isLoading = false;
-          this.notificationServ.notify(this.notificationServ.messages.error, "Nom d'utilisateur ou mot de passe incorrect", 'Erreur');
+          this.notificationServ.notify(this.notificationServ.messages.error, "Nom d'utilisateur ou mot de passe incorrect ", error);
         }
-      );
+      })
     }
     else
     {

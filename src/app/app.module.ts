@@ -21,6 +21,10 @@ import { ListCitizensComponent } from './components/list-citizens/list-citizens.
 import { ListDepositsComponent } from './components/list-deposits/list-deposits.component';
 import { NgOtpInputModule } from 'ng-otp-input';
 import { VerifyCitizenComponent } from './components/verify-citizen/verify-citizen.component';
+import { UserTrackingComponent } from './components/user-tracking/user-tracking.component';
+import { AccountListComponent } from './components/account-management/account-list/account-list.component';
+import { AccountCreationComponent } from './components/account-management/account-creation/account-creation.component';
+import { AccountModificationComponent } from './components/account-management/account-modification/account-modification.component';
 
 registerLocaleData(fr);
 
@@ -33,7 +37,11 @@ registerLocaleData(fr);
     RegisterCitizenComponent,
     ListCitizensComponent,
     ListDepositsComponent,
-    VerifyCitizenComponent
+    VerifyCitizenComponent,
+    UserTrackingComponent,
+    AccountListComponent,
+    AccountCreationComponent,
+    AccountModificationComponent,
   ],
   imports: [
     SharedModule,

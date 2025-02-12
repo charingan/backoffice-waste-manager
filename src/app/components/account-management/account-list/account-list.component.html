@@ -1,0 +1,35 @@
+<div class="container">
+    <nz-card>
+        <nz-page-header class="site-page-header" (nzBack)="cancel()" nzBackIcon nzTitle="Liste des comptes" nzSubtitle="">
+
+        </nz-page-header>
+        
+        <nz-divider></nz-divider>
+
+        <nz-table #basicTable [nzData]="listOfData">
+            <thead>
+              <tr>
+                <th>Nom complet</th>
+                <th>CIN</th>
+                <th>Numero de telephone</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (data of basicTable.data; track data) {
+                <tr>
+                  <td>{{ data.firstName + ' ' + data.lastName }}</td>
+                  <td>{{ data.cin }}</td>
+                  <td>{{ data.phoneNumber }}</td>
+                  <td>
+                    Action 一 {{ data.firstName + ' ' + data.lastName }}
+                    <nz-divider nzType="vertical"></nz-divider>
+                    <button nz-button nzType="text" (click)="editAgent(data.id)">Modifier</button>
+                    <button nz-button nzType="text" nzDanger>Supprimer</button>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </nz-table>
+    </nz-card>
+</div>

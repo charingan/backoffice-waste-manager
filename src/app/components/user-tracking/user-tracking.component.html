@@ -1,0 +1,95 @@
+<div class="container">
+    <nz-card>
+        <nz-page-header class="site-page-header" nzTitle="Liste des citoyens" nzSubtitle="">
+            <nz-page-header-extra>
+                <nz-space>
+                    <button nz-button nzType="primary" nz-dropdown nzTrigger="click" [nzDropdownMenu]="menu">
+                        <span nz-icon nzType="filter"></span>
+                        Filtre
+                        <span nz-icon nzType="down"></span>
+                    </button>
+                    <nz-dropdown-menu #menu="nzDropdownMenu">
+                        <ul nz-menu>
+                            <li nz-menu-item (click)="showModal()">Rechercher</li>
+                            <li nz-menu-item (click)="reset()">Réinitialiser</li>
+                        </ul>
+                    </nz-dropdown-menu>
+                </nz-space>
+            </nz-page-header-extra>
+        </nz-page-header>
+        <div class="regForm">
+            <form nz-form [formGroup]="filterForm">
+                <nz-modal nzWidth="800px" [(nzVisible)]="isVisibleMiddle" (nzOnCancel)="hideModal()" nzTitle="Rechercher dépôt"
+                    nzCentered>
+                    <ng-container *nzModalContent>
+
+
+                        <nz-form-item>
+                            <nz-form-label [nzSm]="6" [nzXs]="24" nzFor="cin">
+                                <span>CIN</span>
+                            </nz-form-label>
+                            <nz-form-control [nzSm]="14" [nzXs]="24" nzErrorTip="Veuillez saisir votre CIN">
+                                <input placeholder="Cin" nz-input id="cin" formControlName="CIN" />
+                            </nz-form-control>
+                        </nz-form-item>
+
+
+                        <nz-form-item>
+                            <nz-form-label [nzSm]="6" [nzXs]="24" nzFor="name">
+                                <span>Nom ou prénom</span>
+                            </nz-form-label>
+                            <nz-form-control [nzSm]="14" [nzXs]="24" nzErrorTip="Veuillez saisir votre nom et prenom">
+                                <input placeholder="Nom Complet" nz-input formControlName="fullName" />
+                            </nz-form-control>
+                        </nz-form-item>
+
+                        <nz-form-item>
+                            <nz-form-label [nzSm]="6" [nzXs]="24" nzFor="status">
+                                <span>Statut</span>
+                            </nz-form-label>
+                            <nz-radio-group formControlName="status">
+                                <label nz-radio-button [nzValue]="'active'">Actif</label>
+                                <label nz-radio-button [nzValue]="'inactive'">Inactif</label>
+                            </nz-radio-group>
+                        </nz-form-item>
+
+                    </ng-container>
+                    <div *nzModalFooter>
+                        <button nz-button nzType="default" (click)="hideModal()">Annuler</button>
+                        <button nz-button nzType="primary" (click)="search()">Rechercher</button>
+                    </div>
+                </nz-modal>
+
+            </form>
+        </div>
+        <nz-divider nzText="Resultat ({{total}})"></nz-divider>
+
+        <nz-table #articlesTable [nzData]="listOfData" nzShowSizeChanger nzShowPagination [nzFrontPagination]="false"
+            [nzLoading]="loading" [nzTotal]="total" [nzPageSize]="pageSize" [nzPageIndex]="pageIndex"
+            (nzQueryParams)="onQueryParamsChange($event)" [nzPageSizeOptions]="[5,10, 20, 30, 40]">
+            <thead>
+                <tr>
+                    <th nzAlign="center" nzWidth="auto">CIN</th>
+                    <th nzAlign="center" nzWidth="auto">Nom complet</th>
+                    <th nzAlign="center" nzWidth="auto">Status</th>
+                    <th nzAlign="center" nzWidth="auto">Nombre de dépôts</th>
+                    <th nzAlign="center" nzWidth="auto">Points accumulés</th>
+                    <th nzAlign="center" nzWidth="auto">Points consommés</th>
+                    <th nzAlign="center" nzWidth="auto">Solde actuel</th>
+                    <th nzAlign="center" nzWidth="auto">Historique des dépôts</th>
+                    <th nzAlign="center" nzWidth="auto">Historique des récompenses</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let data of articlesTable.data">
+                    <td nzAlign="center">{{ data.fullName }}</td>
+                    <td nzAlign="center">{{data.numTNB}}</td>
+                    <td nzAlign="center">{{ data.identityCard }}</td>
+                    <td nzAlign="center">{{ data.dateAcq | date: 'dd-MM-yyyy' }}</td>
+                    <td nzAlign="center">{{ data.titleLand }}</td>
+                    <td nzAlign="center">{{ data.landName }}</td>
+                </tr>
+            </tbody>
+        </nz-table>
+    </nz-card>
+</div>
