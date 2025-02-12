@@ -1,0 +1,32 @@
+.chart{
+    border: solid 1px rgb(231, 231, 231);
+    /* box-shadow: rgba(99, 99, 99, 0.2) 0px 2px 8px 0px; */
+}
+nz-spin nz-card:hover{
+    transition: 0.3s;
+    box-shadow: rgba(149, 157, 165, 0.2) 0px 8px 24px;
+}
+nz-spin nz-card{
+    transition: 0.3s;
+}
+.chart-loader{
+    height: 400px;
+    background-color: #e2e2e2;
+}
+
+.filterYear{
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    height: auto;
+}
+
+
+.selectFilter{
+    height: 3em;
+    margin-right: 1em;
+}
+
+.tooltip-color{
+    color: rgb(46, 124, 218);
+}

@@ -1,0 +1,45 @@
+<div class="container">
+  <nz-card>
+    <nz-page-header class="site-page-header" nzTitle="Nouveau citoyen" nzSubtitle=""></nz-page-header>
+    <form *ngIf="!isRegistered" nz-form [formGroup]="registrationForm" (ngSubmit)="submitForm()">
+      <nz-divider nzText="Information de citoyen"></nz-divider>
+
+      <nz-form-item>
+        <nz-form-label [nzSm]="6" [nzXs]="24" nzFor="phoneNumber">Numero de téléphone</nz-form-label>
+        <nz-form-control [nzSm]="7" [nzXs]="24" nzErrorTip="Saisir numéro de téléphone valide">
+          <nz-input-group [nzAddOnBefore]="addOnBeforeTemplate">
+            <ng-template #addOnBeforeTemplate>
+              <nz-select style="width: 80px" formControlName="phoneNumberPrefix" nzDisabled class="phone-select">
+                <nz-option nzLabel="+212" nzValue="+212"></nz-option>
+              </nz-select>
+            </ng-template>
+            <input class="phoneNumber" placeholder="Saisir numéro de téléphone" formControlName="phoneNumber"
+              id="phoneNumber" nz-input />
+          </nz-input-group>
+        </nz-form-control>
+      </nz-form-item>
+
+      <nz-form-item nz-row class="register-area">
+        <nz-form-control [nzSpan]="14" [nzOffset]="6">
+          <button nz-button nzType="primary" type="submit">
+            <span *ngIf="isRegistering" nz-icon [nzType]="'loading'"></span>
+            <span *ngIf="!isRegistering" nz-icon nzType="plus" nzTheme="outline"></span>Ajouter citoyen
+          </button>
+        </nz-form-control>
+      </nz-form-item>
+    </form>
+
+    <div *ngIf="isRegistered">
+      <nz-divider nzText="Validation de citoyen"></nz-divider>
+      <nz-form-item>
+        <nz-form-label [nzSm]="6" [nzXs]="24" nzFor="phoneNumber">Code de validation</nz-form-label>
+        <nz-form-control *ngIf="!isVerifying" [nzSm]="7" [nzXs]="24">
+          <ng-otp-input [formControl]="otpFormControl" [config]="otpConfig" (onInputChange)="onOtpChange($event)">
+          </ng-otp-input>
+        </nz-form-control>
+
+        <nz-spin *ngIf="isVerifying" nzSimple></nz-spin>
+      </nz-form-item>
+    </div>
+  </nz-card>
+</div>

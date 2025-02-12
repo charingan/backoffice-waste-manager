@@ -1,0 +1,90 @@
+<div class="app-layout" *ngIf="(accountService.currentUser$ | async)">
+  <div class="page-header">
+    <div class="row">
+      <div class="col-md-2">
+        <div class="logo">
+          <img
+            style="transform: scale(1.15)"
+            class="logo-img"
+            src="../assets/images/login-logo.jpg"
+            alt="logo"
+          />
+        </div>
+      </div>
+      <div class="col-md-10 d-flex justify-content-end align-items-center">
+        <nz-avatar
+          nzTooltipTitle="{{ userFullName }}"
+          nz-tooltip
+          nzTooltipPlacement="left"
+          [nzDropdownMenu]="menu"
+          nz-dropdown
+          nzTrigger="click"
+          nzText="{{ userFullNameAbbr }}"
+          style="
+            color: #1890ff;
+            background-color: #e6f7ff;
+            border: 1px solid;
+            margin-right: 15px;
+            cursor: pointer;
+          "
+          nzSize="large"
+          class="d-flex justify-content-center align-items-center"
+        >
+        </nz-avatar>
+
+        <nz-dropdown-menu #menu="nzDropdownMenu" nzPlacement="bottomRight">
+          <ul nz-menu id="header-user-menu">
+            <li nz-menu-item>
+              <span nz-icon nzType="user" class="mx-2"></span>Profile
+            </li>
+            <li nz-menu-item>
+              <span nz-icon nzType="question-circle" class="mx-2"></span>Aide
+            </li>
+            <li nz-menu-divider></li>
+            <li (click)="logout()" style="color: #b33232" nz-menu-item>
+              <span nz-icon nzType="poweroff" class="mx-2"></span
+              ><b>Déconnecter</b>
+            </li>
+          </ul>
+        </nz-dropdown-menu>
+      </div>
+    </div>
+  </div>
+
+  <ul
+    nz-menu
+    nzMode="inline"
+    style="
+      overflow: auto;
+      height: 100vh;
+      position: fixed;
+      left: 0;
+      top: 62px;
+      box-shadow: rgba(99, 99, 99, 0.2) 0px 2px 8px 0px;
+      border: none;
+    "
+  >
+    <li nz-menu-item [nzSelected]="isFilter()" routerLink="/verify-citizen">
+      <span nz-icon nzType="plus-square"></span>
+      <span>Mesurer</span>
+    </li>
+    <li nz-menu-item [nzSelected]="isFilter()" routerLink="/register-citizen">
+      <span nz-icon nzType="user"></span>
+      <span>Nouveau citoyen</span>
+    </li>
+    <li nz-menu-item [nzSelected]="isFilter()" routerLink="/list-deposits">
+      <span nz-icon nzType="product"></span>
+      <span>Dépôts</span>
+    </li>
+    <li nz-menu-item [nzSelected]="isFilter()" routerLink="/dashboard">
+      <span nz-icon nzType="area-chart"></span>
+      <span>Tableau de bord</span>
+    </li>
+    
+  </ul>
+</div>
+
+
+<nz-content [ngClass]="{'app-container': (accountService.currentUser$ | async) !== null}">
+  <router-outlet></router-outlet>
+</nz-content>

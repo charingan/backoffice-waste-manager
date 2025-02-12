@@ -1,0 +1,47 @@
+<div class="container">
+  <div class="login-container">
+    <div class="login-form">
+      <div class="login-form-container">
+        <div class="mb-4">
+          <h3>Bienvenue!</h3>
+          <p class="mb-4" style="color:rgb(170,170,170)">Veuillez entrer votre identifiant pour accéder à la plateforme Éco-Geste</p>
+        </div>
+        <form nz-form [formGroup]="loginForm" (ngSubmit)="submit()">
+          <nz-form-item style="width: 300px;">
+            <nz-form-control nzErrorTip="Veuillez entrer votre nom d'utilisateur">
+              <nz-input-group [nzPrefix]="prefixTemplateUser">
+                <input formControlName="username" type="text" nz-input placeholder="Nom d'utilisateur" />
+              </nz-input-group>
+            </nz-form-control>
+          </nz-form-item>
+          <ng-template #prefixTemplateUser><span nz-icon nzType="user"></span></ng-template>
+          <ng-template #prefixTemplatePass><span nz-icon nzType="lock" nzTheme="outline"></span></ng-template>
+          <ng-template #suffixTemplate>
+            <span nz-icon [nzType]="passwordVisible ? 'eye-invisible' : 'eye'"
+              (click)="passwordVisible = !passwordVisible"></span>
+          </ng-template>
+          <nz-form-item style="width: 300px;">
+            <nz-form-control nzErrorTip="Veuillez saisir votre mot de passe (Minimum 4 caractères)">
+              <nz-input-group [nzPrefix]="prefixTemplatePass" [nzSuffix]="suffixTemplate">
+                <input  formControlName="password" [type]="passwordVisible ? 'text' : 'password'"
+                  nz-input placeholder="Mot de passe" />
+              </nz-input-group>
+            </nz-form-control>
+          </nz-form-item>
+          <div class="loginBtn">
+            <button nz-button nzType="primary">
+              <span *ngIf="isLoading" nz-icon [nzType]="'loading'"></span>
+              <span *ngIf="!isLoading" nz-icon [nzType]="'login'"></span>Se connecter
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+    <div class="login-image">
+      <img src="../../../assets/images/login-logo.jpg" alt="Login Image">
+    </div>
+  </div>
+</div>
+
+<div class="login-footer">© COPYRIGHT {{currentYear | date : "yyyy"}} - Tous Droits Réservés - SDL Majal Berkane
+  </div>

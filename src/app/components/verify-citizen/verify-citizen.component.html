@@ -1,0 +1,74 @@
+<div class="container">
+    <nz-card>
+        <nz-page-header class="site-page-header" (nzBack)="cancel()" nzBackIcon nzTitle="Vérification"
+            nzSubtitle=""></nz-page-header>
+        <div class="regForm">
+            <form nz-form [formGroup]="verificationForm" (ngSubmit)="submitVerificationForm()">
+                <nz-divider nzText="Vérification de citoyen"></nz-divider>
+
+                <nz-form-item>
+
+                    <nz-form-label [nzSm]="6" [nzXs]="24" nzFor="nickname">
+                        <span>Validation par</span>
+                    </nz-form-label>
+                    <nz-radio-group class="d-flex align-items-center" [(ngModel)]="radioValue"
+                        formControlName="radiostatus" (ngModelChange)="updateValidation(radioValue)">
+                        <label nz-radio nzValue="0">Code QR</label>
+                        <label nz-radio nzValue="1">Numéro de téléphone</label>
+                    </nz-radio-group>
+                </nz-form-item>
+
+
+                <nz-form-item *ngIf="radioValue === '0'">
+                    <nz-form-label [nzSm]="6" [nzXs]="24" nzFor="nickname" nzRequired>
+                        <span>Code QR</span>
+                    </nz-form-label>
+                    <nz-form-control [nzSm]="7" [nzXs]="24" nzErrorTip="Champ obligatoire">
+                        <input placeholder="Code QR" nz-input
+                            formControlName="qrCode" />
+                    </nz-form-control>
+                </nz-form-item>
+
+                <nz-form-item *ngIf="radioValue === '1'">
+                    <nz-form-label [nzSm]="6" [nzXs]="24" nzFor="phoneNumber" nzRequired
+                      >Numero de téléphone</nz-form-label
+                    >
+                    <nz-form-control
+                      [nzSm]="7"
+                      [nzXs]="24"
+                      nzErrorTip="Saisir numéro de téléphone valide"
+                    >
+                      <nz-input-group [nzAddOnBefore]="addOnBeforeTemplate">
+                        <ng-template #addOnBeforeTemplate>
+                          <nz-select
+                            style="width: 80px"
+                            formControlName="phoneNumberPrefix"
+                            nzDisabled
+                            class="phone-select"
+                          >
+                            <nz-option nzLabel="+212" nzValue="+212"></nz-option>
+                          </nz-select>
+                        </ng-template>
+                        <input
+                          class="phoneNumber"
+                          placeholder="Saisir numéro de téléphone"
+                          formControlName="phoneNumber"
+                          id="phoneNumber"
+                          nz-input
+                        />
+                      </nz-input-group>
+                    </nz-form-control>
+                  </nz-form-item>
+
+                  <nz-form-item nz-row class="register-area">
+                    <nz-form-control [nzSpan]="14" [nzOffset]="6">
+                        <button nz-button nzType="primary" type="submit">
+                            <span *ngIf="isVerifying" nz-icon [nzType]="'loading'"></span>Verifier
+                        </button>
+                    </nz-form-control>
+                </nz-form-item>
+
+            </form>
+        </div>
+    </nz-card>
+</div>
