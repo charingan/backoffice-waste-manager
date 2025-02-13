@@ -63,7 +63,18 @@ export class AccountCreationComponent implements OnInit{
 
   submitForm()
   {
-    console.log(this.createAccountForm.value);
+   if(this.createAccountForm.valid)
+   {
+
+   }
+   else {
+    Object.values(this.createAccountForm.controls).forEach(control => {
+      if (control.invalid) {
+        control.markAsDirty();
+        control.updateValueAndValidity({ onlySelf: true });
+      }
+    })
+   }
   }
 
 }

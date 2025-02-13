@@ -1,1 +1,76 @@
-<p>account-modification works!</p>
+<div class="container">
+    <nz-card>
+        <nz-page-header class="site-page-header" (nzBack)="cancel()" nzBackIcon nzTitle="Modification d'un compte" nzSubtitle="">
+
+        </nz-page-header>
+
+        <nz-divider></nz-divider>
+
+
+        <form [formGroup]="modificationAccountForm" (ngSubmit)="editForm()">
+            <nz-form-item>
+                <nz-form-label [nzSm]="6" [nzXs]="24" nzRequired nzFor="firstName">Prénom</nz-form-label>
+                <nz-form-control [nzSm]="14" [nzXs]="24" nzErrorTip="Veuillez saisir votre Prénom">
+                  <input nz-input formControlName="firstName" id="firstName" placeholder="Enter votre prénom"/>
+                </nz-form-control>
+            </nz-form-item>
+
+            <nz-form-item>
+                <nz-form-label [nzSm]="6" [nzXs]="24" nzRequired nzFor="lastName">Nom</nz-form-label>
+                <nz-form-control [nzSm]="14" [nzXs]="24" nzErrorTip="Veuillez saisir votre Nom">
+                  <input nz-input formControlName="lastName" id="lastName" placeholder="Enter votre nom"/>
+                </nz-form-control>
+            </nz-form-item>
+
+            <nz-form-item>
+                <nz-form-label [nzSm]="6" [nzXs]="24" nzRequired nzFor="username">Nom d'utilisateur</nz-form-label>
+                <nz-form-control [nzSm]="14" [nzXs]="24" nzErrorTip="Veuillez saisir votre Nom d'utilisateur">
+                  <input nz-input formControlName="username" id="username" placeholder="Enter votre nom d'utilisateur"/>
+                </nz-form-control>
+            </nz-form-item>
+
+            <nz-form-item>
+                <nz-form-label [nzSm]="6" [nzXs]="24" nzFor="password" nzRequired>Mot de passe</nz-form-label>
+                <nz-form-control [nzSm]="14" [nzXs]="24" nzErrorTip="Veuillez saisir votre mot de passe">
+                  <input nz-input [disabled]="true" type="password" id="password" formControlName="password" placeholder="Enter votre mot de passe"/>
+                </nz-form-control>
+            </nz-form-item>
+
+            <nz-form-item>
+                <nz-form-label [nzSm]="6" [nzXs]="24" nzFor="confirmPassword" nzRequired>Confirm Password</nz-form-label>
+                <nz-form-control [nzSm]="14" [nzXs]="24" [nzErrorTip]="errorTpl">
+                    <nz-input-group [nzSuffix]="suffixTemplate">
+                        <input nz-input [type]="passwordVisible ? 'text' : 'password'" formControlName="confirmPassword" placeholder="Confirmé votre mot de passe" id="confirmPassword" />
+                        <ng-template #errorTpl let-control>
+                        @if (control.errors?.['required']) {
+                            Please confirm your password!
+                        }
+                        @if (control.errors?.['confirm']) {
+                            Two passwords that you enter is inconsistent!
+                        }
+                        </ng-template>
+                    </nz-input-group>
+                    <ng-template #suffixTemplate>
+                        <span
+                          nz-icon
+                          class="ant-input-password-icon"
+                          [nzType]="passwordVisible ? 'eye-invisible' : 'eye'"
+                          (click)="passwordVisible = !passwordVisible"
+                        ></span>
+                      </ng-template>
+                </nz-form-control>
+            </nz-form-item>
+
+
+            <nz-form-item nz-row class="register-area">
+                <nz-form-control [nzSpan]="14" [nzOffset]="6">
+                    <button nz-button nzType="default">Annuler</button>
+                    <button nz-button nzType="primary">Créer le compte</button>
+                </nz-form-control>
+            </nz-form-item>
+
+
+        </form>
+
+    </nz-card>
+</div>

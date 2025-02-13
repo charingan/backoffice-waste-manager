@@ -20,18 +20,23 @@ export class AgentService {
     return this.http.get<any>(this.baseURL + this.controllerName)
   }
 
+  getAgentById(id:any): Observable<any>
+  {
+    return this.http.get<any>(this.baseURL + this.controllerName , id)
+  }
+
   createAgent(agent:any): Observable<any>
   {
     return this.http.post<any>(this.baseURL + this.controllerName , agent)
   }
 
-  deleteAgent(agent:any): Observable<any>
+  deleteAgent(agentId:any): Observable<any>
   {
-    return this.http.delete<any>(this.baseURL + this.controllerName , agent)
+    return this.http.delete<any>(this.baseURL + this.controllerName , agentId)
   }
 
-  updateAgent(agent:any): Observable<any>
+  updateAgent(agentId:any): Observable<any>
   {
-    return this.http.put<any>(this.baseURL + this.controllerName , agent)
+    return this.http.put<any>(this.baseURL + this.controllerName , agentId)
   }
 }

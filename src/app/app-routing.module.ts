@@ -22,7 +22,7 @@ const routes: Routes = [
   { path: 'measure-trash', component: MeasureTrashComponent, pathMatch: 'full', canActivate: [] },
   { path: 'users-tracking', component: UserTrackingComponent, pathMatch: 'full', canActivate: [] },
   { path: 'account-list', component: AccountListComponent, pathMatch: 'full', canActivate: [] },
-  { path: 'account-modification', component: AccountModificationComponent, pathMatch: 'full', canActivate: [] },
+  { path: 'account-modification/:id', component: AccountModificationComponent, pathMatch: 'full', canActivate: [] },
   { path: 'account-creation', component: AccountCreationComponent, pathMatch: 'full', canActivate: [] },
 ];
 

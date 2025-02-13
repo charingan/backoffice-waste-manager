@@ -25,7 +25,7 @@
                     Action 一 {{ data.firstName + ' ' + data.lastName }}
                     <nz-divider nzType="vertical"></nz-divider>
                     <button nz-button nzType="text" (click)="editAgent(data.id)">Modifier</button>
-                    <button nz-button nzType="text" nzDanger>Supprimer</button>
+                    <button nz-button nzType="text" nzDanger (click)="deleteAgent(data.id)">Supprimer</button>
                   </td>
                 </tr>
               }

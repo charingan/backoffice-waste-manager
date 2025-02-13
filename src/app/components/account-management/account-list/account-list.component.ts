@@ -1,6 +1,9 @@
 import { Location } from '@angular/common';
 import { Component, inject, OnInit } from '@angular/core';
 import { AgentService } from '../../../services/agent.service';
+import { NzModalService } from 'ng-zorro-antd/modal';
+import { NzMessageService } from 'ng-zorro-antd/message';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-account-list',
@@ -18,6 +21,9 @@ export class AccountListComponent implements OnInit {
 
   private location = inject(Location)
   private agentService = inject(AgentService)
+  private modalService = inject(NzModalService)
+  private messageService = inject(NzMessageService)
+  private router = inject(Router)
 
   // going back to the previous page
   cancel()
@@ -40,7 +46,25 @@ export class AccountListComponent implements OnInit {
 
   editAgent(id:any)
   {
-    
+    this.router.navigate(['/account-modification' , id])
   }
 
+  deleteAgent(id:any)
+  {
+    this.modalService.confirm({
+      nzTitle: '<i>Do you Want to delete these items?</i>',
+      nzContent: '<b>Some descriptions</b>',
+      nzOnOk: () => {
+        this.agentService.deleteAgent(id).subscribe({
+          next: () => {
+            this.messageService.create('success' , `L'agent a été supprimé`)
+          },
+          error: (error) => {
+            this.messageService.create('error' , `L'agent n'est pas supprimé`)
+            console.log('there has been a problem : ',error);
+          }
+        })
+      }
+    });
+  }
 }
