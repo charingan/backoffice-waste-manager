@@ -9,7 +9,7 @@ import { Observable } from 'rxjs';
 export class AgentService {
 
   private baseURL = environment.baseURL;
-  private controllerName = "agent";
+  private controllerName = "Auth/";
 
   private http = inject(HttpClient)
 
@@ -27,7 +27,7 @@ export class AgentService {
 
   createAgent(agent:any): Observable<any>
   {
-    return this.http.post<any>(this.baseURL + this.controllerName , agent)
+    return this.http.post<any>(this.baseURL + '/' + this.controllerName + 'registerAgent'  , agent)
   }
 
   deleteAgent(agentId:any): Observable<any>

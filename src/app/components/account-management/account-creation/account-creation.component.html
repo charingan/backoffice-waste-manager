@@ -23,9 +23,27 @@
             </nz-form-item>
 
             <nz-form-item>
-                <nz-form-label [nzSm]="6" [nzXs]="24" nzRequired nzFor="username">Nom d'utilisateur</nz-form-label>
-                <nz-form-control [nzSm]="14" [nzXs]="24" nzErrorTip="Veuillez saisir votre Nom d'utilisateur">
-                  <input nz-input formControlName="username" id="username" placeholder="Enter votre nom d'utilisateur"/>
+                <nz-form-label [nzSm]="6" [nzXs]="24" nzRequired nzFor="identityCard">CIN</nz-form-label>
+                <nz-form-control [nzSm]="14" [nzXs]="24" nzErrorTip="Veuillez saisir votre Nom">
+                  <input nz-input formControlName="identityCard" id="identityCard" placeholder="Enter votre CIN"/>
+                </nz-form-control>
+            </nz-form-item>
+
+            <nz-form-item>
+                <nz-form-label [nzSm]="6" [nzXs]="24" nzRequired nzFor="phoneNumber">Numéro de téléphone</nz-form-label>
+                <nz-form-control
+                    [nzSm]="14"
+                    [nzXs]="24"
+                    nzErrorTip="Please input your phone number!"
+                    >
+                    <nz-input-group [nzAddOnBefore]="addOnBeforeTemplate">
+                        <ng-template #addOnBeforeTemplate>
+                        <nz-select [nzDisabled]="true" formControlName="phoneNumberPrefix" class="phone-select">
+                            <nz-option nzLabel="+212" nzValue="+212"></nz-option>
+                        </nz-select>
+                        </ng-template>
+                        <input formControlName="phoneNumber" id="'phoneNumber'" nz-input />
+                    </nz-input-group>
                 </nz-form-control>
             </nz-form-item>
 
@@ -37,7 +55,7 @@
             </nz-form-item>
 
             <nz-form-item>
-                <nz-form-label [nzSm]="6" [nzXs]="24" nzFor="confirmPassword" nzRequired>Confirm Password</nz-form-label>
+                <nz-form-label [nzSm]="6" [nzXs]="24" nzFor="confirmPassword" nzRequired>Confirmé mot de passe</nz-form-label>
                 <nz-form-control [nzSm]="14" [nzXs]="24" [nzErrorTip]="errorTpl">
                     <nz-input-group [nzSuffix]="suffixTemplate">
                         <input nz-input [type]="passwordVisible ? 'text' : 'password'" formControlName="confirmPassword" placeholder="Confirmé votre mot de passe" id="confirmPassword" />
@@ -64,7 +82,7 @@
 
             <nz-form-item nz-row class="register-area">
                 <nz-form-control [nzSpan]="14" [nzOffset]="6">
-                    <button nz-button nzType="default">Annuler</button>
+                    <button nz-button nzType="default" (click)="cancel()">Annuler</button>
                     <button nz-button nzType="primary">Créer le compte</button>
                 </nz-form-control>
             </nz-form-item>

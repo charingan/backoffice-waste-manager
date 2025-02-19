@@ -33,14 +33,14 @@ export class AccountListComponent implements OnInit {
 
   ngOnInit(): void {
 
-    this.agentService.getAgents().subscribe(
-      (data) => {
+    this.agentService.getAgents().subscribe({
+      next: (data) => {
         this.listOfData = data
       },
-      (error) => {
+      error: (error) => {
         console.log("Error has occured :",error);
       }
-    )
+    })
 
   }
 
