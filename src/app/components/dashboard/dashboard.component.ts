@@ -1,5 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { Chart } from 'angular-highcharts';
+import { TrashTypeService } from '../../services/trashType.service';
+import { ArticleService } from '../../services/transaction.service';
 
 @Component({
   selector: 'app-dashboard',
@@ -8,6 +10,14 @@ import { Chart } from 'angular-highcharts';
 })
 export class DashboardComponent
 {
+
+
+  private trashService = inject(TrashTypeService)
+  private transactionService = inject(ArticleService)
+
+  selectedTrashType:any
+  allTrashTypes:any[] = []
+  date:any
 
   totalTrashWeightByTypeColumnChart: any;
   totalTrashWeightByTypeColumnChartOptions: any;
@@ -20,13 +30,57 @@ export class DashboardComponent
   getNotValidTrashDepositsByType: any;
   loadingNotValidTrashDepositsByType = false;
 
+
+
   constructor() { }
 
   async ngOnInit(): Promise<void>
   {
+    
+    this.trashService.getAll().subscribe({
+      next: (response) => {
+        console.log(response);
+        this.allTrashTypes = response
+      },
+      error: (error) => {
+        console.log("Error: ",error);
+      }
+    })
+
     this.setupTotalTrashWeightByTypeColumnChart();
     this.setupNotValidTrashDepositsByTypePieChart();
   }
+
+  onChange(result: Date[]): void {
+    console.log('onChange: ', result);
+    console.log('DATE: ', this.date);
+  }
+
+
+  search()
+  {
+    const data = {
+      agentId : null,
+      citizenId : null,
+      trashTypeId : this.selectedTrashType,
+      startDate : this.date[0],
+      endDate : this.date[1],
+      pageIndex : 1,
+      pageSize : 10
+    }
+    this.transactionService.getFilteredTrasaction(data).subscribe({
+      next: (response) => {
+        console.log(response);
+        console.log("Works");
+      },
+      error: (error) => {
+        console.log('Error: ',error);
+      }
+    })
+  }
+
+
+
   async totalTrashWeightByType(): Promise<void>
   {
     try

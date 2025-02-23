@@ -30,3 +30,9 @@ nz-spin nz-card{
 .tooltip-color{
     color: rgb(46, 124, 218);
 }
+
+.filter{
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+}

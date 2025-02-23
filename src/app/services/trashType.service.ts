@@ -14,6 +14,6 @@ export class TrashTypeService {
   private controllerName = "TrashType/";
 
   getAll() {
-    return this.http.get<any>(this.baseURL + this.controllerName + "with-prices");
+    return this.http.get<any>(this.baseURL + '/' + this.controllerName + "with-prices");
   }
 }

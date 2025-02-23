@@ -20,4 +20,9 @@ export class ArticleService {
   post(data) {
     return this.http.post(this.baseURL + this.controllerName, data);
   }
+
+  getFilteredTrasaction(data:any): Observable<any>
+  {
+    return this.http.get<any>(this.baseURL + '/' + this.controllerName + 'filtered',data)
+  }
 }

@@ -3,7 +3,6 @@
         <nz-page-header class="site-page-header" nzTitle="Statistique de dépôt" nzSubtitle="">
         </nz-page-header>
 
-
         <div class="row my-4">
             <div style="background: #ECECEC; padding: 30px;">
                 <nz-row [nzGutter]="16">
@@ -19,8 +18,21 @@
                     </nz-card>
                   </nz-col>
                 </nz-row>
-              </div>
+            </div>
         </div>
+
+        
+        <nz-card>
+            <div class="filter">
+                <nz-select style="min-width: 250px;" nzShowSearch nzAllowClear nzPlaceHolder="Selectione le type de dechet" [(ngModel)]="selectedTrashType">
+                    @for (item of allTrashTypes; track $index) {
+                        <nz-option [nzLabel]="item.name" [nzValue]="item.id"></nz-option>
+                    }
+                </nz-select>
+                <nz-range-picker [(ngModel)]="date" (ngModelChange)="onChange($event)"></nz-range-picker>
+                <button nz-button nzType="primary" (click)="search()"><span nz-icon [nzType]="'search'"></span> Recherché</button>
+            </div>
+        </nz-card>
 
         <div class="row my-4">
             <div class="col-md-12">
