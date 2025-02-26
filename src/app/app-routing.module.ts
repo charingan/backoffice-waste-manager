@@ -13,6 +13,8 @@ import { UserTrackingComponent } from './components/user-tracking/user-tracking.
 import { AccountListComponent } from './components/account-management/account-list/account-list.component';
 import { AccountModificationComponent } from './components/account-management/account-modification/account-modification.component';
 import { AccountCreationComponent } from './components/account-management/account-creation/account-creation.component';
+import { CategoryListComponent } from './components/trash-category/category-list/category-list.component';
+import { TrashTypeListComponent } from './components/trash-type/trash-type-list/trash-type-list.component';
 
 const routes: Routes = [
   { path: '', redirectTo: 'login', pathMatch: 'full'},
@@ -24,6 +26,8 @@ const routes: Routes = [
   { path: 'account-list', component: AccountListComponent, pathMatch: 'full', canActivate: [] },
   { path: 'account-modification/:id', component: AccountModificationComponent, pathMatch: 'full', canActivate: [] },
   { path: 'account-creation', component: AccountCreationComponent, pathMatch: 'full', canActivate: [] },
+  { path: 'category-list', component: CategoryListComponent, pathMatch: 'full', canActivate: [] },
+  { path: 'trash-type-list', component: TrashTypeListComponent, pathMatch: 'full', canActivate: [] },
 ];
 
 @NgModule({

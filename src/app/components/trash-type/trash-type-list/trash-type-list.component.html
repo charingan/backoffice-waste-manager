@@ -1,0 +1,107 @@
+<div class="container">
+    <nz-card>
+        <nz-page-header class="site-page-header" (nzBack)="cancel()" nzBackIcon nzTitle="List des types de dechet" nzSubtitle="">
+
+        </nz-page-header>
+
+        <nz-divider></nz-divider>
+
+        <nz-table #basicTable [nzData]="listOfTrashTypes">
+            <thead>
+              <tr>
+                <th>Nom</th>
+                <th>Unit</th>
+                <th>Prix</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (data of basicTable.data; track data) {
+                <tr>
+                  <td>{{ data.name }}</td>
+                  <td>{{ data.unit }}</td>
+                  <td>
+                        <div class="time-line">
+                            <nz-timeline>
+                                @for (item of data.prices; track $index) {
+                                <nz-timeline-item>
+                                    <nz-tag nzColor="blue">
+                                        Point : {{item.point}} 
+                                        <nz-divider nzType="vertical"></nz-divider>
+                                        Value : {{item.value}} 
+                                    </nz-tag>
+                                    {{item.effectiveFrom | date}}
+                                </nz-timeline-item>
+                                }
+                            </nz-timeline>
+                        </div>
+                  </td>
+                  <td>
+                    <div class="action-btn">
+                        <button nz-button nzSize="large" nzType="dashed"><span nz-icon [nzType]="'edit'"></span></button>
+                        <button nz-button nzSize="large" nzType="primary" nzDanger><span nz-icon [nzType]="'close'"></span></button>
+                    </div>
+                  </td>
+                </tr>
+              }
+            </tbody>
+            <tfoot nzSummary>
+                <tr>
+                  <td>
+                    <button nz-button nzType="default" (click)="showModal()"><span nz-icon [nzType]="'plus'"></span>Nouveau type de dechet</button>
+                  </td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                </tr>
+              </tfoot>
+        </nz-table>
+    </nz-card>
+</div>
+
+
+<nz-modal
+      nzDraggable
+      nzWidth="700px"
+      nzCentered
+      [(nzVisible)]="isVisible"
+      nzTitle="Création d'un type de dechet"
+      (nzOnCancel)="handleCancel()"
+      (nzOnOk)="handleOk()"
+      [nzOkText]="'Créer'"
+    >
+      <ng-container *nzModalContent>
+        <form nz-form [formGroup]="trashTypeForm">
+            <nz-form-item nzLayout="vertical">
+                <nz-form-label [nzSpan]="7">Nom de type du dechet</nz-form-label>
+                <nz-form-control [nzSpan]="24" nzErrorTip="Veuillez saisir le nom de type du dechet">
+                  <input formControlName="name" nz-input placeholder="Entrez le nom de type du dechet" />
+                </nz-form-control>
+            </nz-form-item>
+
+            <nz-form-item nzLayout="vertical">
+                <nz-form-label [nzSpan]="7">Unit</nz-form-label>
+                <nz-form-control [nzSpan]="24" nzErrorTip="Veuillez saisir l'unit du dechet">
+                    <nz-select nzShowSearch nzAllowClear formControlName="unit" nzPlaceHolder="Selectioné l'unit du dechet">
+                        @for (item of units; track $index) {
+                            <nz-option [nzLabel]="item" [nzValue]="item"></nz-option>
+                        }
+                    </nz-select>
+                </nz-form-control>
+            </nz-form-item>
+
+            <nz-form-item nzLayout="vertical">
+                <nz-form-label [nzSpan]="7">Nom de catégorie</nz-form-label>
+                <nz-form-control [nzSpan]="24" nzErrorTip="Veuillez saisir la catégorie">
+                    <nz-select nzShowSearch nzAllowClear formControlName="trashCategory" nzPlaceHolder="Selectioné une catégorie">
+                        @for (item of categories; track $index) {
+                            <nz-option [nzLabel]="item.name" [nzValue]="item.id"></nz-option>
+                        }
+                    </nz-select>
+                </nz-form-control>
+            </nz-form-item>
+        </form>
+      </ng-container>
+</nz-modal>
+
+

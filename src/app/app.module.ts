@@ -25,6 +25,8 @@ import { UserTrackingComponent } from './components/user-tracking/user-tracking.
 import { AccountListComponent } from './components/account-management/account-list/account-list.component';
 import { AccountCreationComponent } from './components/account-management/account-creation/account-creation.component';
 import { AccountModificationComponent } from './components/account-management/account-modification/account-modification.component';
+import { CategoryListComponent } from './components/trash-category/category-list/category-list.component';
+import { TrashTypeListComponent } from './components/trash-type/trash-type-list/trash-type-list.component';
 
 registerLocaleData(fr);
 
@@ -42,6 +44,8 @@ registerLocaleData(fr);
     AccountListComponent,
     AccountCreationComponent,
     AccountModificationComponent,
+    CategoryListComponent,
+    TrashTypeListComponent,
   ],
   imports: [
     SharedModule,

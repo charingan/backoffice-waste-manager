@@ -16,4 +16,9 @@ export class TrashTypeService {
   getAll() {
     return this.http.get<any>(this.baseURL + '/' + this.controllerName + "with-prices");
   }
+
+  postTrashType(trashType:any): Observable<any>
+  {
+    return this.http.post<any>(trashType , this.baseURL + '/' + this.controllerName)
+  }
 }

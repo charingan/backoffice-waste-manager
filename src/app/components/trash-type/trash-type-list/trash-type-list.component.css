@@ -1,0 +1,20 @@
+:host ::ng-deep tfoot.ant-table-summary {
+    background-color: #fafafa !important;
+}
+
+
+:host ::ng-deep nz-timeline {
+    display: block !important;
+    margin: 0 auto !important;
+}
+
+
+.action-btn{
+    display: flex;
+    justify-content: start;
+    gap: 1rem;
+}
+
+.time-line{
+    transform: translate(0, 10%);
+}

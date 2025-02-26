@@ -1,0 +1,14 @@
+:host ::ng-deep tfoot.ant-table-summary {
+    background-color: #fafafa !important;
+}
+
+
+.action-btn{
+    display: flex;
+    justify-content: start;
+    gap: 1rem;
+}
+
+
+.action-btn {
+}
