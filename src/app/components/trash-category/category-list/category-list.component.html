@@ -6,7 +6,7 @@
 
         <nz-divider></nz-divider>
 
-        <nz-table #basicTable [nzData]="listOfCategories">
+        <nz-table #basicTable [nzData]="listOfCategories()">
             <thead>
               <tr>
                 <th>Nom</th>
@@ -20,15 +20,14 @@
                   <td>{{ data.name }}</td>
                   <td>
                     @for (trashType of data.trashTypes; track $index) {
-                        <nz-tag nzColor="volcano">{{ trashType.name }}</nz-tag>
-                        <!-- {{ trashType.name }} -->
+                        <nz-tag [nzColor]="getRandomColor()">{{ trashType.name }}</nz-tag>
                         <nz-divider nzType="vertical"></nz-divider>
                     }
                   </td>
                   <td>
                     <div class="action-btn">
                         <button nz-button nzSize="large" nzType="dashed"><span nz-icon [nzType]="'edit'"></span></button>
-                        <button nz-button nzSize="large" nzType="primary" nzDanger><span nz-icon [nzType]="'close'"></span></button>
+                        <button nz-button nzSize="large" nzType="dashed" nzDanger><span nz-icon [nzType]="'close'"></span></button>
                     </div>
                   </td>
                 </tr>

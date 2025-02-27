@@ -1,5 +1,5 @@
 import { Location } from '@angular/common';
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { TrashCategoryService } from '../../../services/trash-category.service';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { HttpHeaders } from '@angular/common/http';
@@ -11,8 +11,9 @@ import { HttpHeaders } from '@angular/common/http';
 })
 export class CategoryListComponent implements OnInit{
 
-  listOfCategories:any[] = []
+  listOfCategories =  signal<any[]>([])
   nameCategory:any
+  colors = ['magenta', 'red', 'volcano', 'orange', 'gold', 'lime', 'green', 'cyan', 'blue', 'geekblue', 'purple']
 
   categoryForm!:FormGroup
 
@@ -32,7 +33,7 @@ export class CategoryListComponent implements OnInit{
   ngOnInit(): void {
       this.categoryService.getCategories().subscribe({
         next: (response) => {
-          this.listOfCategories = response
+          this.listOfCategories.set(response)
         },
         error: (error) => {
           console.log("Error :",error);
@@ -43,6 +44,10 @@ export class CategoryListComponent implements OnInit{
   cancel()
   {
     this.location.back()
+  }
+
+  getRandomColor(): string {
+    return this.colors[Math.floor(Math.random() * this.colors.length)];
   }
 
 
@@ -59,7 +64,7 @@ export class CategoryListComponent implements OnInit{
 
       this.categoryService.postCategory(nameCategory).subscribe({
         next: (response) => {
-          console.log(response);
+          this.listOfCategories.update(categories => [...categories, response]);
           this.isVisible = false;
         },
         error: (error) => {

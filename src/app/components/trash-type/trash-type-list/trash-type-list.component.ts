@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { TrashTypeService } from '../../../services/trashType.service';
 import { Location } from '@angular/common';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
@@ -11,7 +11,7 @@ import { TrashCategoryService } from '../../../services/trash-category.service';
 })
 export class TrashTypeListComponent {
   trashTypeForm!:FormGroup
-  listOfTrashTypes:any[] = []
+  listOfTrashTypes = signal<any[]>([])
   units:any[] = ['unit' , 'kg']
   categories:any[] = []
 
@@ -42,7 +42,7 @@ export class TrashTypeListComponent {
   {
     this.trashTypeService.getAll().subscribe({
       next: (response) => {
-        this.listOfTrashTypes = response
+        this.listOfTrashTypes.set(response)
       },
       error: (error) => {
         console.log("Error :",error);
@@ -86,7 +86,7 @@ export class TrashTypeListComponent {
       console.log(trashType);
       this.trashTypeService.postTrashType(trashType).subscribe({
         next: (response) => {
-          console.log(response);
+          this.listOfTrashTypes.update(trashType => [...trashType,response])
           this.isVisible = false;
         },
         error: (error) => {
