@@ -27,6 +27,7 @@ import { AccountCreationComponent } from './components/account-management/accoun
 import { AccountModificationComponent } from './components/account-management/account-modification/account-modification.component';
 import { CategoryListComponent } from './components/trash-category/category-list/category-list.component';
 import { TrashTypeListComponent } from './components/trash-type/trash-type-list/trash-type-list.component';
+import { RewardListComponent } from './components/reward/reward-list/reward-list.component';
 
 registerLocaleData(fr);
 
@@ -46,6 +47,7 @@ registerLocaleData(fr);
     AccountModificationComponent,
     CategoryListComponent,
     TrashTypeListComponent,
+    RewardListComponent,
   ],
   imports: [
     SharedModule,
