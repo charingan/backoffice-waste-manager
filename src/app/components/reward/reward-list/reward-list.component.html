@@ -1,6 +1,74 @@
 <div class="container">
     <nz-card>
-        <nz-page-header class="site-page-header" (nzBack)="cancel()" nzBackIcon nzTitle="List des récompense" nzSubtitle="">
+        <nz-page-header class="site-page-header" (nzBack)="cancel()" nzBackIcon nzTitle="Liste des récompenses" nzSubtitle="">
         </nz-page-header>
+
+        <div class="reward-container" *ngIf="isFetched">
+            <h1>Récompenses</h1>
+
+            <!-- Bon d'Achat Section -->
+            <nz-card nzTitle="Bons d'Achat" class="reward-card" *ngIf="receiptList" [nzExtra]="extraTemplateReceipt">
+                <nz-list [nzBordered]="false">
+                    @for (receipt of receiptList; track $index) {
+                        <nz-list-item>
+                            <nz-avatar [nzShape]="'square'" [nzSize]="64" [nzSrc]="'data:image/png;base64,' + receipt.image"></nz-avatar>
+                            <nz-list-item-meta [nzTitle]="receipt.name" nzDescription="Bon d'achat"></nz-list-item-meta>
+                            <nz-tag nzColor="green">{{ receipt.dirhams }} MAD</nz-tag>
+                            <nz-tag nzColor="blue">{{ receipt.pointsRequired }} Points</nz-tag>
+                        </nz-list-item>
+                    }
+                </nz-list>
+            </nz-card>
+            <ng-template #extraTemplateReceipt>
+                <button nz-button nzType="link" [nzSize]="'large'">
+                    <span nz-icon nzType="edit"></span>
+                </button>
+            </ng-template>
+
+            <!-- Products Section -->
+            <nz-card nzTitle="Produits" class="reward-card" *ngIf="productList" [nzExtra]="extraTemplateProduct">
+                <div *ngFor="let category of productList">
+                    <h3><nz-avatar [nzShape]="'square'" [nzSize]="64" *ngIf="category.image" [nzSrc]="'data:image/png;base64,' + category.image"></nz-avatar>{{ category.name   }} </h3>
+                    <nz-list [nzBordered]="false" class="mb-5">
+                        @for (service of category.services; track $index) {
+                            <nz-list-item>
+                                <nz-avatar *ngIf="service.image" [nzSrc]="'data:image/png;base64,' + service.image"></nz-avatar>
+                                <nz-list-item-meta [nzTitle]="service.name"></nz-list-item-meta>
+                                <nz-tag nzColor="blue">{{ service.pointsRequired }} Points</nz-tag>
+                                <nz-tag *ngIf="service.dirhams" nzColor="green">{{ service.dirhams }} MAD</nz-tag>
+                            </nz-list-item>
+                        }
+                    </nz-list>
+                </div>
+            </nz-card>
+            <ng-template #extraTemplateProduct>
+                <button nz-button nzType="link" [nzSize]="'large'">
+                    <span nz-icon nzType="edit"></span>
+                </button>
+            </ng-template>
+
+            <!-- Service Access Section -->
+            <nz-card nzTitle="Accès aux Services" class="reward-card" *ngIf="serviceList" [nzExtra]="extraTemplateService">
+                <nz-list [nzBordered]="false">
+                    @for (service of serviceList; track $index) {
+                        <nz-list-item>
+                            <nz-avatar [nzShape]="'square'" [nzSize]="64" *ngIf="service.image" [nzSrc]="'data:image/png;base64,' + service.image"></nz-avatar>
+                            <nz-list-item-meta [nzTitle]="service.name"></nz-list-item-meta>
+                            <nz-tag nzColor="blue" style="min-width: 100px;text-align: center;">{{ service.pointsRequired }} Points</nz-tag>
+                        </nz-list-item>
+                    }
+                </nz-list>
+            </nz-card>
+            <ng-template #extraTemplateService>
+                <button nz-button nzType="link" [nzSize]="'large'">
+                    <span nz-icon nzType="edit"></span>
+                </button>
+            </ng-template>
+        </div>
+
+        <!-- Show loading if data is not yet loaded -->
+        <div *ngIf="!isFetched" class="loading-container">
+            <nz-spin nzTip="Chargement des récompenses..."></nz-spin>
+        </div>
     </nz-card>
 </div>
