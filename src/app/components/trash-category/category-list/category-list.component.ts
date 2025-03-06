@@ -1,5 +1,5 @@
 import { Location } from '@angular/common';
-import { Component, computed, inject, OnInit, signal } from '@angular/core';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, computed, inject, OnInit, signal } from '@angular/core';
 import { TrashCategoryService } from '../../../services/trash-category.service';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { HttpHeaders } from '@angular/common/http';
@@ -7,7 +7,8 @@ import { HttpHeaders } from '@angular/common/http';
 @Component({
   selector: 'app-category-list',
   templateUrl: './category-list.component.html',
-  styleUrl: './category-list.component.css'
+  styleUrl: './category-list.component.css',
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class CategoryListComponent implements OnInit{
 
@@ -41,13 +42,19 @@ export class CategoryListComponent implements OnInit{
       })
   }
 
+
   cancel()
   {
     this.location.back()
   }
 
   getRandomColor(): string {
-    return this.colors[Math.floor(Math.random() * this.colors.length)];
+    const randomNum = this.generateRandomNumber(0, this.colors.length - 1);
+    return this.colors[randomNum]
+  }
+
+  generateRandomNumber(min: number, max: number): number {
+    return Math.floor(Math.random() * (max - min + 1)) + min;
   }
 
 
@@ -60,11 +67,15 @@ export class CategoryListComponent implements OnInit{
   handleOk(): void {
     console.log(this.categoryForm.value);
     if (this.categoryForm.valid) {
-      const nameCategory = this.categoryForm.controls['name'].value
+
+
+      const nameCategory = {
+        name: this.categoryForm.controls['name'].value
+      }
 
       this.categoryService.postCategory(nameCategory).subscribe({
         next: (response) => {
-          this.listOfCategories.update(categories => [...categories, response]);
+          this.listOfCategories.update(categories => [...categories, nameCategory]);
           this.isVisible = false;
         },
         error: (error) => {

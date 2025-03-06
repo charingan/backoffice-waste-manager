@@ -20,7 +20,7 @@
                   <td>{{ data.name }}</td>
                   <td>
                     @for (trashType of data.trashTypes; track $index) {
-                        <nz-tag [nzColor]="getRandomColor()">{{ trashType.name }}</nz-tag>
+                        <nz-tag [nzColor]="getRandomColor() ">{{ trashType.name }}</nz-tag>
                         <nz-divider nzType="vertical"></nz-divider>
                     }
                   </td>

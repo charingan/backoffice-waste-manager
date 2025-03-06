@@ -80,13 +80,18 @@ export class TrashTypeListComponent {
     if (this.trashTypeForm.valid) {
       const trashType = {
         name : this.trashTypeForm.controls['name'].value,
-        unit : this.trashTypeForm.controls['unit'].value,
+        unit : Number.parseInt(this.trashTypeForm.controls['unit'].value),
         gatogoreId : this.trashTypeForm.controls['trashCategory'].value,
       }
       console.log(trashType);
       this.trashTypeService.postTrashType(trashType).subscribe({
         next: (response) => {
-          this.listOfTrashTypes.update(trashType => [...trashType,response])
+          const addedTrashType = {
+            name : this.trashTypeForm.controls['name'].value,
+            unit : Number.parseInt(this.trashTypeForm.controls['unit'].value) ==0 ? 'Kg' : 'Unit',
+            gatogoreId : this.trashTypeForm.controls['trashCategory'].value,
+          }
+          this.listOfTrashTypes.update(oldTrashType => [...oldTrashType,addedTrashType])
           this.isVisible = false;
         },
         error: (error) => {

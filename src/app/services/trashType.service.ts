@@ -19,6 +19,6 @@ export class TrashTypeService {
 
   postTrashType(trashType:any): Observable<any>
   {
-    return this.http.post<any>(trashType , this.baseURL + '/' + this.controllerName)
+    return this.http.post<any>(this.baseURL + '/' + this.controllerName, trashType)
   }
 }

@@ -83,9 +83,8 @@
                 <nz-form-label [nzSpan]="7">Unit</nz-form-label>
                 <nz-form-control [nzSpan]="24" nzErrorTip="Veuillez saisir l'unit du dechet">
                     <nz-select nzShowSearch nzAllowClear formControlName="unit" nzPlaceHolder="Selectioné l'unit du dechet">
-                        @for (item of units; track $index) {
-                            <nz-option [nzLabel]="item" [nzValue]="item"></nz-option>
-                        }
+                            <nz-option nzLabel="Kg" [nzValue]="0"></nz-option>
+                            <nz-option nzLabel="Unit" [nzValue]="1"></nz-option>
                     </nz-select>
                 </nz-form-control>
             </nz-form-item>

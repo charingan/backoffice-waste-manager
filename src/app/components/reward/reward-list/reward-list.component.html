@@ -20,20 +20,33 @@
                 </nz-list>
             </nz-card>
             <ng-template #extraTemplateReceipt>
-                <button nz-button nzType="link" [nzSize]="'large'">
+                <button nz-button nzType="default" [nzSize]="'large'">
                     <span nz-icon nzType="edit"></span>
+                </button>
+                <button style="margin-left: 1rem;" nz-button nzType="default" [nzSize]="'large'">
+                    <span nz-icon nzType="plus"></span>
                 </button>
             </ng-template>
 
             <!-- Products Section -->
             <nz-card nzTitle="Produits" class="reward-card" *ngIf="productList" [nzExtra]="extraTemplateProduct">
                 <div *ngFor="let category of productList">
-                    <h3><nz-avatar [nzShape]="'square'" [nzSize]="64" *ngIf="category.image" [nzSrc]="'data:image/png;base64,' + category.image"></nz-avatar>{{ category.name   }} </h3>
+                    <h3><nz-avatar [nzShape]="'square'" [nzSize]="64" *ngIf="category.image" [nzSrc]="'data:image/png;base64,' + category.image"></nz-avatar>{{ category.name }} </h3>
                     <nz-list [nzBordered]="false" class="mb-5">
                         @for (service of category.services; track $index) {
                             <nz-list-item>
-                                <nz-avatar *ngIf="service.image" [nzSrc]="'data:image/png;base64,' + service.image"></nz-avatar>
-                                <nz-list-item-meta [nzTitle]="service.name"></nz-list-item-meta>
+                                <!-- <nz-avatar *ngIf="service.image" [nzSrc]="'data:image/png;base64,' + service.image"></nz-avatar>
+                                <nz-list-item-meta [nzTitle]="service.name"></nz-list-item-meta> -->
+                                <nz-list-item-meta>
+                                    <nz-list-item-meta-avatar [nzSrc]="'data:image/png;base64,' + service.image"></nz-list-item-meta-avatar>
+                                    <nz-list-item-meta-title>
+                                      {{ service.name }}
+                                    </nz-list-item-meta-title>
+                                    <nz-list-item-meta-description>
+                                      Description
+                                    </nz-list-item-meta-description>
+                                </nz-list-item-meta>
+                                
                                 <nz-tag nzColor="blue">{{ service.pointsRequired }} Points</nz-tag>
                                 <nz-tag *ngIf="service.dirhams" nzColor="green">{{ service.dirhams }} MAD</nz-tag>
                             </nz-list-item>
@@ -42,8 +55,11 @@
                 </div>
             </nz-card>
             <ng-template #extraTemplateProduct>
-                <button nz-button nzType="link" [nzSize]="'large'">
+                <button nz-button nzType="default" [nzSize]="'large'">
                     <span nz-icon nzType="edit"></span>
+                </button>
+                <button style="margin-left: 1rem;" nz-button nzType="default" [nzSize]="'large'">
+                    <span nz-icon nzType="plus"></span>
                 </button>
             </ng-template>
 
@@ -52,23 +68,35 @@
                 <nz-list [nzBordered]="false">
                     @for (service of serviceList; track $index) {
                         <nz-list-item>
-                            <nz-avatar [nzShape]="'square'" [nzSize]="64" *ngIf="service.image" [nzSrc]="'data:image/png;base64,' + service.image"></nz-avatar>
-                            <nz-list-item-meta [nzTitle]="service.name"></nz-list-item-meta>
+                            <!-- <nz-avatar [nzShape]="'square'" [nzSize]="64" *ngIf="service.image" [nzSrc]="'data:image/png;base64,' + service.image"></nz-avatar>
+                            <nz-list-item-meta [nzTitle]="service.name"></nz-list-item-meta> -->
+                            <nz-list-item-meta>
+                                <nz-list-item-meta-avatar [nzSrc]="'data:image/png;base64,' + service.image"></nz-list-item-meta-avatar>
+                                <nz-list-item-meta-title>
+                                  {{ service.name }}
+                                </nz-list-item-meta-title>
+                                <nz-list-item-meta-description>
+                                  Description
+                                </nz-list-item-meta-description>
+                            </nz-list-item-meta>
                             <nz-tag nzColor="blue" style="min-width: 100px;text-align: center;">{{ service.pointsRequired }} Points</nz-tag>
                         </nz-list-item>
                     }
                 </nz-list>
             </nz-card>
             <ng-template #extraTemplateService>
-                <button nz-button nzType="link" [nzSize]="'large'">
+                <button nz-button nzType="default" [nzSize]="'large'">
                     <span nz-icon nzType="edit"></span>
+                </button>
+                <button style="margin-left: 1rem;" nz-button nzType="default" [nzSize]="'large'">
+                    <span nz-icon nzType="plus"></span>
                 </button>
             </ng-template>
         </div>
 
-        <!-- Show loading if data is not yet loaded -->
-        <div *ngIf="!isFetched" class="loading-container">
-            <nz-spin nzTip="Chargement des récompenses..."></nz-spin>
+        <div *ngIf="!isFetched">
+            <nz-spin nzTip="Chargement des récompenses..." style="height: 80vh;">
+            </nz-spin>
         </div>
     </nz-card>
 </div>

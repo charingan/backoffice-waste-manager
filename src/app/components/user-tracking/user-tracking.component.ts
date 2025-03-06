@@ -1,8 +1,9 @@
-import { Component, ViewChild } from '@angular/core';
+import { Component, inject, ViewChild } from '@angular/core';
 import { FormBuilder, FormGroup } from '@angular/forms';
 import { NzTableComponent, NzTableQueryParams } from 'ng-zorro-antd/table';
 import { NotificationService } from '../../services/notification.service';
 import { Router } from '@angular/router';
+import { Location } from '@angular/common';
 
 @Component({
   selector: 'app-user-tracking',
@@ -16,6 +17,8 @@ export class UserTrackingComponent {
   total = 0;
   pagingParams = { fullName: null, identityCard: null, status: null, pageSize: this.pageSize, pageNumber: this.pageIndex };
   listOfData: any[] = [];
+
+  private location = inject(Location)
 
 
   filterForm!: FormGroup;
@@ -70,5 +73,10 @@ export class UserTrackingComponent {
     this.router.navigate(['/deposit/info', depositId]);
     // const token = this.generateToken(10);
     // this.router.navigate(['/tnb-article/info/', { details: { token: token } }]);
+  }
+
+  cancel()
+  {
+    this.location.back()
   }
 }

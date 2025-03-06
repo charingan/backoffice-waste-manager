@@ -1,9 +1,9 @@
 <div class="container">
     <nz-card>
-        <nz-page-header class="site-page-header" nzTitle="Liste des citoyens" nzSubtitle="">
+        <nz-page-header (nzBack)="cancel()" nzBackIcon class="site-page-header" nzTitle="Liste des citoyens" nzSubtitle="">
             <nz-page-header-extra>
                 <nz-space>
-                    <button nz-button nzType="primary" nz-dropdown nzTrigger="click" [nzDropdownMenu]="menu">
+                    <button nz-button nzType="default" nz-dropdown nzTrigger="click" [nzDropdownMenu]="menu">
                         <span nz-icon nzType="filter"></span>
                         Filtre
                         <span nz-icon nzType="down"></span>
