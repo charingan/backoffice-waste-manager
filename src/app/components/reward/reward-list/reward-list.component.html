@@ -11,10 +11,21 @@
                 <nz-list [nzBordered]="false">
                     @for (receipt of receiptList; track $index) {
                         <nz-list-item>
-                            <nz-avatar [nzShape]="'square'" [nzSize]="64" [nzSrc]="'data:image/png;base64,' + receipt.image"></nz-avatar>
-                            <nz-list-item-meta [nzTitle]="receipt.name" nzDescription="Bon d'achat"></nz-list-item-meta>
-                            <nz-tag nzColor="green">{{ receipt.dirhams }} MAD</nz-tag>
+                            <!-- <nz-avatar [nzShape]="'square'" [nzSize]="64" [nzSrc]="'data:image/png;base64,' + receipt.image"></nz-avatar>
+                            <nz-list-item-meta [nzTitle]="receipt.name" nzDescription="Bon d'achat"></nz-list-item-meta> -->
+
+                            <nz-list-item-meta>
+                                <nz-list-item-meta-avatar [nzSrc]="'data:image/png;base64,' + receipt.image"></nz-list-item-meta-avatar>
+                                <nz-list-item-meta-title>
+                                  {{ receipt.name }}
+                                </nz-list-item-meta-title>
+                                <nz-list-item-meta-description>
+                                    Bon d'achat
+                                </nz-list-item-meta-description>
+                            </nz-list-item-meta>
+                            
                             <nz-tag nzColor="blue">{{ receipt.pointsRequired }} Points</nz-tag>
+                            <nz-tag *ngIf="receipt.dirhams" nzColor="green">{{ receipt.dirhams }} MAD</nz-tag>
                         </nz-list-item>
                     }
                 </nz-list>

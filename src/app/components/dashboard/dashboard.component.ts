@@ -2,6 +2,8 @@ import { Component, inject } from '@angular/core';
 import { Chart } from 'angular-highcharts';
 import { TrashTypeService } from '../../services/trashType.service';
 import { ArticleService } from '../../services/transaction.service';
+import { filter } from 'rxjs';
+import { Location } from '@angular/common';
 
 @Component({
   selector: 'app-dashboard',
@@ -14,6 +16,7 @@ export class DashboardComponent
 
   private trashService = inject(TrashTypeService)
   private transactionService = inject(ArticleService)
+  private location = inject(Location)
 
   selectedTrashType:any
   allTrashTypes:any[] = []
@@ -51,6 +54,11 @@ export class DashboardComponent
     this.setupNotValidTrashDepositsByTypePieChart();
   }
 
+  cancel()
+  {
+    this.location.back()
+  }
+
   onChange(result: Date[]): void {
     console.log('onChange: ', result);
     console.log('DATE: ', this.date);
@@ -59,7 +67,7 @@ export class DashboardComponent
 
   search()
   {
-    const data = {
+    const filterData = {
       agentId : null,
       citizenId : null,
       trashTypeId : this.selectedTrashType,
@@ -68,13 +76,29 @@ export class DashboardComponent
       pageIndex : 1,
       pageSize : 10
     }
-    this.transactionService.getFilteredTrasaction(data).subscribe({
+    // filter
+    this.transactionService.getFilteredTrasaction(filterData).subscribe({
       next: (response) => {
         console.log(response);
-        console.log("Works");
+        console.log("Filter Works");
       },
       error: (error) => {
         console.log('Error: ',error);
+      }
+    })
+    const invalidData = {
+      agentId : null,
+      startDate : this.date[0],
+      endDate : this.date[1],
+    }
+    // invalid transactions
+    this.transactionService.getInvalidTransaction(invalidData).subscribe({
+      next: (response) => {
+        console.log(response);
+        console.log("Invalid Transaction Works");
+      },
+      error: (error) => {
+        console.log(error);
       }
     })
   }

@@ -25,4 +25,9 @@ export class ArticleService {
   {
     return this.http.get<any>(this.baseURL + '/' + this.controllerName + 'filtered',data)
   }
+
+  getInvalidTransaction(data:any):Observable<any>
+  {
+    return this.http.get<any>(this.baseURL + '/' + this.controllerName + 'invalid-transactions-count',data)
+  }
 }
