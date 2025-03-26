@@ -1,0 +1,74 @@
+<div class="container">
+    <nz-card>
+        <nz-page-header class="site-page-header" (nzBack)="cancel()" nzBackIcon nzTitle="List des kiosks" nzSubtitle="">
+
+        </nz-page-header>
+
+        <nz-divider></nz-divider>
+
+        <nz-table #basicTable [nzData]="listOfKiosks()">
+            <thead>
+              <tr>
+                <th>Numéro de kiosk</th>
+                <th>Location</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (data of basicTable.data; track data) {
+                <tr>
+                  <td>{{ data.kioskNumber }}</td>
+                  <td>
+                    <nz-tag nzColor="blue">{{ data.location }}</nz-tag>
+                  </td>
+                  <td>
+                    <div class="action-btn">
+                        <button nz-button nzSize="large" nzType="dashed"><span nz-icon [nzType]="'edit'"></span></button>
+                        <button nz-button nzSize="large" nzType="dashed" nzDanger><span nz-icon [nzType]="'close'"></span></button>
+                    </div>
+                  </td>
+                </tr>
+              }
+            </tbody>
+            <tfoot nzSummary>
+                <tr>
+                  <td>
+                    <button nz-button nzType="default" (click)="showModal()"><span nz-icon [nzType]="'plus'"></span>Nouveau kiosk</button>
+                  </td>
+                  <td></td>
+                  <td></td>
+                </tr>
+              </tfoot>
+        </nz-table>
+
+    </nz-card>
+</div>
+
+
+
+<nz-modal
+      nzDraggable
+      nzCentered
+      [(nzVisible)]="isVisible"
+      nzTitle="Création d'une catégorie"
+      (nzOnCancel)="handleCancel()"
+      (nzOnOk)="handleOk()"
+      [nzOkText]="'Créer'"
+    >
+      <ng-container *nzModalContent>
+        <form nz-form [formGroup]="kioskForm">
+            <nz-form-item nzLayout="vertical">
+                <nz-form-label [nzSpan]="7">Numéro du kiosk</nz-form-label>
+                <nz-form-control [nzSpan]="24" nzErrorTip="Veuillez saisir le numero du kiosk">
+                  <nz-input-number formControlName="kioskNumber" nz-input placeholder="Entrez le numero" />
+                </nz-form-control>
+            </nz-form-item>
+            <nz-form-item nzLayout="vertical">
+                <nz-form-label [nzSpan]="7">Location</nz-form-label>
+                <nz-form-control [nzSpan]="24" nzErrorTip="Veuillez saisir la location du kiosk">
+                  <input formControlName="kioskLocation" nz-input placeholder="Entrez la location" />
+                </nz-form-control>
+            </nz-form-item>
+        </form>
+      </ng-container>
+</nz-modal>
