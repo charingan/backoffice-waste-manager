@@ -18,9 +18,9 @@ export class AccountService
   private currentUserSource = new BehaviorSubject<string | null>(this.getUser());
   currentUser$ = this.currentUserSource.asObservable();
 
-  login(credentials: { username: string; password: string })
+  login(credentials: { phoneNumber: string; password: string })
   {
-    return this.http.post(this.baseURL + "/" + this.controllerName + "/Login", credentials)
+    return this.http.post(this.baseURL + "/" + this.controllerName + "/login-agent", credentials)
       .pipe(
         tap((response: any) =>
           {

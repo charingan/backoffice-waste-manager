@@ -28,7 +28,7 @@
                             <nz-form-label [nzSm]="6" [nzXs]="24" nzFor="cin">
                                 <span>CIN</span>
                             </nz-form-label>
-                            <nz-form-control [nzSm]="14" [nzXs]="24" nzErrorTip="Veuillez saisir votre CIN">
+                            <nz-form-control [nzSm]="14" [nzXs]="24" nzErrorTip="Veuillez saisir le CIN">
                                 <input placeholder="Cin" nz-input id="cin" formControlName="CIN" />
                             </nz-form-control>
                         </nz-form-item>
@@ -38,7 +38,7 @@
                             <nz-form-label [nzSm]="6" [nzXs]="24" nzFor="name">
                                 <span>Nom ou prénom</span>
                             </nz-form-label>
-                            <nz-form-control [nzSm]="14" [nzXs]="24" nzErrorTip="Veuillez saisir votre nom et prenom">
+                            <nz-form-control [nzSm]="14" [nzXs]="24" nzErrorTip="Veuillez saisir le nom et prenom">
                                 <input placeholder="Nom Complet" nz-input formControlName="fullName" />
                             </nz-form-control>
                         </nz-form-item>
@@ -51,6 +51,17 @@
                                 <label nz-radio-button [nzValue]="'active'">Actif</label>
                                 <label nz-radio-button [nzValue]="'inactive'">Inactif</label>
                             </nz-radio-group>
+                        </nz-form-item>
+
+                        <nz-form-item>
+                            <nz-form-label [nzSm]="6" [nzXs]="24" nzFor="status">
+                                <span>Numero de telephone</span>
+                            </nz-form-label>
+                            <nz-form-control [nzSm]="14" [nzXs]="24" nzErrorTip="Veuillez saisir le numero de telephone">
+                                <nz-input-group nzAddOnBefore="+212">
+                                    <input type="text" nz-input formControlName="phoneNumber" />
+                                </nz-input-group>
+                            </nz-form-control>
                         </nz-form-item>
 
                     </ng-container>

@@ -1,5 +1,5 @@
 import { Component, inject, ViewChild } from '@angular/core';
-import { FormBuilder, FormGroup } from '@angular/forms';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { NzTableComponent, NzTableQueryParams } from 'ng-zorro-antd/table';
 import { NotificationService } from '../../services/notification.service';
 import { Router } from '@angular/router';
@@ -32,6 +32,7 @@ export class UserTrackingComponent {
       cin: [null],
       fullName: [null],
       status: [null],
+      phoneNumber: [null,[Validators.maxLength(9)]],
     });
   }
   async reset(): Promise<void>

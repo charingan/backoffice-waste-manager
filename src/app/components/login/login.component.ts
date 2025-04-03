@@ -20,9 +20,9 @@ export class LoginComponent implements OnInit
 
   constructor(private fb: FormBuilder, private accountService: AccountService, private route: Router, private notificationServ: NotificationService) { }
 
-  public get username()
+  public get phoneNumber()
   {
-    return this.loginForm.controls['username'].value
+    return this.loginForm.controls['phoneNumber'].value
   }
   public get password()
   {
@@ -35,8 +35,8 @@ export class LoginComponent implements OnInit
   {
     this.accountService.logout();
     this.loginForm = this.fb.group({
-      username: [null, [Validators.required]],
-      password: [null, [Validators.required, Validators.minLength(4)]]
+      phoneNumber: ['0680547088', [Validators.required]],
+      password: ['string', [Validators.required, Validators.minLength(4)]]
     })
   }
   submit()
@@ -46,7 +46,7 @@ export class LoginComponent implements OnInit
       this.isLoading = true;
 
       const loginRequest = {
-        username: this.username,
+        phoneNumber: "+212" + this.phoneNumber.substring(1),
         password: this.password
       }
 

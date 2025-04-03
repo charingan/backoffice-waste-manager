@@ -79,6 +79,23 @@ export class DashboardComponent
     })
   }
 
+  // getCategories()
+  // {
+  //   const data = {
+  //     agentId : null,
+  //     startDate : this.date[0],
+  //     endDate : this.date[1],
+  //   }
+  //   this.transactionService.getTrashTypeCategoriesWithWeight().subscribe({
+  //     next: (response) => {
+  //       console.log(response);
+  //     },
+  //     error: (error) => {
+  //       console.log('Error : ',error);
+  //     }
+  //   })
+  // }
+
 
 
   async totalTrashWeightByType(): Promise<void>
