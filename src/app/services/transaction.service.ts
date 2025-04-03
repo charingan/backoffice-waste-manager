@@ -25,9 +25,4 @@ export class ArticleService {
   {
     return this.http.get<any>(this.baseURL + '/' + this.controllerName + 'filtered',data)
   }
-
-  getTrashTypeCategoriesWithWeight(): Observable<any> 
-  {
-    return this.http.get<any>(this.baseURL + '/' + this.controllerName + 'GetTrashTypeCategoriesWithWeight')
-  }
 }
