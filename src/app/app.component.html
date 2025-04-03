@@ -64,21 +64,25 @@
       border: none;
     "
   >
-    <li nz-menu-item [nzSelected]="isFilter()" routerLink="/verify-citizen">
-      <span nz-icon nzType="plus-square"></span>
-      <span>Mesurer</span>
-    </li>
-    <li nz-menu-item [nzSelected]="isFilter()" routerLink="/register-citizen">
-      <span nz-icon nzType="user"></span>
-      <span>Nouveau citoyen</span>
-    </li>
-    <li nz-menu-item [nzSelected]="isFilter()" routerLink="/list-deposits">
-      <span nz-icon nzType="product"></span>
-      <span>Dépôts</span>
-    </li>
     <li nz-menu-item [nzSelected]="isFilter()" routerLink="/dashboard">
-      <span nz-icon nzType="area-chart"></span>
-      <span>Tableau de bord</span>
+      <span nz-icon nzType="line-chart"></span>
+      <span>Dashboard</span>
+    </li>
+    <li nz-menu-item [nzSelected]="isFilter()" routerLink="/account-list">
+      <span nz-icon nzType="user"></span>
+      <span>List des agents</span>
+    </li>
+    <li nz-menu-item [nzSelected]="isFilter()" routerLink="/users-tracking">
+      <span nz-icon nzType="user-add"></span>
+      <span>List des citoyen</span>
+    </li>
+    <li nz-menu-item [nzSelected]="isFilter()" routerLink="/kiosks">
+      <span nz-icon nzType="bank"></span>
+      <span>List des kiosks</span>
+    </li>
+    <li nz-menu-item [nzSelected]="isFilter()" routerLink="/rewards">
+      <span nz-icon nzType="product"></span>
+      <span>List des recomponses</span>
     </li>
     
   </ul>

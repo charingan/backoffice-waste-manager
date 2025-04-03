@@ -28,21 +28,15 @@ export class AppComponent {
   ngOnInit() {
 
     const user = JSON.parse(sessionStorage.getItem('user') as string);
-    this.accountService.setUser(user);
-
+    
     if (user == null) return;
     
-    if (user.user.fullName) {
+    this.accountService.setUser(user);
 
-      const names = user.user.fullName.split(' ');
-      const firstNameInitial = names[0].charAt(0).toUpperCase();
-      const lastNameInitial = names.length > 1 ? names[names.length - 1].charAt(0).toUpperCase() : '';
-      this.userFullNameAbbr = firstNameInitial + lastNameInitial;
-      this.userFullName = user.user.fullName;
-    }
-    
-    const permissons = user.user.roles.split(',');
-    this.permissionsService.loadPermissions(permissons);
+    const firstNameInitial = user.firstName.charAt(0).toUpperCase();
+    const lastNameInitial = user.lastName.charAt(0).toUpperCase();
+    this.userFullNameAbbr = firstNameInitial + lastNameInitial;
+    this.userFullName = user.firstName + ' ' + user.lastName;
   }
 
   logout() {

@@ -2,6 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable, map } from 'rxjs';
 import { environment } from '../../environments/environment';
+import { DATE_PIPE_DEFAULT_OPTIONS } from '@angular/common';
 
 @Injectable({
   providedIn: 'root'
@@ -24,5 +25,10 @@ export class ArticleService {
   getFilteredTrasaction(data:any): Observable<any>
   {
     return this.http.get<any>(this.baseURL + '/' + this.controllerName + 'filtered',data)
+  }
+
+  getInvalidTransaction(data:any): Observable<any>
+  {
+    return this.http.get<any>(this.baseURL + '/' + this.controllerName + 'invalid-transaction-count',data)
   }
 }
