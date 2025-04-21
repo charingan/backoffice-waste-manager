@@ -30,6 +30,89 @@
                 </tr>
               }
             </tbody>
+            <tfoot nzSummary>
+              <tr>
+                <td>
+                  <button nz-button nzType="default" (click)="showModal()"><span nz-icon [nzType]="'plus'"></span>Nouveau agent</button>
+                </td>
+                <td></td>
+                <td></td>
+              </tr>
+            </tfoot>
           </nz-table>
     </nz-card>
 </div>
+
+
+<nz-modal
+      nzDraggable
+      nzCentered
+      [(nzVisible)]="isVisible"
+      nzTitle="Création d'une catégorie"
+      (nzOnCancel)="handleCancel()"
+      (nzOnOk)="handleOk()"
+      [nzOkText]="'Créer'"
+      nzWidth="800px"
+      [nzOkLoading]="isLoading"
+    >
+      <ng-container *nzModalContent>
+        <form nz-form [formGroup]="agentForm">
+            <nz-form-item nzLayout="vertical">
+                <nz-form-label [nzSpan]="7">Prénom</nz-form-label>
+                <nz-form-control [nzSpan]="24" nzErrorTip="Veuillez saisir votre prénom">
+                  <input formControlName="firstName" nz-input placeholder="Entrez votre prénom" />
+                </nz-form-control>
+            </nz-form-item>
+            <nz-form-item nzLayout="vertical">
+                <nz-form-label [nzSpan]="7">Nom</nz-form-label>
+                <nz-form-control [nzSpan]="24" nzErrorTip="Veuillez saisir votre nom">
+                  <input formControlName="lastName" nz-input placeholder="Entrez votre nom" />
+                </nz-form-control>
+            </nz-form-item>
+            <nz-form-item nzLayout="vertical">
+              <nz-form-label [nzSpan]="7">Numéro de telephone</nz-form-label>
+              <nz-form-control [nzSpan]="24" nzErrorTip="Veuillez saisir votre numéro de telephone">
+                <input formControlName="phoneNumber" nz-input placeholder="Entrez votre numéro de telephone" />
+              </nz-form-control>
+            </nz-form-item>
+            <nz-form-item nzLayout="vertical">
+              <nz-form-label [nzSpan]="7">CIN</nz-form-label>
+              <nz-form-control [nzSpan]="24" nzErrorTip="Veuillez saisir votre cin">
+                <input formControlName="identityCard" nz-input placeholder="Entrez votre cin" />
+              </nz-form-control>
+            </nz-form-item>
+            <nz-form-item nzLayout="vertical">
+              <nz-form-label [nzSpan]="7">Mot de passe</nz-form-label>
+              <nz-form-control [nzSpan]="24" nzErrorTip="Veuillez saisir votre mot de passe">
+                <nz-input-group [nzSuffix]="suffixTemplatePw">
+                  <input formControlName="password" [type]="passwordVisible ? 'text' : 'password'" nz-input placeholder="Entrez votre mot de passe" />
+                </nz-input-group>
+                <ng-template #suffixTemplatePw>
+                  <span nz-icon [nzType]="passwordVisible ? 'eye-invisible' : 'eye'"
+                    (click)="passwordVisible = !passwordVisible"></span>
+                </ng-template>
+              </nz-form-control>
+            </nz-form-item>
+            <nz-form-item nzLayout="vertical">
+              <nz-form-label [nzSpan]="7">Confirmation de mot de passe</nz-form-label>
+              <nz-form-control [nzSpan]="24" [nzErrorTip]="errorTpl">
+                <nz-input-group [nzSuffix]="suffixTemplateConfirmPw">
+                  <input formControlName="confirmPassword" nz-input [type]="confirmPasswordVisible ? 'text' : 'password'" placeholder="Confirmé votre mot de passe" />
+                </nz-input-group>
+                <ng-template #suffixTemplateConfirmPw>
+                  <span nz-icon [nzType]="confirmPasswordVisible ? 'eye-invisible' : 'eye'"
+                    (click)="confirmPasswordVisible = !confirmPasswordVisible"></span>
+                </ng-template>
+                <ng-template #errorTpl let-control>
+                  @if (control.errors?.['required']) {
+                    Veuillez confirmé votre mot de passe
+                  }
+                  @if (control.errors?.['confirm']) {
+                    Les deux mots de passe que vous entrez sont incohérents
+                  }
+                </ng-template>
+              </nz-form-control>
+            </nz-form-item>
+        </form>
+      </ng-container>
+</nz-modal>
