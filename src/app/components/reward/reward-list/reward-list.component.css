@@ -8,8 +8,9 @@
   }
   
   .reward-container h1 {
-    font-size: 1.5rem;
+    font-size: 2rem;
     text-align: center;
+    margin-bottom: 2rem;
   }
   
   .reward-card {
@@ -55,13 +56,21 @@
   nz-avatar {
     margin-right: 10px;
   }
-  
+
   /* Center loading spinner */
   .loading-container {
     display: flex;
     justify-content: center;
     align-items: center;
     height: 80vh;
+  }
+
+  ::ng-deep .reward-card .ant-card-head-title {
+    font-size: 1.5rem;
+  }
+
+  .reward-name{
+    font-size: 1.1rem;
   }
 
   

@@ -17,7 +17,7 @@
                             <nz-list-item-meta>
                                 <nz-list-item-meta-avatar [nzSrc]="'data:image/png;base64,' + receipt.image"></nz-list-item-meta-avatar>
                                 <nz-list-item-meta-title>
-                                  {{ receipt.name }}
+                                  <span class="reward-name">{{ receipt.name }}</span>
                                 </nz-list-item-meta-title>
                                 <nz-list-item-meta-description>
                                     Bon d'achat
@@ -42,7 +42,7 @@
             <!-- Products Section -->
             <nz-card nzTitle="Produits" class="reward-card" *ngIf="productList" [nzExtra]="extraTemplateProduct">
                 <div *ngFor="let category of productList">
-                    <h3><nz-avatar [nzShape]="'square'" [nzSize]="64" *ngIf="category.image" [nzSrc]="'data:image/png;base64,' + category.image"></nz-avatar>{{ category.name }} </h3>
+                    <h3><nz-avatar [nzShape]="'square'" [nzSize]="64" *ngIf="category.image" [nzSrc]="'data:image/png;base64,' + category.image"></nz-avatar><span class="reward-name">{{ category.name }}</span> </h3>
                     <nz-list [nzBordered]="false" class="mb-5">
                         @for (service of category.services; track $index) {
                             <nz-list-item>
@@ -51,7 +51,7 @@
                                 <nz-list-item-meta>
                                     <nz-list-item-meta-avatar [nzSrc]="'data:image/png;base64,' + service.image"></nz-list-item-meta-avatar>
                                     <nz-list-item-meta-title>
-                                      {{ service.name }}
+                                      <span class="reward-name">{{ service.name }}</span>
                                     </nz-list-item-meta-title>
                                     <nz-list-item-meta-description>
                                       Description
@@ -84,7 +84,7 @@
                             <nz-list-item-meta>
                                 <nz-list-item-meta-avatar [nzSrc]="'data:image/png;base64,' + service.image"></nz-list-item-meta-avatar>
                                 <nz-list-item-meta-title>
-                                  {{ service.name }}
+                                  <span class="reward-name">{{ service.name }}</span>
                                 </nz-list-item-meta-title>
                                 <nz-list-item-meta-description>
                                   Description
