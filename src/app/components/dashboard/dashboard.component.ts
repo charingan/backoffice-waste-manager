@@ -2,7 +2,7 @@ import { Component, inject } from '@angular/core';
 import { Chart } from 'angular-highcharts';
 import { TrashTypeService } from '../../services/trashType.service';
 import { ArticleService } from '../../services/transaction.service';
-import { filter } from 'rxjs';
+import { filter, firstValueFrom } from 'rxjs';
 import { Location } from '@angular/common';
 
 @Component({
@@ -20,7 +20,7 @@ export class DashboardComponent
 
   selectedTrashType:any
   allTrashTypes:any[] = []
-  date:any
+  date = [new Date(), new Date()];
 
   totalTrashWeightByTypeColumnChart: any;
   totalTrashWeightByTypeColumnChartOptions: any;
@@ -33,22 +33,41 @@ export class DashboardComponent
   getNotValidTrashDepositsByType: any;
   loadingNotValidTrashDepositsByType = false;
 
+  deposits:any
+
+
+  filterData = {
+    agentId : null,
+    startDate : new Date().toISOString(),
+    endDate : new Date().toISOString(),
+  }
+
+  invalidData = {
+    agentId : null,
+    startDate : new Date().toISOString(),
+    endDate : new Date().toISOString(),
+  }
+
 
 
   constructor() { }
 
   async ngOnInit(): Promise<void>
   {
-    
-    this.trashService.getAll().subscribe({
-      next: (response) => {
-        console.log(response);
-        this.allTrashTypes = response
-      },
-      error: (error) => {
-        console.log("Error: ",error);
-      }
-    })
+
+    this.getTotalTrashWeightByType = await firstValueFrom(
+        this.transactionService.getTransactionsWithTrashTypeCategoryWithWeight(this.filterData)
+    );
+
+    this.getNotValidTrashDepositsByType = await firstValueFrom(
+      this.transactionService.getInvalidTransaction(this.invalidData)
+    );
+
+    this.deposits = await firstValueFrom(
+      this.transactionService.getCountOfDeposits(this.filterData)
+    );
+  
+
 
     this.setupTotalTrashWeightByTypeColumnChart();
     this.setupNotValidTrashDepositsByTypePieChart();
@@ -65,36 +84,45 @@ export class DashboardComponent
   }
 
 
+
   search()
   {
-    const filterData = {
+    this.filterData = {
       agentId : null,
-      citizenId : null,
-      trashTypeId : this.selectedTrashType,
-      startDate : this.date[0],
-      endDate : this.date[1],
-      pageIndex : 1,
-      pageSize : 10
+      startDate : (this.date[0] as Date).toISOString(),
+      endDate : (this.date[1] as Date).toISOString(),
     }
+
+    this.transactionService.getCountOfDeposits(this.filterData).subscribe({
+      next : (response) => {
+        console.log(response);
+        
+        this.deposits =  response
+      },
+      error : (error) => {
+        console.log(error);
+      }
+    })
     // filter
-    this.transactionService.getFilteredTrasaction(filterData).subscribe({
+    this.transactionService.getTransactionsWithTrashTypeCategoryWithWeight(this.filterData).subscribe({
       next: (response) => {
         console.log(response);
+        this.getTotalTrashWeightByType = response
         console.log("Filter Works");
       },
       error: (error) => {
         console.log('Error: ',error);
       }
     })
-    const invalidData = {
+    this.invalidData = {
       agentId : null,
-      startDate : this.date[0],
-      endDate : this.date[1],
+      startDate : (this.date[0] as Date).toISOString(),
+      endDate : (this.date[1] as Date).toISOString(),
     }
     // invalid transactions
-    this.transactionService.getInvalidTransaction(invalidData).subscribe({
+    this.transactionService.getInvalidTransaction(this.invalidData).subscribe({
       next: (response) => {
-        console.log(response);
+        this.getNotValidTrashDepositsByType = response
         console.log("Invalid Transaction Works");
       },
       error: (error) => {
@@ -176,12 +204,7 @@ export class DashboardComponent
       colors: ["#3C6E47", "#4B0082", "#006400", "#191970"],
 
       xAxis: {
-        categories: [
-          'Plastique',
-          'Papier',
-          'Metaux',
-          'Verre',
-        ],
+        categories: this.getTotalTrashWeightByType.map(cat => cat.categoryName),
       },
       yAxis: {
         title: {
@@ -190,7 +213,7 @@ export class DashboardComponent
       },
       series: [{
         name: 'Type de déchets',
-        data: [12, 25, 58, 12],
+        data: this.getTotalTrashWeightByType.map(cat => cat.categoryWeight ?? 0),
         colorByPoint: true
       }]
     };
@@ -237,12 +260,12 @@ export class DashboardComponent
       ]
     };
 
-    // this.getNotValidTrashDepositsByType.forEach(element =>
-    // {
+    this.getNotValidTrashDepositsByType.forEach(element =>
+    {
 
-    //   serieData.push({ name: element.year, y: element.totalValue });
+      serieData.push({ name: element.year, y: element.totalValue });
 
-    // });
+    });
 
     serieData.push({ name: "Déchets non triés", y: 20 });
     serieData.push({ name: "Présence de matières organiques", y: 12 });

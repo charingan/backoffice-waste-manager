@@ -9,7 +9,7 @@
                   <nz-col [nzSpan]="24">
                     <nz-card>
                       <nz-statistic
-                        [nzValue]="(15 | number: '1.0-2')!"
+                        [nzValue]="(deposits | number: '1.0-2')!"
                         nzTitle="Total des dépôts"
                         [nzPrefix]="prefixTplOne"
                         [nzValueStyle]="{ color: '#3F8600' }"
@@ -24,11 +24,6 @@
         
         <nz-card>
             <div class="filter">
-                <nz-select style="min-width: 250px;" nzShowSearch nzAllowClear nzPlaceHolder="Selectione le type de dechet" [(ngModel)]="selectedTrashType">
-                    @for (item of allTrashTypes; track $index) {
-                        <nz-option [nzLabel]="item.name" [nzValue]="item.id"></nz-option>
-                    }
-                </nz-select>
                 <nz-range-picker [(ngModel)]="date" (ngModelChange)="onChange($event)"></nz-range-picker>
                 <button nz-button nzType="primary" (click)="search()"><span nz-icon [nzType]="'search'"></span> Recherché</button>
             </div>

@@ -1,4 +1,4 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable, map } from 'rxjs';
 import { environment } from '../../environments/environment';
@@ -14,12 +14,40 @@ export class ArticleService {
   private baseURL = environment.baseURL;
   private controllerName = "Transaction/";
 
-  getTransactionsByAgent(agentId) {
-    return this.http.get<any>(this.baseURL + this.controllerName + "GetTodayTransactions?Id=" + agentId);
+  getTransactionsWithTrashTypeCategoryWithWeight(params) {
+
+    let queryParams = new HttpParams();
+
+    Object.keys(params).forEach((key) => {
+      if (params[key] !== null) {
+        queryParams = queryParams.append(key, params[key]);
+      }
+    });
+
+
+    return this.http.get<any>(this.baseURL + '/' + this.controllerName + "GetTrashTypeCategoriesWithWeight",{
+      params: queryParams
+    });
   }
 
   post(data) {
     return this.http.post(this.baseURL + this.controllerName, data);
+  }
+
+  getCountOfDeposits(params)
+  {
+    let queryParams = new HttpParams();
+
+    Object.keys(params).forEach((key) => {
+      if (params[key] !== null) {
+        queryParams = queryParams.append(key, params[key]);
+      }
+    });
+
+
+    return this.http.get<any>(this.baseURL + '/' + this.controllerName + 'count-by-agent' , {
+      params:queryParams
+    })
   }
 
   getFilteredTrasaction(data:any): Observable<any>
@@ -27,8 +55,19 @@ export class ArticleService {
     return this.http.get<any>(this.baseURL + '/' + this.controllerName + 'filtered',data)
   }
 
-  getInvalidTransaction(data:any): Observable<any>
+  getInvalidTransaction(params): Observable<any>
   {
-    return this.http.get<any>(this.baseURL + '/' + this.controllerName + 'invalid-transaction-count',data)
+    let queryParams = new HttpParams();
+
+    Object.keys(params).forEach((key) => {
+      if (params[key] !== null) {
+        queryParams = queryParams.append(key, params[key]);
+      }
+    });
+
+
+    return this.http.get<any>(this.baseURL + '/' + this.controllerName + 'invalid-transactions-count',{
+      params : queryParams
+    })
   }
 }
