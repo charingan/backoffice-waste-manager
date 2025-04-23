@@ -20,7 +20,6 @@ export class DashboardComponent
 
   selectedTrashType:any
   allTrashTypes:any[] = []
-  date = [new Date(), new Date()];
 
   totalTrashWeightByTypeColumnChart: any;
   totalTrashWeightByTypeColumnChartOptions: any;
@@ -35,16 +34,21 @@ export class DashboardComponent
 
   deposits:any
 
+  now = new Date();
+  firstDayOfMonth = new Date(this.now.getFullYear(), this.now.getMonth(), 1);
+
+  date = [this.firstDayOfMonth, new Date()];
+
 
   filterData = {
     agentId : null,
-    startDate : new Date().toISOString(),
+    startDate : this.firstDayOfMonth.toISOString(),
     endDate : new Date().toISOString(),
   }
 
   invalidData = {
     agentId : null,
-    startDate : new Date().toISOString(),
+    startDate : this.firstDayOfMonth.toISOString(),
     endDate : new Date().toISOString(),
   }
 
@@ -54,7 +58,6 @@ export class DashboardComponent
 
   async ngOnInit(): Promise<void>
   {
-
     this.getTotalTrashWeightByType = await firstValueFrom(
         this.transactionService.getTransactionsWithTrashTypeCategoryWithWeight(this.filterData)
     );

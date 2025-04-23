@@ -21,13 +21,11 @@ import { KioskListComponent } from './components/kiosk/kiosk-list/kiosk-list.com
 const routes: Routes = [
   { path: '', redirectTo: 'login', pathMatch: 'full'},
   { path: 'login', component: LoginComponent},
-
   { path: 'dashboard', component: DashboardComponent, pathMatch: 'full', canActivate: [] },
   { path: 'measure-trash', component: MeasureTrashComponent, pathMatch: 'full', canActivate: [] },
   { path: 'users-tracking', component: UserTrackingComponent, pathMatch: 'full', canActivate: [] },
   { path: 'account-list', component: AccountListComponent, pathMatch: 'full', canActivate: [] },
   { path: 'account-modification/:id', component: AccountModificationComponent, pathMatch: 'full', canActivate: [] },
-  // { path: 'account-creation', component: AccountCreationComponent, pathMatch: 'full', canActivate: [] },
   { path: 'category-list', component: CategoryListComponent, pathMatch: 'full', canActivate: [] },
   { path: 'trash-type-list', component: TrashTypeListComponent, pathMatch: 'full', canActivate: [] },
   { path: 'rewards', component: RewardListComponent, pathMatch: 'full', canActivate: [] },
