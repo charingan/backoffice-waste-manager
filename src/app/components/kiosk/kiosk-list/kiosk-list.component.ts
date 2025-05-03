@@ -21,7 +21,7 @@ export class KioskListComponent {
   {
     this.kioskForm = this.fb.group({
       kioskNumber : [null , [Validators.required]],
-      kioskLocation : [null , [Validators.required]],
+      location : [null , [Validators.required]],
     })
   }
 
@@ -55,12 +55,13 @@ export class KioskListComponent {
 
 
       const newKiosk = {
-        name: this.kioskForm.controls['kioskNumber'].value,
-        location: this.kioskForm.controls['kioskLocation'].value
+        kioskNumber: String(this.kioskForm.controls['kioskNumber'].value),
+        location: this.kioskForm.controls['location'].value
       }
 
       this.kioskService.postKiosk(newKiosk).subscribe({
         next: (response) => {
+          console.log(response);
           this.listOfKiosks.update(kiosks => [...kiosks, newKiosk]);
           this.isVisible = false;
         },

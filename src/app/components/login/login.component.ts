@@ -35,7 +35,7 @@ export class LoginComponent implements OnInit
   {
     this.accountService.logout();
     this.loginForm = this.fb.group({
-      phoneNumber: ['0632547896', [Validators.required]],
+      phoneNumber: ['0630214569', [Validators.required]],
       password: ['string', [Validators.required, Validators.minLength(4)]]
     })
   }
