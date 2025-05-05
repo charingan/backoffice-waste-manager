@@ -42,14 +42,16 @@ export class DashboardComponent
 
   filterData = {
     agentId : null,
-    startDate : this.firstDayOfMonth.toISOString(),
-    endDate : new Date().toISOString(),
+    startDate : this.formatDate(this.firstDayOfMonth),
+    endDate : this.formatDate(new Date()),
   }
 
-  invalidData = {
-    agentId : null,
-    startDate : this.firstDayOfMonth.toISOString(),
-    endDate : new Date().toISOString(),
+
+  formatDate(date: Date): string {
+    const year = date.getFullYear();
+    const month = (date.getMonth() + 1).toString().padStart(2, '0');
+    const day = date.getDate().toString().padStart(2, '0');
+    return `${year}-${month}-${day}`;
   }
 
 
@@ -58,22 +60,17 @@ export class DashboardComponent
 
   async ngOnInit(): Promise<void>
   {
+    console.log(this.filterData);
+    
     this.getTotalTrashWeightByType = await firstValueFrom(
         this.transactionService.getTransactionsWithTrashTypeCategoryWithWeight(this.filterData)
-    );
-
-    this.getNotValidTrashDepositsByType = await firstValueFrom(
-      this.transactionService.getInvalidTransaction(this.invalidData)
     );
 
     this.deposits = await firstValueFrom(
       this.transactionService.getCountOfDeposits(this.filterData)
     );
-  
-
 
     this.setupTotalTrashWeightByTypeColumnChart();
-    this.setupNotValidTrashDepositsByTypePieChart();
   }
 
   cancel()
@@ -92,8 +89,8 @@ export class DashboardComponent
   {
     this.filterData = {
       agentId : null,
-      startDate : (this.date[0] as Date).toISOString(),
-      endDate : (this.date[1] as Date).toISOString(),
+      startDate : this.formatDate(this.date[0]),
+      endDate : this.formatDate(this.date[1]),
     }
 
     this.transactionService.getCountOfDeposits(this.filterData).subscribe({
@@ -117,39 +114,7 @@ export class DashboardComponent
         console.log('Error: ',error);
       }
     })
-    this.invalidData = {
-      agentId : null,
-      startDate : (this.date[0] as Date).toISOString(),
-      endDate : (this.date[1] as Date).toISOString(),
-    }
-    // invalid transactions
-    this.transactionService.getInvalidTransaction(this.invalidData).subscribe({
-      next: (response) => {
-        this.getNotValidTrashDepositsByType = response
-        console.log("Invalid Transaction Works");
-      },
-      error: (error) => {
-        console.log(error);
-      }
-    })
   }
-
-  // getCategories()
-  // {
-  //   const data = {
-  //     agentId : null,
-  //     startDate : this.date[0],
-  //     endDate : this.date[1],
-  //   }
-  //   this.transactionService.getTrashTypeCategoriesWithWeight().subscribe({
-  //     next: (response) => {
-  //       console.log(response);
-  //     },
-  //     error: (error) => {
-  //       console.log('Error : ',error);
-  //     }
-  //   })
-  // }
 
 
 
@@ -173,26 +138,7 @@ export class DashboardComponent
       this.loadingTotalTrashWeightByType = false;
     }
   }
-  async notValidTrashDepositsByType(): Promise<void>
-  {
-    try
-    {
-      this.loadingNotValidTrashDepositsByType = true;
 
-      // const data = await this.paymentOrderService.lastfourYearsHasQuittance().toPromise();
-      // this.getTotalTashWeightByType = data.sort((a, b) => b.year);
-
-      setTimeout(() =>
-      {
-        this.loadingNotValidTrashDepositsByType = false;
-      }, 1000);
-
-    } catch (error)
-    {
-      console.error("Error loading data:", error);
-      this.loadingNotValidTrashDepositsByType = false;
-    }
-  }
 
   private setupTotalTrashWeightByTypeColumnChart()
   {
@@ -224,55 +170,5 @@ export class DashboardComponent
 
     this.totalTrashWeightByTypeColumnChart = new Chart(this.totalTrashWeightByTypeColumnChartOptions);
 
-  }
-  private setupNotValidTrashDepositsByTypePieChart()
-  {
-    let serieData: any[] = [];
-
-    this.notValidTrashDepositsByTypePieChartOptions = {
-      chart: {
-        type: 'pie',
-        plotShadow: false,
-      },
-      title: {
-        text: 'Dépôts non valide',
-        floating: true,
-        verticalAlign: 'middle',
-      },
-      colors: ['#052B56', '#059872'],
-      credits: {
-        enabled: false
-      },
-      plotOptions: {
-        pie: {
-          innerSize: '99%',
-          borderWidth: 20,
-          borderColor: '',
-          slicedOffset: 0,
-          dataLabels: {
-            connectorWidth: 0,
-          },
-        },
-      },
-      series: [
-        {
-          type: 'pie',
-          name: 'Nombre total',
-          data: serieData,
-        }
-      ]
-    };
-
-    this.getNotValidTrashDepositsByType.forEach(element =>
-    {
-
-      serieData.push({ name: element.year, y: element.totalValue });
-
-    });
-
-    serieData.push({ name: "Déchets non triés", y: 20 });
-    serieData.push({ name: "Présence de matières organiques", y: 12 });
-
-    this.notValidTrashDepositsByTypePieChart = new Chart(this.notValidTrashDepositsByTypePieChartOptions);
   }
 }

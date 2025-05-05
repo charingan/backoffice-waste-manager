@@ -4,6 +4,7 @@ import { NzTableComponent, NzTableQueryParams } from 'ng-zorro-antd/table';
 import { NotificationService } from '../../services/notification.service';
 import { Router } from '@angular/router';
 import { Location } from '@angular/common';
+import { CitizenService } from '../../services/citizen.service';
 
 @Component({
   selector: 'app-user-tracking',
@@ -24,9 +25,7 @@ export class UserTrackingComponent {
   filterForm!: FormGroup;
   @ViewChild('articlesTable', { static: false }) articlesTable!: NzTableComponent<any>;
 
-  constructor(private notificationService: NotificationService, private router: Router, private fb: FormBuilder) { }
-
-  async ngOnInit(): Promise<void>
+  constructor(private notificationService: NotificationService, private router: Router, private fb: FormBuilder , private citizenService : CitizenService)
   {
     this.filterForm = this.fb.group({
       cin: [null],
@@ -34,6 +33,18 @@ export class UserTrackingComponent {
       status: [null],
       phoneNumber: [null,[Validators.maxLength(9)]],
     });
+  }
+
+  async ngOnInit(): Promise<void>
+  {
+    this.citizenService.getAllCitizens().subscribe({
+      next : (response) => {
+        this.listOfData = response
+      },
+      error : (error) => {
+        console.log('Error : ',error);
+      }
+    })
   }
   async reset(): Promise<void>
   {

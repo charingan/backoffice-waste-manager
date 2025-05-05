@@ -1,5 +1,4 @@
 <div class="container">
-    <nz-card>
         <nz-page-header (nzBack)="cancel()" nzBackIcon class="site-page-header" nzTitle="Liste des citoyens" nzSubtitle="">
             <nz-page-header-extra>
                 <nz-space>
@@ -94,7 +93,7 @@
             <tbody>
                 <tr *ngFor="let data of articlesTable.data">
                     <td nzAlign="center">{{ data.fullName }}</td>
-                    <td nzAlign="center">{{data.numTNB}}</td>
+                    <td nzAlign="center">{{ data.numTNB }}</td>
                     <td nzAlign="center">{{ data.identityCard }}</td>
                     <td nzAlign="center">{{ data.dateAcq | date: 'dd-MM-yyyy' }}</td>
                     <td nzAlign="center">{{ data.titleLand }}</td>
@@ -102,5 +101,4 @@
                 </tr>
             </tbody>
         </nz-table>
-    </nz-card>
 </div>

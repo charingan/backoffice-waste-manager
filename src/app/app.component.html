@@ -70,19 +70,28 @@
     </li>
     <li nz-menu-item [nzSelected]="isFilter()" routerLink="/account-list">
       <span nz-icon nzType="user"></span>
-      <span>List des agents</span>
+      <span>Liste des agents</span>
     </li>
     <li nz-menu-item [nzSelected]="isFilter()" routerLink="/users-tracking">
       <span nz-icon nzType="user-add"></span>
-      <span>List des citoyen</span>
+      <span>Liste des citoyen</span>
     </li>
     <li nz-menu-item [nzSelected]="isFilter()" routerLink="/kiosks">
       <span nz-icon nzType="bank"></span>
-      <span>List des kiosks</span>
+      <span>Liste des kiosks</span>
     </li>
     <li nz-menu-item [nzSelected]="isFilter()" routerLink="/rewards">
       <span nz-icon nzType="product"></span>
-      <span>List des recomponses</span>
+      <span>Liste des recomponses</span>
+    </li>
+    <li nz-menu-item [nzSelected]="isFilter()" routerLink="/trash-type-list">
+      <!-- <span nz-icon nzType="product"></span> -->
+      <!-- <fa-icon [icon]="faCoffee"></fa-icon> -->
+      <i class="fa fa-trash"></i> <span>Liste des déchets</span>
+    </li>
+    <li nz-menu-item [nzSelected]="isFilter()" routerLink="/category-list">
+      <span nz-icon nzType="product"></span>
+      <span>Liste des categories de déchet</span>
     </li>
     
   </ul>

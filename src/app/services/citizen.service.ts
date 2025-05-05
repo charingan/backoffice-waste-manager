@@ -25,4 +25,9 @@ export class CitizenService {
       params: queryParams,
     });
   }
+
+  getAllCitizens(): Observable<any>
+  {
+    return this.http.get(this.baseURL + this.controllerName + 'getAllCitizens')
+  }
 }
