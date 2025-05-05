@@ -19,6 +19,7 @@
     "@angular/platform-browser-dynamic": "^18.1.0",
     "@angular/router": "^18.1.0",
     "@auth0/angular-jwt": "^5.2.0",
+    "@fortawesome/free-solid-svg-icons": "^6.7.2",
     "@tailwindcss/postcss": "^4.0.5",
     "@types/highcharts": "^7.0.0",
     "angular-highcharts": "^16.0.0",

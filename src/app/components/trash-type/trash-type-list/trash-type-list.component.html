@@ -1,12 +1,20 @@
 <div class="container">
-    <nz-card>
         <nz-page-header class="site-page-header" (nzBack)="cancel()" nzBackIcon nzTitle="List des types de dechet" nzSubtitle="">
 
         </nz-page-header>
 
         <nz-divider></nz-divider>
 
-        <nz-table #basicTable [nzData]="listOfTrashTypes()">
+        <nz-table #basicTable 
+          [nzData]="listOfTrashTypes()"
+          [nzPageSize]="pageSize"
+          [nzTotal]="total"
+          [nzPageIndex]="pageIndex"
+          [nzShowSizeChanger]="true"
+          [nzShowPagination]="true"
+          (nzPageIndexChange)="onPageChange($event)"
+          (nzPageSizeChange)="onPageSizeChange($event)"
+        >
             <thead>
               <tr>
                 <th>Nom</th>
@@ -56,7 +64,6 @@
                 </tr>
               </tfoot>
         </nz-table>
-    </nz-card>
 </div>
 
 

@@ -16,6 +16,13 @@ export class TrashTypeListComponent {
   categories:any[] = []
 
 
+  pageIndex = 1;
+  pageSize = 5;
+  total = 0;
+  allData: any[] = [];
+  displayData: any[] = [];
+
+
   private location = inject(Location)
   private fb = inject(FormBuilder)
   private trashTypeService = inject(TrashTypeService)
@@ -43,12 +50,21 @@ export class TrashTypeListComponent {
     this.trashTypeService.getAll().subscribe({
       next: (response) => {
         this.listOfTrashTypes.set(response)
+        this.allData = response;
+        this.updateDisplayData();
       },
       error: (error) => {
         console.log("Error :",error);
       }
     })
   }
+
+  updateDisplayData(): void {
+    const startIndex = (this.pageIndex - 1) * this.pageSize;
+    const endIndex = startIndex + this.pageSize;
+    this.displayData = this.allData.slice(startIndex, endIndex);
+  }
+  
 
   private getListCategories()
   {
@@ -60,6 +76,18 @@ export class TrashTypeListComponent {
         console.log("Error :",error);
       }
     })
+  }
+
+  
+  onPageChange(index: number): void {
+    this.pageIndex = index;
+    this.updateDisplayData();
+  }
+
+  onPageSizeChange(size: number): void {
+    this.pageSize = size;
+    this.pageIndex = 1; // reset to first page
+    this.updateDisplayData();
   }
 
 
