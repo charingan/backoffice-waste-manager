@@ -1,8 +1,21 @@
-<div class="container">
+<div class="container pb-1">
         <nz-page-header class="site-page-header" (nzBack)="cancel()" nzBackIcon nzTitle="Statistique de dépôt" nzSubtitle="">
         </nz-page-header>
 
         <div class="filter">
+            <nz-select
+                nzMode="multiple"
+                nzPlaceHolder="Selectioné l'agent"
+                nzAllowClear
+                nzShowSearch
+                nzServerSearch
+                [(ngModel)]="selectedUser"
+                style="width: 20%"
+                >
+                    @for (agent of agents; track agent) {
+                        <nz-option [nzValue]="agent.id" [nzLabel]="agent.name"></nz-option>
+                    }
+            </nz-select>
             <nz-range-picker [(ngModel)]="date" (ngModelChange)="onChange($event)"></nz-range-picker>
             <button nz-button nzType="primary" (click)="search()"><span nz-icon [nzType]="'search'"></span> Recherché</button>
         </div>

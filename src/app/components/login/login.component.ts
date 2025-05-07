@@ -59,7 +59,7 @@ export class LoginComponent implements OnInit
         },
         error: (error) => {
           this.isLoading = false;
-          this.notificationServ.notify(this.notificationServ.messages.error, "Nom d'utilisateur ou mot de passe incorrect ", error);
+          this.notificationServ.notify(this.notificationServ.messages.error, "Nom d'utilisateur ou mot de passe incorrect", "Erreur");
         }
       })
     }

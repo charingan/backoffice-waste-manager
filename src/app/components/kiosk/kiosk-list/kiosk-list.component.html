@@ -10,6 +10,7 @@
               <tr>
                 <th>Numéro de kiosk</th>
                 <th>Location</th>
+                <th>Affecté à</th>
                 <th>Action</th>
               </tr>
             </thead>
@@ -19,6 +20,9 @@
                   <td>{{ data.kioskNumber }}</td>
                   <td>
                     {{ data.location }}
+                  </td>
+                  <td>
+                    {{data.assignedTo}}
                   </td>
                   <td>
                     <div class="action-btn">

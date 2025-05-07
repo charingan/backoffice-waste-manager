@@ -2,8 +2,9 @@ import { Component, inject } from '@angular/core';
 import { Chart } from 'angular-highcharts';
 import { TrashTypeService } from '../../services/trashType.service';
 import { ArticleService } from '../../services/transaction.service';
-import { filter, firstValueFrom } from 'rxjs';
+import { BehaviorSubject, filter, firstValueFrom } from 'rxjs';
 import { Location } from '@angular/common';
+import { AgentService } from '../../services/agent.service';
 
 @Component({
   selector: 'app-dashboard',
@@ -14,9 +15,9 @@ export class DashboardComponent
 {
 
 
-  private trashService = inject(TrashTypeService)
   private transactionService = inject(ArticleService)
   private location = inject(Location)
+  private agentService = inject(AgentService)
 
   selectedTrashType:any
   allTrashTypes:any[] = []
@@ -38,6 +39,9 @@ export class DashboardComponent
   firstDayOfMonth = new Date(this.now.getFullYear(), this.now.getMonth(), 1);
 
   date = [this.firstDayOfMonth, new Date()];
+  selectedUser : any
+
+  agents : any[] = []
 
 
   filterData = {
@@ -70,6 +74,10 @@ export class DashboardComponent
       this.transactionService.getCountOfDeposits(this.filterData)
     );
 
+    // this.agents = await firstValueFrom(
+    //   this.agentService.getAgents()
+    // )
+
     this.setupTotalTrashWeightByTypeColumnChart();
   }
 
@@ -85,10 +93,12 @@ export class DashboardComponent
 
 
 
+
+
   search()
   {
     this.filterData = {
-      agentId : null,
+      agentId : this.selectedUser.id ?? null,
       startDate : this.formatDate(this.date[0]),
       endDate : this.formatDate(this.date[1]),
     }
