@@ -1,6 +1,6 @@
 import { inject, Injectable } from '@angular/core';
 import { environment } from '../../environments/environment';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
 
 @Injectable({
@@ -24,5 +24,21 @@ export class KioskService {
   postKiosk(data:any): Observable<any>
   {
     return this.http.post<any>(this.baseURL + '/' + this.controllerName , data)
+  }
+
+  assignKioskToAgent(data)
+  {
+    let queryParams = new HttpParams();
+    
+    Object.keys(data).forEach((key) => {
+      if (data[key] !== null) {
+        queryParams = queryParams.append(key, data[key]);
+      }
+    });
+
+
+    return this.http.post<any>(this.baseURL + '/KioskAssignment/assign' , {
+      data: queryParams
+    })
   }
 }
