@@ -28,6 +28,6 @@ export class CitizenService {
 
   getAllCitizens(): Observable<any>
   {
-    return this.http.get(this.baseURL + this.controllerName + 'getAllCitizens')
+    return this.http.get(this.baseURL + '/' + this.controllerName + 'summaries')
   }
 }

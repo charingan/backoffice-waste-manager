@@ -165,16 +165,19 @@ export class KioskListComponent {
           )
         );
         this.notificationService.notify(this.notificationService.messages.success, "Kiosk a été affecté avec success", "Kiosk affecté!");
+        this.editCache[kioskId].edit = false
+
       },
       error : (error) => {
         console.log("Error :",error);
         this.notificationService.notify(this.notificationService.messages.error, "Kiosk n'été pas affecté", "Kiosk pas affecté!");
+        this.editCache[kioskId].edit = false
       }
     })
   }
-  cancelAssign(agentId)
+  cancelAssign(kioskId)
   {
-    this.editCache[agentId].edit = false
+    this.editCache[kioskId].edit = false
   }
 
 }

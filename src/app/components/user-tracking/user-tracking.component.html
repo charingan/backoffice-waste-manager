@@ -74,7 +74,7 @@
         </div>
         <nz-divider nzText="Resultat ({{total}})"></nz-divider>
 
-        <nz-table #articlesTable [nzData]="listOfData" nzShowSizeChanger nzShowPagination [nzFrontPagination]="false"
+        <nz-table #citizenTable [nzData]="listOfData" nzShowSizeChanger nzShowPagination [nzFrontPagination]="false"
             [nzLoading]="loading" [nzTotal]="total" [nzPageSize]="pageSize" [nzPageIndex]="pageIndex"
             (nzQueryParams)="onQueryParamsChange($event)" [nzPageSizeOptions]="[5,10, 20, 30, 40]">
             <thead>
@@ -86,19 +86,46 @@
                     <th nzAlign="center" nzWidth="auto">Points accumulés</th>
                     <th nzAlign="center" nzWidth="auto">Points consommés</th>
                     <th nzAlign="center" nzWidth="auto">Solde actuel</th>
-                    <th nzAlign="center" nzWidth="auto">Historique des dépôts</th>
-                    <th nzAlign="center" nzWidth="auto">Historique des récompenses</th>
+                    <th nzAlign="center" nzWidth="auto">Historique des dépôts/récompenses</th>
+                    <!-- <th nzAlign="center" nzWidth="auto">Historique des récompenses</th> -->
                 </tr>
             </thead>
             <tbody>
-                <tr *ngFor="let data of articlesTable.data">
-                    <td nzAlign="center">{{ data.fullName }}</td>
-                    <td nzAlign="center">{{ data.numTNB }}</td>
-                    <td nzAlign="center">{{ data.identityCard }}</td>
-                    <td nzAlign="center">{{ data.dateAcq | date: 'dd-MM-yyyy' }}</td>
-                    <td nzAlign="center">{{ data.titleLand }}</td>
-                    <td nzAlign="center">{{ data.landName }}</td>
+                <tr *ngFor="let data of citizenTable.data">
+                    <td nzAlign="center">{{ data.cin }}</td>
+                    <td nzAlign="center">{{ data.firstName + ' ' + data.lastName }}</td>
+                    <td nzAlign="center">{{ data.status }}</td>
+                    <td nzAlign="center">{{ data.depositCount }}</td>
+                    <td nzAlign="center">{{ data.totalPointsGathered }}</td>
+                    <td nzAlign="center">{{ data.totalPointsUsed }}</td>
+                    <td nzAlign="center">{{ data.pointsRemaining }}</td>
+                    <td nzAlign="center">
+                        <a nz-button nzType="link" (click)="showHistory(data.depositHistory , data.rewardHistory)"><span nz-icon nzType="field-time"></span>Historique</a>
+                    </td>
                 </tr>
             </tbody>
         </nz-table>
+</div>
+
+<div class="regForm">
+        <nz-modal nzWidth="1000px" [(nzVisible)]="isHistoryVisible" (nzOnCancel)="hideModal()" nzTitle="Historique"
+            nzCentered>
+            <ng-container *nzModalContent>
+                @for (deposit of depositHistory; track $index) {
+                    <nz-timeline nzMode="left">
+                        <nz-timeline-item [nzLabel]="deposit.date">{{ deposit.trashType + ' ' + deposit.quantity || deposit.unit }}</nz-timeline-item>
+                    </nz-timeline>
+                } 
+                @for (reward of rewardHistory; track $index) {
+                    <nz-timeline nzMode="left">
+                        <nz-timeline-item [nzLabel]="reward.assignedDate">{{ reward.rewardName + ' ' + reward.quantity || reward.status }}</nz-timeline-item>
+                    </nz-timeline>
+                } 
+            </ng-container>
+            <!-- <div *nzModalFooter>
+                <button nz-button nzType="default" (click)="hideModal()">Annuler</button>
+                <button nz-button nzType="primary" (click)="search()">Rechercher</button>
+            </div> -->
+        </nz-modal>
+
 </div>

@@ -23,7 +23,7 @@ export class UserTrackingComponent {
 
 
   filterForm!: FormGroup;
-  @ViewChild('articlesTable', { static: false }) articlesTable!: NzTableComponent<any>;
+  @ViewChild('citizenTable', { static: false }) citizenTable!: NzTableComponent<any>;
 
   constructor(private notificationService: NotificationService, private router: Router, private fb: FormBuilder , private citizenService : CitizenService)
   {
@@ -40,6 +40,8 @@ export class UserTrackingComponent {
     this.citizenService.getAllCitizens().subscribe({
       next : (response) => {
         this.listOfData = response
+        console.log(this.listOfData);
+        
       },
       error : (error) => {
         console.log('Error : ',error);
@@ -49,7 +51,7 @@ export class UserTrackingComponent {
   async reset(): Promise<void>
   {
     this.pageIndex = 1
-    this.articlesTable.nzPageIndex = 1;
+    this.citizenTable.nzPageIndex = 1;
     this.pagingParams = {fullName:null, identityCard: null, status: null, pageNumber: this.pageIndex, pageSize: this.pageSize };
   }
   isVisibleMiddle = false;
@@ -62,11 +64,20 @@ export class UserTrackingComponent {
     this.filterForm.reset();
     this.isVisibleMiddle = false;
   }
+  isHistoryVisible = false;
+  depositHistory : any
+  rewardHistory : any
+  showHistory(depositHistory , rewardHistory)
+  {
+    this.isHistoryVisible = true
+    this.depositHistory = depositHistory
+    this.rewardHistory = rewardHistory
+  }
   async search(): Promise<void>
   {
 
     this.pageIndex = 1;
-    this.articlesTable.nzPageIndex = 1;
+    this.citizenTable.nzPageIndex = 1;
     
     this.pagingParams = {fullName: null, identityCard: null, status:null, pageNumber: this.pageIndex, pageSize: this.pageSize };
     this.hideModal();

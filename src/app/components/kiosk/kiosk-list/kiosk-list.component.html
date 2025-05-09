@@ -1,5 +1,5 @@
 <div class="container">
-        <nz-page-header class="site-page-header" (nzBack)="cancel()" nzBackIcon nzTitle="List des kiosks" nzSubtitle="">
+        <nz-page-header class="site-page-header" (nzBack)="cancel()" nzBackIcon nzTitle="Liste des kiosks" nzSubtitle="">
 
         </nz-page-header>
 
@@ -23,25 +23,25 @@
                   </td>
                   <td>
                     @if (data.isAssigned) {
-                      <nz-tag nzColor="green">Affecté</nz-tag>
+                      <nz-tag nzColor="green"><span nz-icon nzType="check-square"></span> Affecté</nz-tag>
                       <nz-divider nzType="vertical"></nz-divider>
                       {{ data.agentName }}
                     }
                     @else {
-                      <nz-tag nzColor="red">Non affecté</nz-tag>
+                      <nz-tag nzColor="red"><span nz-icon nzType="close-square"></span> Non affecté</nz-tag>
                       <nz-divider nzType="vertical"></nz-divider>
                       @if (editCache[data.id].edit) {
                         <nz-select style="width: 30%;" nzShowSearch nzAllowClear nzPlaceHolder="Selectioné l'agent" [(ngModel)]="editCache[data.id].agent">
-                          <!-- @for (agent of agentsList; track $index) {
+                          @for (agent of agentsList; track $index) {
                             <nz-option [nzLabel]="agent.name" [nzValue]="agent.id"></nz-option>
-                          } -->
-                          <nz-option nzLabel="Hamza" nzValue="3"></nz-option>
+                          }
+                          <!-- <nz-option nzLabel="Hamza" nzValue="3"></nz-option>
                           <nz-option nzLabel="Abdo" nzValue="7"></nz-option>
-                          <nz-option nzLabel="Youssef" nzValue="10"></nz-option>
+                          <nz-option nzLabel="Youssef" nzValue="10"></nz-option> -->
                         </nz-select>
                         <!-- <a nz-popconfirm nzPopconfirmTitle="Êtes-vous sûr de sauvegarder?" style="margin-right: 1rem;margin-left: 1rem;" (click)="saveAssign(data.id)" class="save"><span nz-icon nzType="check"></span> Sauvegarder</a> -->
                         <!-- <a nz-popconfirm nzPopconfirmTitle="Êtes-vous sûr d'annuler?" (nzOnConfirm)="cancelAssign(data.id)"><span nz-icon nzType="close"></span> Annuler</a> -->
-                        <button nz-popconfirm nzPopconfirmTitle="Êtes-vous sûr de sauvegarder?" style="margin-right: 1rem;margin-left: 1rem;" nz-button nzType="primary" (click)="saveAssign(data.id , data.agentName)"><span nz-icon nzType="check"></span>Sauvegarder</button>
+                        <button nz-popconfirm nzPopconfirmTitle="Êtes-vous sûr de sauvegarder?" style="margin-right: 1rem;margin-left: 1rem;" nz-button nzType="primary" (nzOnConfirm)="saveAssign(data.id , data.agentName)"><span nz-icon nzType="check"></span>Sauvegarder</button>
                         <button nz-popconfirm nzPopconfirmTitle="Êtes-vous sûr d'annuler?" nz-button nzType="default" (nzOnConfirm)="cancelAssign(data.id)"><span nz-icon nzType="close"></span>Annuler</button>
                       }
                       @else {

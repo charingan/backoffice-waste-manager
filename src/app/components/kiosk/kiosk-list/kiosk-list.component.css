@@ -5,3 +5,12 @@
 
 .confirm-btn{
 }
+
+a{
+    color: rgb(195, 122, 122);
+    transition: .3s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+a:hover{
+    color: rgb(77, 77, 193);
+}

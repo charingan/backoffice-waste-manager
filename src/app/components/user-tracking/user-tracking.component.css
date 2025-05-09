@@ -1,0 +1,15 @@
+.history{
+    display: flex;
+    width: 100%;
+    border: 1px black solid;
+}
+
+.deposit-history{
+    width: 100%;
+    border: 1px black solid;
+}
+
+.reward-history{
+    width: 100%;
+    border: 1px black solid;
+}
