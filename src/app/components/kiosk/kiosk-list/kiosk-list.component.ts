@@ -90,7 +90,7 @@ export class KioskListComponent {
 
 
       const newKiosk: any = {
-        kioskNumber: String(this.kioskForm.controls['kioskNumber'].value),
+        kioskNumber: this.kioskForm.controls['kioskNumber'].value,
         location: this.kioskForm.controls['location'].value,
       }
 

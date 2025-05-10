@@ -98,7 +98,7 @@ export class DashboardComponent
   search()
   {
     this.filterData = {
-      agentId : this.selectedUser.id ?? null,
+      agentId : this.selectedUser?.id ?? null,
       startDate : this.formatDate(this.date[0]),
       endDate : this.formatDate(this.date[1]),
     }
@@ -106,8 +106,8 @@ export class DashboardComponent
     this.transactionService.getCountOfDeposits(this.filterData).subscribe({
       next : (response) => {
         console.log(response);
-        
         this.deposits =  response
+        this.totalTrashWeightByTypeColumnChart.options.series[0].data
       },
       error : (error) => {
         console.log(error);
@@ -117,6 +117,7 @@ export class DashboardComponent
     this.transactionService.getTransactionsWithTrashTypeCategoryWithWeight(this.filterData).subscribe({
       next: (response) => {
         console.log(response);
+
         this.getTotalTrashWeightByType = response
         console.log("Filter Works");
       },
@@ -172,13 +173,12 @@ export class DashboardComponent
       },
       series: [{
         name: 'Type de déchets',
-        data: this.getTotalTrashWeightByType.map(cat => cat.categoryWeight ?? 0),
+        data: this.getTotalTrashWeightByType.map(cat => cat.totalWeight ?? 0),
         colorByPoint: true
       }]
     };
 
 
     this.totalTrashWeightByTypeColumnChart = new Chart(this.totalTrashWeightByTypeColumnChartOptions);
-
   }
 }
