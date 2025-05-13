@@ -11,20 +11,20 @@
                 <th>Nom complet</th>
                 <th>CIN</th>
                 <th>Numero de telephone</th>
+                <th>Type</th>
                 <th>Actions</th>
               </tr>
             </thead>
             <tbody>
               @for (data of basicTable.data; track data) {
                 <tr>
-                  <td>{{ data.firstName + ' ' + data.lastName }}</td>
-                  <td>{{ data.cin }}</td>
+                  <td>{{ data.fullName }}</td>
+                  <td>{{ data.identityCard }}</td>
                   <td>{{ data.phoneNumber }}</td>
+                  <td>{{ data.agentType }}</td>
                   <td>
-                    Action 一 {{ data.firstName + ' ' + data.lastName }}
-                    <nz-divider nzType="vertical"></nz-divider>
-                    <button nz-button nzType="text" (click)="editAgent(data.id)">Modifier</button>
-                    <button nz-button nzType="text" nzDanger (click)="deleteAgent(data.id)">Supprimer</button>
+                    <button style="margin-right: 1rem;" nz-button nzType="dashed" (click)="editAgent(data.id)">Modifier</button>
+                    <button nz-button nzType="dashed" nzDanger (click)="deleteAgent(data.id)">Supprimer</button>
                   </td>
                 </tr>
               }
@@ -77,6 +77,15 @@
               <nz-form-label [nzSpan]="7">CIN</nz-form-label>
               <nz-form-control [nzSpan]="24" nzErrorTip="Veuillez saisir votre cin">
                 <input formControlName="identityCard" nz-input placeholder="Entrez votre cin" />
+              </nz-form-control>
+            </nz-form-item>
+            <nz-form-item nzLayout="vertical">
+              <nz-form-label [nzSpan]="7">Type</nz-form-label>
+              <nz-form-control [nzSpan]="24" nzErrorTip="Veuillez saisir votre cin">
+                <nz-select nzShowSearch nzAllowClear nzPlaceHolder="Selectioné le type de l'agent" formControlName="agentType">
+                  <nz-option nzLabel="Back-office" nzValue="backoffice"></nz-option>
+                  <nz-option nzLabel="Kiosk" nzValue="kiosk"></nz-option>
+                </nz-select>
               </nz-form-control>
             </nz-form-item>
             <nz-form-item nzLayout="vertical">

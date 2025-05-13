@@ -17,7 +17,7 @@ export class AgentService {
 
   getAgents(): Observable<any>
   {
-    return this.http.get<any>(this.baseURL + this.controllerName)
+    return this.http.get<any>(this.baseURL + '/Agent')
   }
 
   getAgentById(id:any): Observable<any>

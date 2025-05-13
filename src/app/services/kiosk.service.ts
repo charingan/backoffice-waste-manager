@@ -28,17 +28,6 @@ export class KioskService {
 
   assignKioskToAgent(data)
   {
-    let queryParams = new HttpParams();
-    
-    Object.keys(data).forEach((key) => {
-      if (data[key] !== null) {
-        queryParams = queryParams.append(key, data[key]);
-      }
-    });
-
-
-    return this.http.post<any>(this.baseURL + '/KioskAssignment/assign' , {
-      data: queryParams
-    })
+    return this.http.post<any>(this.baseURL + '/KioskAssignment/assign' , data)
   }
 }

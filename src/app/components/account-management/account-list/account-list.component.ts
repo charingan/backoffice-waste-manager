@@ -43,6 +43,7 @@ export class AccountListComponent implements OnInit {
         lastName : [null , [Validators.required]],
         phoneNumber : [null , [Validators.required]],
         identityCard : [null , [Validators.required]],
+        agentType : [null , [Validators.required]],
         password : [null , [Validators.required]],
         confirmPassword : [null , [Validators.required , this.matchPasswordValidator('password')]],
       })
@@ -106,13 +107,14 @@ export class AccountListComponent implements OnInit {
         lastName : this.agentForm.controls['lastName'].value,
         phoneNumber : "+212" + (this.agentForm.controls['phoneNumber'].value as string).substring(1),
         identityCard : this.agentForm.controls['identityCard'].value,
+        agentType : this.agentForm.controls['agentType'].value,
         password : this.agentForm.controls['password'].value,
         confirmPassword : this.agentForm.controls['confirmPassword'].value,
       }
 
       this.agentService.createAgent(newAgent).subscribe({
         next: (response) => {
-          this.listOfAgents.update(agents => [...agents, this.agentForm.value]);
+          this.listOfAgents.update(agents => [...agents, newAgent]);
           this.isVisible = false;
           this.notification.notify('success' , "L'agent a ete ajouter" , "Creation d'agent")
         },
