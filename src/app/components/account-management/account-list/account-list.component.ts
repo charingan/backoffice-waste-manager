@@ -1,5 +1,5 @@
 import { Location } from '@angular/common';
-import { Component, inject, OnInit, signal } from '@angular/core';
+import { Component, inject, OnInit, signal, ViewChild } from '@angular/core';
 import { AgentService } from '../../../services/agent.service';
 import { NzModalService } from 'ng-zorro-antd/modal';
 import { NzMessageService } from 'ng-zorro-antd/message';
@@ -7,6 +7,16 @@ import { Router } from '@angular/router';
 import { AbstractControl, FormBuilder, FormGroup, ValidationErrors, ValidatorFn, Validators } from '@angular/forms';
 import { NzNotificationService } from 'ng-zorro-antd/notification';
 import { NotificationService } from '../../../services/notification.service';
+import { NzTableComponent } from 'ng-zorro-antd/table';
+
+interface IAgent {
+  id : string | null
+  fullName: string;
+  identityCard: string;
+  phoneNumber: string;
+  agentType: string;
+  isAssignedToKiosk: boolean;
+}
 
 @Component({
   selector: 'app-account-list',
@@ -19,14 +29,18 @@ export class AccountListComponent implements OnInit {
   isVisible = false;
   pageIndex = 1;
   pageSize = 5;
-  listOfAgents = signal<any[]>([])
+  allData: any[] = [];
+  displayData: any[] = [];
+  listOfAgents = signal<IAgent[]>([])
   agentForm : FormGroup;
+  agentFilterForm : FormGroup
   passwordVisible = false;
   isLoading = false;
   confirmPasswordVisible = false;
-  pagingParams = { fullName: null, identityCard: null, status: null, pageSize: this.pageSize, pageNumber: this.pageIndex };
+  pagingParams = { fullName: null, identityCard: null, phoneNumber: null, agentType : null , pageSize: this.pageSize, pageNumber: this.pageIndex };
 
-  listOfData: any[] = [];
+    @ViewChild('basicTable', { static: false }) agentTable!: NzTableComponent<any>;
+  
 
   private location = inject(Location)
   private agentService = inject(AgentService)
@@ -36,18 +50,25 @@ export class AccountListComponent implements OnInit {
   private fb = inject(FormBuilder)
   private notification = inject(NotificationService)
 
-    constructor() 
-    {
-      this.agentForm = this.fb.group({
-        firstName : [null , [Validators.required]],
-        lastName : [null , [Validators.required]],
-        phoneNumber : [null , [Validators.required]],
-        identityCard : [null , [Validators.required]],
-        agentType : [null , [Validators.required]],
-        password : [null , [Validators.required]],
-        confirmPassword : [null , [Validators.required , this.matchPasswordValidator('password')]],
-      })
-    }
+  constructor() 
+  {
+    this.agentForm = this.fb.group({
+      firstName : [null , [Validators.required]],
+      lastName : [null , [Validators.required]],
+      phoneNumber : [null , [Validators.required]],
+      identityCard : [null , [Validators.required]],
+      agentType : [null , [Validators.required]],
+      password : [null , [Validators.required]],
+      confirmPassword : [null , [Validators.required , this.matchPasswordValidator('password')]],
+    })
+
+    this.agentFilterForm = this.fb.group({
+      phoneNumber : [null , [Validators.required]],
+      agentType : [null , [Validators.required]],
+      identityCard : [null , [Validators.required]],
+      fullName : [null , [Validators.required]],
+    })
+  }
 
   // going back to the previous page
   cancel()
@@ -63,7 +84,8 @@ export class AccountListComponent implements OnInit {
 
     this.agentService.getAgents().subscribe({
       next: (data) => {
-        this.listOfData = data
+        this.listOfAgents.set(data)
+        this.allData = data
       },
       error: (error) => {
         console.log("Error has occured :",error);
@@ -71,6 +93,56 @@ export class AccountListComponent implements OnInit {
     })
 
   }
+
+    async reset(): Promise<void>
+  {
+    this.pageIndex = 1
+    this.agentTable.nzPageIndex = 1;
+    this.pagingParams = {fullName:null, identityCard: null, agentType : null , phoneNumber : null, pageNumber: this.pageIndex, pageSize: this.pageSize };
+  }
+
+
+  isFilterVisible : boolean = false
+  showFilterModal()
+  {
+    this.isFilterVisible = true
+  }
+
+    hideModal(): void
+  {
+    this.agentFilterForm.reset();
+    this.isFilterVisible = false;
+  }
+
+  async search(): Promise<void>
+  {
+
+    this.pageIndex = 1;
+    this.agentTable.nzPageIndex = 1;
+    
+    this.pagingParams = {fullName: null, identityCard: null, phoneNumber:null, agentType : null, pageNumber: this.pageIndex, pageSize: this.pageSize };
+    this.hideModal();
+
+  }
+
+
+  updateDisplayData(): void {
+    const startIndex = (this.pageIndex - 1) * this.pageSize;
+    const endIndex = startIndex + this.pageSize;
+    this.displayData = this.allData.slice(startIndex, endIndex);
+  }
+
+  onPageChange(index: number): void {
+    this.pageIndex = index;
+    this.updateDisplayData();
+  }
+
+  onPageSizeChange(size: number): void {
+    this.pageSize = size;
+    this.pageIndex = 1; // reset to first page
+    this.updateDisplayData();
+  }
+
 
   editAgent(id:any)
   {
@@ -114,7 +186,18 @@ export class AccountListComponent implements OnInit {
 
       this.agentService.createAgent(newAgent).subscribe({
         next: (response) => {
-          this.listOfAgents.update(agents => [...agents, newAgent]);
+          const signalAgent : IAgent = {
+            id : null,
+            fullName : newAgent.firstName + '' + newAgent.lastName,
+            agentType : newAgent.agentType,
+            identityCard : newAgent.identityCard,
+            phoneNumber : newAgent.phoneNumber,
+            isAssignedToKiosk : false
+          }
+          console.log(response);
+          console.log(this.agentForm.value);
+
+          this.listOfAgents.update(agents => [...agents, signalAgent]);
           this.isVisible = false;
           this.notification.notify('success' , "L'agent a ete ajouter" , "Creation d'agent")
         },

@@ -1,20 +1,20 @@
 <div class="container">
         <nz-page-header (nzBack)="cancel()" nzBackIcon class="site-page-header" nzTitle="Liste des citoyens" nzSubtitle="">
-            <nz-page-header-extra>
-                <nz-space>
-                    <button nz-button nzType="default" nz-dropdown nzTrigger="click" [nzDropdownMenu]="menu">
-                        <span nz-icon nzType="filter"></span>
-                        Filtre
-                        <span nz-icon nzType="down"></span>
-                    </button>
-                    <nz-dropdown-menu #menu="nzDropdownMenu">
-                        <ul nz-menu>
-                            <li nz-menu-item (click)="showModal()">Rechercher</li>
-                            <li nz-menu-item (click)="reset()">Réinitialiser</li>
-                        </ul>
-                    </nz-dropdown-menu>
-                </nz-space>
-            </nz-page-header-extra>
+        <nz-page-header-extra>
+            <nz-space>
+                <button nz-button nzType="default" nz-dropdown nzTrigger="click" [nzDropdownMenu]="menu">
+                    <span nz-icon nzType="filter"></span>
+                    Filtre
+                    <span nz-icon nzType="down"></span>
+                </button>
+                <nz-dropdown-menu #menu="nzDropdownMenu">
+                    <ul nz-menu>
+                        <li nz-menu-item (click)="showModal()">Rechercher</li>
+                        <li nz-menu-item (click)="reset()">Réinitialiser</li>
+                    </ul>
+                </nz-dropdown-menu>
+            </nz-space>
+        </nz-page-header-extra>
         </nz-page-header>
         <div class="regForm">
             <form nz-form [formGroup]="filterForm">
@@ -72,10 +72,15 @@
 
             </form>
         </div>
-        <nz-divider nzText="Resultat ({{total}})"></nz-divider>
+        <nz-divider></nz-divider>
 
-        <nz-table #citizenTable [nzData]="listOfData" nzShowSizeChanger nzShowPagination [nzFrontPagination]="false"
-            [nzLoading]="loading" [nzTotal]="total" [nzPageSize]="pageSize" [nzPageIndex]="pageIndex"
+        <nz-table #citizenTable [nzData]="listOfData"
+            [nzPageSize]="pageSize"
+            [nzPageIndex]="pageIndex"
+            [nzShowSizeChanger]="true"
+            [nzShowPagination]="true"
+            (nzPageIndexChange)="onPageChange($event)"
+            (nzPageSizeChange)="onPageSizeChange($event)"
             (nzQueryParams)="onQueryParamsChange($event)" [nzPageSizeOptions]="[5,10, 20, 30, 40]">
             <thead>
                 <tr>
@@ -92,7 +97,7 @@
             </thead>
             <tbody>
                 <tr *ngFor="let data of citizenTable.data">
-                    <td nzAlign="center">{{ data.cin }}</td>
+                    <td nzAlign="center">{{ data.identityCard }}</td>
                     <td nzAlign="center">{{ data.firstName + ' ' + data.lastName }}</td>
                     <td nzAlign="center">{{ data.status }}</td>
                     <td nzAlign="center">{{ data.depositCount }}</td>

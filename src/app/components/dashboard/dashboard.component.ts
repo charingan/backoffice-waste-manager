@@ -2,7 +2,7 @@ import { Component, inject } from '@angular/core';
 import { Chart } from 'angular-highcharts';
 import { TrashTypeService } from '../../services/trashType.service';
 import { ArticleService } from '../../services/transaction.service';
-import { BehaviorSubject, filter, firstValueFrom } from 'rxjs';
+import { BehaviorSubject, filter, firstValueFrom, map } from 'rxjs';
 import { Location } from '@angular/common';
 import { AgentService } from '../../services/agent.service';
 
@@ -74,9 +74,11 @@ export class DashboardComponent
       this.transactionService.getCountOfDeposits(this.filterData)
     );
 
-    // this.agents = await firstValueFrom(
-    //   this.agentService.getAgents()
-    // )
+    this.agents = await firstValueFrom(
+      this.agentService.getAgents().pipe(
+        map(data => data.filter(agent => agent.agentType === 'kiosk'))
+      )
+    )
 
     this.setupTotalTrashWeightByTypeColumnChart();
   }

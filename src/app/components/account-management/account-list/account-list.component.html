@@ -1,11 +1,33 @@
 <div class="container">
-        <nz-page-header class="site-page-header" (nzBack)="cancel()" nzBackIcon nzTitle="Liste des agents" nzSubtitle="">
-
-        </nz-page-header>
+        <div class="flex justify-between">
+          <nz-page-header class="site-page-header" (nzBack)="cancel()" nzBackIcon nzTitle="Liste des agents" nzSubtitle=""></nz-page-header>
+          <nz-page-header-extra>
+              <nz-space>
+                  <button nz-button nzType="default" nz-dropdown nzTrigger="click" [nzDropdownMenu]="menu">
+                      <span nz-icon nzType="filter"></span>
+                      Filtre
+                      <span nz-icon nzType="down"></span>
+                  </button>
+                  <nz-dropdown-menu #menu="nzDropdownMenu">
+                      <ul nz-menu>
+                          <li nz-menu-item (click)="showFilterModal()">Rechercher</li>
+                          <li nz-menu-item (click)="reset()">Réinitialiser</li>
+                      </ul>
+                  </nz-dropdown-menu>
+              </nz-space>
+          </nz-page-header-extra>
+        </div>
         
         <nz-divider></nz-divider>
 
-        <nz-table #basicTable [nzData]="listOfData">
+        <nz-table #basicTable [nzData]="listOfAgents()"
+          [nzPageSize]="pageSize"
+          [nzPageIndex]="pageIndex"
+          [nzShowSizeChanger]="true"
+          [nzShowPagination]="true"
+          (nzPageIndexChange)="onPageChange($event)"
+          (nzPageSizeChange)="onPageSizeChange($event)"
+        >
             <thead>
               <tr>
                 <th>Nom complet</th>
@@ -21,10 +43,12 @@
                   <td>{{ data.fullName }}</td>
                   <td>{{ data.identityCard }}</td>
                   <td>{{ data.phoneNumber }}</td>
-                  <td>{{ data.agentType }}</td>
                   <td>
-                    <button style="margin-right: 1rem;" nz-button nzType="dashed" (click)="editAgent(data.id)">Modifier</button>
-                    <button nz-button nzType="dashed" nzDanger (click)="deleteAgent(data.id)">Supprimer</button>
+                    <nz-tag [nzColor]="data.agentType == 'kiosk' ? 'blue' : 'green'">{{ data.agentType }}</nz-tag>
+                  </td>
+                  <td>
+                    <button style="margin-right: 1rem;" nz-button nzType="dashed" (click)="editAgent(data.id)"><span nz-icon nzType="edit"></span>Modifier</button>
+                    <button nz-button nzType="dashed" nzDanger (click)="deleteAgent(data.id)"><span nz-icon nzType="close"></span>Supprimer</button>
                   </td>
                 </tr>
               }
@@ -123,3 +147,58 @@
         </form>
       </ng-container>
 </nz-modal>
+
+
+
+<nz-modal nzWidth="800px" [(nzVisible)]="isFilterVisible" (nzOnCancel)="hideModal()" nzTitle="Rechercher d'agent"
+                    nzCentered>
+                    <ng-container *nzModalContent>
+                      <form nz-form [formGroup]="agentFilterForm">
+                        <nz-form-item>
+                            <nz-form-label [nzSm]="6" [nzXs]="24" nzFor="cin">
+                                <span>CIN</span>
+                            </nz-form-label>
+                            <nz-form-control [nzSm]="14" [nzXs]="24" nzErrorTip="Veuillez saisir le CIN">
+                                <input placeholder="Cin" nz-input id="cin" formControlName="identityCard" />
+                            </nz-form-control>
+                        </nz-form-item>
+
+
+                        <nz-form-item>
+                            <nz-form-label [nzSm]="6" [nzXs]="24" nzFor="name">
+                                <span>Nom complet</span>
+                            </nz-form-label>
+                            <nz-form-control [nzSm]="14" [nzXs]="24" nzErrorTip="Veuillez saisir le nom et prenom">
+                                <input placeholder="Nom Complet" nz-input formControlName="fullName" />
+                            </nz-form-control>
+                        </nz-form-item>
+
+                        <nz-form-item>
+                            <nz-form-label [nzSm]="6" [nzXs]="24" nzFor="status">
+                                <span>Type</span>
+                            </nz-form-label>
+                            <nz-form-control [nzSm]="14" [nzSpan]="24" nzErrorTip="Veuillez saisir votre cin">
+                              <nz-select nzShowSearch nzAllowClear nzPlaceHolder="Selectioné le type de l'agent" formControlName="agentType">
+                                <nz-option nzLabel="Back-office" nzValue="backoffice"></nz-option>
+                                <nz-option nzLabel="Kiosk" nzValue="kiosk"></nz-option>
+                              </nz-select>
+                            </nz-form-control>
+                        </nz-form-item>
+
+                        <nz-form-item>
+                            <nz-form-label [nzSm]="6" [nzXs]="24" nzFor="status">
+                                <span>Numero de telephone</span>
+                            </nz-form-label>
+                            <nz-form-control [nzSm]="14" [nzXs]="24" nzErrorTip="Veuillez saisir le numero de telephone">
+                                <nz-input-group nzAddOnBefore="+212">
+                                    <input type="text" placeholder="Numero de telephone" nz-input formControlName="phoneNumber" />
+                                </nz-input-group>
+                            </nz-form-control>
+                        </nz-form-item>
+                      </form>
+                    </ng-container>
+                    <div *nzModalFooter>
+                        <button nz-button nzType="default" (click)="hideModal()">Annuler</button>
+                        <button nz-button nzType="primary" (click)="search()">Rechercher</button>
+                    </div>
+                </nz-modal>

@@ -15,6 +15,8 @@ export class UserTrackingComponent {
   loading = false;
   pageIndex = 1;
   pageSize = 5;
+  displayData : any
+  allData : any
   total = 0;
   pagingParams = { fullName: null, identityCard: null, status: null, pageSize: this.pageSize, pageNumber: this.pageIndex };
   listOfData: any[] = [];
@@ -40,6 +42,7 @@ export class UserTrackingComponent {
     this.citizenService.getAllCitizens().subscribe({
       next : (response) => {
         this.listOfData = response
+        this.allData = response
         console.log(this.listOfData);
         
       },
@@ -48,6 +51,24 @@ export class UserTrackingComponent {
       }
     })
   }
+
+  updateDisplayData(): void {
+    const startIndex = (this.pageIndex - 1) * this.pageSize;
+    const endIndex = startIndex + this.pageSize;
+    this.displayData = this.allData.slice(startIndex, endIndex);
+  }
+
+  onPageChange(index: number): void {
+    this.pageIndex = index;
+    this.updateDisplayData();
+  }
+
+  onPageSizeChange(size: number): void {
+    this.pageSize = size;
+    this.pageIndex = 1; // reset to first page
+    this.updateDisplayData();
+  }
+
   async reset(): Promise<void>
   {
     this.pageIndex = 1

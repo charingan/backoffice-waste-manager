@@ -6,7 +6,7 @@ import { AgentService } from '../../../services/agent.service';
 import { NotificationService } from '../../../services/notification.service';
 
 
-interface kioskData {
+interface IKioskData {
   id: string;
   isAssigned: boolean;
   kioskNumber: number;
@@ -31,7 +31,7 @@ export class KioskListComponent {
 
 
 
-  listOfKiosks =  signal<kioskData[]>([])   
+  listOfKiosks =  signal<IKioskData[]>([])   
   kioskForm!:FormGroup
   assignedAgent:any
   agentsList:any[] = []
@@ -64,7 +64,7 @@ export class KioskListComponent {
 
     this.agentService.getAgents().subscribe({
       next : (response) => {
-        this.agentsList = response
+        this.agentsList = response.filter(agent => agent.isAssignedToKiosk === false && agent.agentType === 'kiosk');
       },
       error : (error) => {
         console.log("Error : ",error);
@@ -96,7 +96,7 @@ export class KioskListComponent {
 
       this.kioskService.postKiosk(newKiosk).subscribe({
         next: (response) => {
-          const signalKiosk : kioskData = {
+          const signalKiosk : IKioskData = {
             agentId : null,
             agentName : null,
             id : response,
