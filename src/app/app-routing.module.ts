@@ -12,6 +12,7 @@ import { CategoryListComponent } from './components/trash-category/category-list
 import { TrashTypeListComponent } from './components/trash-type/trash-type-list/trash-type-list.component';
 import { RewardListComponent } from './components/reward/reward-list/reward-list.component';
 import { KioskListComponent } from './components/kiosk/kiosk-list/kiosk-list.component';
+import { HistoryComponent } from './components/history/history.component';
 
 const routes: Routes = [
   { path: '', redirectTo: 'login', pathMatch: 'full'},
@@ -25,6 +26,7 @@ const routes: Routes = [
   { path: 'trash-type-list', component: TrashTypeListComponent, pathMatch: 'full', canActivate: [] },
   { path: 'rewards', component: RewardListComponent, pathMatch: 'full', canActivate: [] },
   { path: 'kiosks', component: KioskListComponent, pathMatch: 'full', canActivate: [] },
+  { path: 'users-tracking/:cin/history', component: HistoryComponent, pathMatch: 'full', canActivate: [] },
 ];
 
 @NgModule({

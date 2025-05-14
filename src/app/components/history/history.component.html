@@ -1,0 +1,38 @@
+
+<nz-breadcrumb class="mb-5">
+  <nz-breadcrumb-item>
+    <nz-page-header (nzBack)="cancel()" nzBackIcon class="site-page-header" nzTitle="Citizen History" nzSubtitle=""></nz-page-header>
+  </nz-breadcrumb-item>
+  <nz-breadcrumb-item>
+    Citizen
+  </nz-breadcrumb-item>
+  <nz-breadcrumb-item>
+    History
+  </nz-breadcrumb-item>
+</nz-breadcrumb>
+
+
+<nz-table #middleTable nzBordered [nzData]="combinedHistory" [nzShowPagination]="false">
+      <thead>
+        <tr>
+          <th colspan="2">Deposit History</th>
+          <th colspan="2">Reward Hisotry</th>
+        </tr>
+        <tr>
+          <th>Deposit Date</th>
+          <th>Trash (Quantity/Unit)</th>
+          <th>Reward Date</th>
+          <th>Reward Name (Quantity)</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (data of middleTable.data; track $index) {
+          <tr>
+            <td>{{ data.deposit.depositDate }}</td>
+            <td>{{ data.deposit.depositTrashType }} ({{ data.deposit.depositQunatity }})</td>
+            <td>{{ data.reward.assignedDate }}</td>
+            <td>{{ data.reward.rewardName }} ({{ data.reward.rewardQuantity }})</td>
+          </tr>
+        }
+      </tbody>
+</nz-table>

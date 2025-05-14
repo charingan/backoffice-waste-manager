@@ -26,8 +26,21 @@ export class CitizenService {
     });
   }
 
-  getAllCitizens(): Observable<any>
+  getCitizens(params): Observable<any>
   {
-    return this.http.get(this.baseURL + '/' + this.controllerName + 'summaries')
+    let queryParams = new HttpParams();
+
+    Object.keys(params).forEach((key) => {
+      if (params[key] !== null) {
+        queryParams = queryParams.append(key, params[key]);
+      }
+    });
+
+    console.log("queryParams : ",queryParams);
+    
+
+    return this.http.get(this.baseURL + '/' + this.controllerName + 'summaries' , {
+      params : queryParams
+    })
   }
 }

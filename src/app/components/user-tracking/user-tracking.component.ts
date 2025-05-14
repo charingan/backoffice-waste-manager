@@ -6,6 +6,14 @@ import { Router } from '@angular/router';
 import { Location } from '@angular/common';
 import { CitizenService } from '../../services/citizen.service';
 
+interface IFilter {
+  cin : string | null,
+  fullName : string | null,
+  status : string | null,
+  phoneNumber : string | null,
+  address : string | null
+}
+
 @Component({
   selector: 'app-user-tracking',
   templateUrl: './user-tracking.component.html',
@@ -18,10 +26,18 @@ export class UserTrackingComponent {
   displayData : any
   allData : any
   total = 0;
-  pagingParams = { fullName: null, identityCard: null, status: null, pageSize: this.pageSize, pageNumber: this.pageIndex };
   listOfData: any[] = [];
 
+  citizenFilter : IFilter = {
+    cin : null,
+    fullName : null,
+    status : null,
+    phoneNumber : null,
+    address : null
+  }
+
   private location = inject(Location)
+  private route = inject(Router)
 
 
   filterForm!: FormGroup;
@@ -33,13 +49,14 @@ export class UserTrackingComponent {
       cin: [null],
       fullName: [null],
       status: [null],
+      address: [null],
       phoneNumber: [null,[Validators.maxLength(9)]],
     });
   }
 
   async ngOnInit(): Promise<void>
   {
-    this.citizenService.getAllCitizens().subscribe({
+    this.citizenService.getCitizens(this.citizenFilter).subscribe({
       next : (response) => {
         this.listOfData = response
         this.allData = response
@@ -71,9 +88,18 @@ export class UserTrackingComponent {
 
   async reset(): Promise<void>
   {
-    this.pageIndex = 1
-    this.citizenTable.nzPageIndex = 1;
-    this.pagingParams = {fullName:null, identityCard: null, status: null, pageNumber: this.pageIndex, pageSize: this.pageSize };
+    this.citizenFilter = {fullName:null, cin: null, status: null, phoneNumber: null , address : null };
+    this.citizenService.getCitizens(this.citizenFilter).subscribe({
+      next : (response) => {
+        this.listOfData = response
+        this.allData = response
+        console.log(this.listOfData);
+        
+      },
+      error : (error) => {
+        console.log('Error : ',error);
+      }
+    })
   }
   isVisibleMiddle = false;
   showModal(): void
@@ -85,14 +111,9 @@ export class UserTrackingComponent {
     this.filterForm.reset();
     this.isVisibleMiddle = false;
   }
-  isHistoryVisible = false;
-  depositHistory : any
-  rewardHistory : any
-  showHistory(depositHistory , rewardHistory)
+  showHistory(citizenIdentityCard)
   {
-    this.isHistoryVisible = true
-    this.depositHistory = depositHistory
-    this.rewardHistory = rewardHistory
+    this.router.navigate(['/users-tracking' , citizenIdentityCard , 'history'])
   }
   async search(): Promise<void>
   {
@@ -100,15 +121,32 @@ export class UserTrackingComponent {
     this.pageIndex = 1;
     this.citizenTable.nzPageIndex = 1;
     
-    this.pagingParams = {fullName: null, identityCard: null, status:null, pageNumber: this.pageIndex, pageSize: this.pageSize };
-    this.hideModal();
+    this.citizenFilter = {
+      address : this.filterForm.controls['address'].value,
+      cin : this.filterForm.controls['cin'].value,
+      fullName : this.filterForm.controls['fullName'].value,
+      phoneNumber : this.filterForm.controls['phoneNumber'].value ? "+212" + this.filterForm.controls['phoneNumber'].value : null,
+      status : this.filterForm.controls['status'].value,
+    };
+
+    this.citizenService.getCitizens(this.citizenFilter).subscribe({
+      next : (response) => {
+        console.log('response : ' , response);
+        console.log('listData : ' , this.listOfData);
+        this.listOfData = response
+        this.hideModal();
+      },
+      error : (error) => {
+        console.log("Error : ", error);
+      }
+    })
 
   }
   onQueryParamsChange(params: NzTableQueryParams): void
   {
     const { pageSize, pageIndex } = params;
-    this.pagingParams.pageSize = params.pageSize;
-    this.pagingParams.pageNumber = params.pageIndex;
+    // this.pagingParams.pageSize = params.pageSize;
+    // this.pagingParams.pageNumber = params.pageIndex;
     
     // this.loadTnbs();
   }

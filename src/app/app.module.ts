@@ -29,6 +29,7 @@ import { CategoryListComponent } from './components/trash-category/category-list
 import { TrashTypeListComponent } from './components/trash-type/trash-type-list/trash-type-list.component';
 import { RewardListComponent } from './components/reward/reward-list/reward-list.component';
 import { KioskListComponent } from './components/kiosk/kiosk-list/kiosk-list.component';
+import { HistoryComponent } from './components/history/history.component';
 
 
 registerLocaleData(fr);
@@ -51,6 +52,7 @@ registerLocaleData(fr);
     TrashTypeListComponent,
     RewardListComponent,
     KioskListComponent,
+    HistoryComponent,
   ],
   imports: [
     SharedModule,
