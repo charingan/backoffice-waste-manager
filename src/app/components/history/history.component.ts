@@ -25,8 +25,8 @@ export class HistoryComponent implements OnInit{
     this.userId = this.route.snapshot.paramMap.get('cin');
 
     const citizenFilter = {
-      cin : this.userId,
-      fullName : null,
+      cin : null,
+      fullName : this.userId,
       status : null,
       phoneNumber : null,
       address : null
@@ -39,8 +39,8 @@ export class HistoryComponent implements OnInit{
 
     console.log("Data : ",this.historyData);
     
-    const deposits = this.historyData.depositHistory ?? [];
-    const rewards = this.historyData.rewardHistory ?? [];
+    const deposits = this.historyData[0].depositHistory ?? [];
+    const rewards = this.historyData[0].rewardHistory ?? [];
 
     const maxLength = Math.max(deposits.length, rewards.length);
 
@@ -48,6 +48,9 @@ export class HistoryComponent implements OnInit{
       deposit: deposits[i] ?? null,
       reward: rewards[i] ?? null
     }));
+
+    console.log("Array : ",this.combinedHistory);
+    
   }
 
 

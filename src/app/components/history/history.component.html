@@ -12,7 +12,7 @@
 </nz-breadcrumb>
 
 
-<nz-table #middleTable nzBordered [nzData]="combinedHistory" [nzShowPagination]="false">
+<nz-table style="width: 95%;margin: 0 auto;" #middleTable nzBordered [nzData]="combinedHistory" [nzShowPagination]="false">
       <thead>
         <tr>
           <th colspan="2">Deposit History</th>
@@ -28,10 +28,10 @@
       <tbody>
         @for (data of middleTable.data; track $index) {
           <tr>
-            <td>{{ data.deposit.depositDate }}</td>
-            <td>{{ data.deposit.depositTrashType }} ({{ data.deposit.depositQunatity }})</td>
-            <td>{{ data.reward.assignedDate }}</td>
-            <td>{{ data.reward.rewardName }} ({{ data.reward.rewardQuantity }})</td>
+            <td>{{ data.deposit?.date | date }}</td>
+            <td>{{ data.deposit?.trashType }} {{ data.deposit?.depositQunatity }}</td>
+            <td>{{ data.reward?.assignedDate | date }}</td>
+            <td>{{ data.reward?.rewardName }} {{ data.reward?.rewardQuantity }}</td>
           </tr>
         }
       </tbody>

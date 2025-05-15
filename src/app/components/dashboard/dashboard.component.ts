@@ -125,8 +125,8 @@ export class DashboardComponent
     this.transactionService.getTransactionsWithTrashTypeCategoryWithWeight(this.filterData).subscribe({
       next: (response) => {
         console.log(response);
-
         this.getTotalTrashWeightByType = response
+        this.setupTotalTrashWeightByTypeColumnChart()
         console.log("Filter Works");
       },
       error: (error) => {
