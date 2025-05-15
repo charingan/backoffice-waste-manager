@@ -18,6 +18,13 @@ interface IAgent {
   isAssignedToKiosk: boolean;
 }
 
+interface IFilterAgent {
+  fullName : string | null,
+  phoneNumber : string | null,
+  identityCard : string | null,
+  agentType : string | null
+}
+
 @Component({
   selector: 'app-account-list',
   templateUrl: './account-list.component.html',
@@ -81,8 +88,13 @@ export class AccountListComponent implements OnInit {
   }
 
   ngOnInit(): void {
-
-    this.agentService.getAgents().subscribe({
+    const filterData : IFilterAgent = {
+      agentType : null,
+      fullName : null,
+      identityCard : null,
+      phoneNumber : null
+    }
+    this.agentService.getAgents(filterData).subscribe({
       next: (data) => {
         this.listOfAgents.set(data)
         this.allData = data
@@ -94,11 +106,23 @@ export class AccountListComponent implements OnInit {
 
   }
 
-    async reset(): Promise<void>
+  reset()
   {
-    this.pageIndex = 1
-    this.agentTable.nzPageIndex = 1;
-    this.pagingParams = {fullName:null, identityCard: null, agentType : null , phoneNumber : null, pageNumber: this.pageIndex, pageSize: this.pageSize };
+    const filterData : IFilterAgent = {
+      agentType : null,
+      fullName : null,
+      identityCard : null,
+      phoneNumber : null
+    }
+    this.agentService.getAgents(filterData).subscribe({
+      next: (data) => {
+        this.listOfAgents.set(data)
+        this.allData = data
+      },
+      error: (error) => {
+        console.log("Error has occured :",error);
+      }
+    })
   }
 
 
@@ -116,12 +140,24 @@ export class AccountListComponent implements OnInit {
 
   async search(): Promise<void>
   {
-
-    this.pageIndex = 1;
-    this.agentTable.nzPageIndex = 1;
+    const filterData : IFilterAgent = {
+      agentType : this.agentFilterForm.controls['agentType'].value,
+      fullName : this.agentFilterForm.controls['fullName'].value,
+      identityCard : this.agentFilterForm.controls['identityCard'].value,
+      phoneNumber : this.agentFilterForm.controls['phoneNumber'].value ? "+212" + this.agentFilterForm.controls['phoneNumber'].value : null
+    }
+    console.log('entered!');
     
-    this.pagingParams = {fullName: null, identityCard: null, phoneNumber:null, agentType : null, pageNumber: this.pageIndex, pageSize: this.pageSize };
-    this.hideModal();
+    this.agentService.getAgents(filterData).subscribe({
+      next : (response) => {
+        console.log(response);
+        this.listOfAgents.set(response)
+        this.hideModal();
+      },
+      error : (error) => {
+        console.log("Error : ",error);
+      }
+    })
 
   }
 

@@ -49,6 +49,12 @@ export class KioskListComponent {
 
 
   ngOnInit(): void {
+    const filterData = {
+      agentType : null,
+      fullName : null,
+      identityCard : null,
+      phoneNumber : null
+    }
     this.kioskService.getKiosks().subscribe({
       next: (response) => {
         console.log(response);
@@ -62,7 +68,7 @@ export class KioskListComponent {
       }
     })
 
-    this.agentService.getAgents().subscribe({
+    this.agentService.getAgents(filterData).subscribe({
       next : (response) => {
         this.agentsList = response.filter(agent => agent.isAssignedToKiosk === false && agent.agentType === 'kiosk');
       },

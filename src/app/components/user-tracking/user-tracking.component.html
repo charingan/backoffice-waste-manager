@@ -58,7 +58,7 @@
                             </nz-form-label>
                             <nz-form-control [nzSm]="14" [nzXs]="24" nzErrorTip="Veuillez saisir le numero de telephone">
                                 <nz-input-group nzAddOnBefore="+212">
-                                    <input type="text" nz-input formControlName="phoneNumber" />
+                                    <input placeholder="Saisir le numero de telephone" type="text" nz-input formControlName="phoneNumber" />
                                 </nz-input-group>
                             </nz-form-control>
                         </nz-form-item>
@@ -87,12 +87,12 @@
                     <th nzAlign="center" nzWidth="auto">CIN</th>
                     <th nzAlign="center" nzWidth="auto">Nom complet</th>
                     <th nzAlign="center" nzWidth="auto">Status</th>
+                    <th nzAlign="center" nzWidth="auto">Numero de telephone</th>
                     <th nzAlign="center" nzWidth="auto">Nombre de dépôts</th>
                     <th nzAlign="center" nzWidth="auto">Points accumulés</th>
                     <th nzAlign="center" nzWidth="auto">Points consommés</th>
                     <th nzAlign="center" nzWidth="auto">Solde actuel</th>
                     <th nzAlign="center" nzWidth="auto">Historique des dépôts/récompenses</th>
-                    <!-- <th nzAlign="center" nzWidth="auto">Historique des récompenses</th> -->
                 </tr>
             </thead>
             <tbody>
@@ -100,6 +100,7 @@
                     <td nzAlign="center">{{ data.cin }}</td>
                     <td nzAlign="center">{{ data.firstName + ' ' + data.lastName }}</td>
                     <td nzAlign="center">{{ data.status }}</td>
+                    <td nzAlign="center">{{ data.phoneNumber }}</td>
                     <td nzAlign="center">{{ data.depositCount }}</td>
                     <td nzAlign="center">{{ data.totalPointsGathered }}</td>
                     <td nzAlign="center">{{ data.totalPointsUsed }}</td>

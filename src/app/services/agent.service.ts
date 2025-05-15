@@ -1,4 +1,4 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { environment } from '../../environments/environment';
 import { Observable } from 'rxjs';
@@ -15,9 +15,18 @@ export class AgentService {
 
   constructor() { }
 
-  getAgents(): Observable<any>
+  getAgents(params): Observable<any>
   {
-    return this.http.get<any>(this.baseURL + '/Agent')
+    let queryParams = new HttpParams();
+    
+        Object.keys(params).forEach((key) => {
+          if (params[key] !== null) {
+            queryParams = queryParams.append(key, params[key]);
+          }
+        });
+    return this.http.get<any>(this.baseURL + '/Agent' , {
+      params : queryParams
+    })
   }
 
   getAgentById(id:any): Observable<any>

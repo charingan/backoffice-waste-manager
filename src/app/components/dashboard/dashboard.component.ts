@@ -64,6 +64,12 @@ export class DashboardComponent
 
   async ngOnInit(): Promise<void>
   {
+    const filterData = {
+      agentType : null,
+      fullName : null,
+      identityCard : null,
+      phoneNumber : null
+    }
     console.log(this.filterData);
     
     this.getTotalTrashWeightByType = await firstValueFrom(
@@ -75,7 +81,7 @@ export class DashboardComponent
     );
 
     this.agents = await firstValueFrom(
-      this.agentService.getAgents().pipe(
+      this.agentService.getAgents(filterData).pipe(
         map(data => data.filter(agent => agent.agentType === 'kiosk'))
       )
     )
