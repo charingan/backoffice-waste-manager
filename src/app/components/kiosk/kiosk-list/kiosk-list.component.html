@@ -5,7 +5,14 @@
 
         <nz-divider></nz-divider>
 
-        <nz-table #basicTable [nzData]="listOfKiosks()">
+        <nz-table #basicTable [nzData]="listOfKiosks()"
+          [nzPageSize]="pageSize"
+          [nzPageIndex]="pageIndex"
+          [nzShowSizeChanger]="true"
+          [nzShowPagination]="true"
+          (nzPageIndexChange)="onPageChange($event)"
+          (nzPageSizeChange)="onPageSizeChange($event)"
+          (nzQueryParams)="onQueryParamsChange($event)" [nzPageSizeOptions]="[5,10, 20, 30, 40]">
             <thead>
               <tr>
                 <th>Numéro de kiosk</th>
@@ -31,7 +38,7 @@
                       <nz-tag nzColor="red"><span nz-icon nzType="close-square"></span> Non affecté</nz-tag>
                       <nz-divider nzType="vertical"></nz-divider>
                       @if (editCache[data.id].edit) {
-                        <nz-select style="width: 30%;" nzShowSearch nzAllowClear nzPlaceHolder="Selectioné l'agent" [(ngModel)]="editCache[data.id].agent">
+                        <nz-select style="width: 30%;" (ngModelChange)="removeSelectedAgent(editCache[data.id].agent)" nzShowSearch nzAllowClear nzPlaceHolder="Selectioné l'agent" [(ngModel)]="editCache[data.id].agent">
                           @for (agent of agentsList; track $index) {
                             <nz-option [nzLabel]="agent.fullName" [nzValue]="agent.id"></nz-option>
                           }

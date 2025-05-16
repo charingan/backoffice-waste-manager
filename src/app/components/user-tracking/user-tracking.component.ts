@@ -145,10 +145,6 @@ export class UserTrackingComponent {
   onQueryParamsChange(params: NzTableQueryParams): void
   {
     const { pageSize, pageIndex } = params;
-    // this.pagingParams.pageSize = params.pageSize;
-    // this.pagingParams.pageNumber = params.pageIndex;
-    
-    // this.loadTnbs();
   }
   displayDeposit(depositId: any)
   {

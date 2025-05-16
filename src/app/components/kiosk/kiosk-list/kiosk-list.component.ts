@@ -4,6 +4,7 @@ import { KioskService } from '../../../services/kiosk.service';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { AgentService } from '../../../services/agent.service';
 import { NotificationService } from '../../../services/notification.service';
+import { NzTableQueryParams } from 'ng-zorro-antd/table';
 
 
 interface IKioskData {
@@ -22,6 +23,11 @@ interface IKioskData {
   styleUrl: './kiosk-list.component.css'
 })
 export class KioskListComponent {
+
+  pageIndex = 1;
+  pageSize = 5;
+  displayData : any
+  allData : any
 
   private location = inject(Location)
   private kioskService = inject(KioskService)
@@ -59,6 +65,7 @@ export class KioskListComponent {
       next: (response) => {
         console.log(response);
         this.listOfKiosks.set(response)
+        this.allData = response
         this.updateEditCache()
         console.log("kiosk signal : ",Object.values(this.listOfKiosks()));
         
@@ -79,6 +86,28 @@ export class KioskListComponent {
   }
 
 
+  updateDisplayData(): void {
+    const startIndex = (this.pageIndex - 1) * this.pageSize;
+    const endIndex = startIndex + this.pageSize;
+    this.displayData = this.allData.slice(startIndex, endIndex);
+  }
+
+  onPageChange(index: number): void {
+    this.pageIndex = index;
+    this.updateDisplayData();
+  }
+
+  onPageSizeChange(size: number): void {
+    this.pageSize = size;
+    this.pageIndex = 1; // reset to first page
+    this.updateDisplayData();
+  }
+
+  onQueryParamsChange(params: NzTableQueryParams): void
+  {
+    const { pageSize, pageIndex } = params;
+  }
+
   cancel()
   {
     this.location.back()
@@ -88,6 +117,11 @@ export class KioskListComponent {
 
   showModal(): void {
     this.isVisible = true;
+  }
+
+  removeSelectedAgent(selectedAgent)
+  {
+    // this.agentsList.filter(agent =|)
   }
 
   handleOk(): void {
@@ -149,6 +183,8 @@ export class KioskListComponent {
   {
     this.editCache[agentId].edit = true
   }
+
+
   lastestAgentSaved:any
   lastestAgentNameSaved:any
   saveAssign(kioskId , agentName)
