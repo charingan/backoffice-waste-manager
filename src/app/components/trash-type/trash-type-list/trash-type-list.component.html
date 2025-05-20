@@ -36,7 +36,7 @@
                                     <nz-tag nzColor="blue">
                                         Point : {{item.point}} 
                                         <nz-divider nzType="vertical"></nz-divider>
-                                        Value : {{item.value}} 
+                                        Dirhams : {{item.dirhams}} 
                                     </nz-tag>
                                     {{item.effectiveFrom | date}}
                                 </nz-timeline-item>
@@ -104,6 +104,21 @@
                             <nz-option [nzLabel]="item.name" [nzValue]="item.id"></nz-option>
                         }
                     </nz-select>
+                </nz-form-control>
+            </nz-form-item>
+
+
+            <nz-form-item nzLayout="vertical">
+                <nz-form-label [nzSpan]="7">Les points</nz-form-label>
+                <nz-form-control [nzSpan]="24" nzErrorTip="Veuillez saisir les points">
+                  <input formControlName="points" nz-input placeholder="Entrez les point" />
+                </nz-form-control>
+            </nz-form-item>
+
+            <nz-form-item nzLayout="vertical">
+                <nz-form-label [nzSpan]="7">Valeur en dirhams</nz-form-label>
+                <nz-form-control [nzSpan]="24" nzErrorTip="Veuillez saisir la valeur">
+                  <input formControlName="value" nz-input placeholder="Entrez la valeur de dechet" />
                 </nz-form-control>
             </nz-form-item>
         </form>

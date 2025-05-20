@@ -34,6 +34,8 @@ export class TrashTypeListComponent {
       name : [null , [Validators.required]],
       unit : [null , [Validators.required]],
       trashCategory : [null , [Validators.required]],
+      points : [null , [Validators.required]],
+      value : [null , [Validators.required]],
     })
   }
 
@@ -114,13 +116,40 @@ export class TrashTypeListComponent {
       console.log(trashType);
       this.trashTypeService.postTrashType(trashType).subscribe({
         next: (response) => {
-          const addedTrashType = {
-            name : this.trashTypeForm.controls['name'].value,
-            unit : Number.parseInt(this.trashTypeForm.controls['unit'].value) ==0 ? 'Kg' : 'Unit',
-            gatogoreId : this.trashTypeForm.controls['trashCategory'].value,
+          console.log(response);
+
+          const trashTypeWithPrice = {
+            value : 1,
+            effectiveFrom : new Date().toISOString(),
+            point : Number.parseFloat(this.trashTypeForm.controls['points'].value),
+            dirhams : Number.parseFloat(this.trashTypeForm.controls['value'].value),
+            wasteTypeId : this.trashTypeForm.controls['trashCategory'].value
           }
-          this.listOfTrashTypes.update(oldTrashType => [...oldTrashType,addedTrashType])
-          this.isVisible = false;
+          this.trashTypeService.postPriceForTrashType(trashTypeWithPrice).subscribe({
+            next : (secondResponse) => {
+              console.log(secondResponse);
+              const addedTrashType = {
+                name : this.trashTypeForm.controls['name'].value,
+                unit : Number.parseInt(this.trashTypeForm.controls['unit'].value) ==0 ? 'Kg' : 'Unit',
+                gatogoreId : this.trashTypeForm.controls['trashCategory'].value,
+                prices : [
+                  {
+                    value: 1,
+                    effectiveFrom: "2025-05-12T14:47:22.049096Z",
+                    point: 10,
+                    dirhams: 1,
+                  }
+                ]
+              }
+              this.listOfTrashTypes.update(oldTrashType => [...oldTrashType,addedTrashType])
+              this.isVisible = false;
+            },
+            error : (secondError) => {
+              console.log(secondError);
+            }
+          })
+          
+          
         },
         error: (error) => {
           console.log("Error: ",error);

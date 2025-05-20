@@ -21,4 +21,9 @@ export class TrashTypeService {
   {
     return this.http.post<any>(this.baseURL + '/' + this.controllerName, trashType)
   }
+
+  postPriceForTrashType(trashPrice): Observable<any>
+  {
+    return this.http.post<any>(this.baseURL +  '/' + 'PriceTrash' , trashPrice)
+  }
 }
