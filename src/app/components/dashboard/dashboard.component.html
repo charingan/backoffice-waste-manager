@@ -21,46 +21,64 @@
 
         @if (deposits != null) {
             <div class="row my-4">
-                <div style="background: #ECECEC; padding: 30px;">
-                    <nz-row [nzGutter]="16">
-                      <nz-col [nzSpan]="24">
-                        <nz-card>
-                          <nz-statistic
-                            [nzValue]="(deposits | number: '1.0-2')!"
-                            nzTitle="Total des dépôts"
-                            [nzPrefix]="prefixTplOne"
-                            [nzValueStyle]="{ color: '#3F8600' }"
-                          ></nz-statistic>
-                          <ng-template #prefixTplOne><span nzType="arrow-up"></span></ng-template>
-                        </nz-card>
-                      </nz-col>
-                    </nz-row>
+                <div class="cont">
+                    <div class="mini-cont">
+                        <!-- <nz-row [nzGutter]="16">
+                        <nz-col [nzSpan]="24">
+                            <nz-card>
+                            <nz-statistic
+                                [nzValue]="(deposits | number: '1.0-2')!"
+                                nzTitle="Total des dépôts"
+                                [nzPrefix]="prefixTplOne"
+                                [nzValueStyle]="{ color: '#3F8600' }"
+                            ></nz-statistic>
+                            <ng-template #prefixTplOne><span nz-icon nzType="arrow-up"></span></ng-template>
+                            </nz-card>
+                        </nz-col>
+                        </nz-row> -->
+                        <nz-row>
+                            <nz-card>
+                                <nz-col>
+                                    <nz-statistic [nzValue]="(deposits | number: '1.0-2')!" nzTitle="Total des dépôts" [nzPrefix]="prefixTpl"></nz-statistic>
+                                    <ng-template #prefixTpl><span nz-icon nzType="rise"></span></ng-template>
+                                </nz-col>
+                            </nz-card>
+                            <nz-col>
+                                <nz-card>
+                                    <nz-statistic [nzValue]="93" nzTitle="Total d'affectation" [nzSuffix]="suffixTpl"></nz-statistic>
+                                    <ng-template #suffixTpl><span nz-icon nzType="highlight"></span></ng-template>
+                                </nz-card>
+                            </nz-col>
+                        </nz-row>
+                    </div>
+                    <div class="row my-4">
+                        <div class="col-md-12">
+            
+                            <nz-spin [nzSpinning]="loadingTotalTrashWeightByType" nzTip="Chargement...">
+            
+                                <div *ngIf="loadingTotalTrashWeightByType" class="chart-loader"></div>
+                                <nz-card *ngIf="!loadingTotalTrashWeightByType" nzTitle="Poids total des déchets (classés par type)"
+                                    [nzExtra]="extraTemplate1">
+                                    <div class="chart chart-pie" [chart]="totalTrashWeightByTypeColumnChart"></div>
+            
+                                </nz-card>
+                                <ng-template #extraTemplate1>
+                                    <span nz-icon nzType="info-circle" nzTheme="outline" nz-tooltip
+                                        nzTooltipTitle="Poids total des déchets (classés par type)" nzTooltipPlacement="bottomLeft"
+                                        [nzTooltipArrowPointAtCenter]="true"></span>
+                                </ng-template>
+            
+                            </nz-spin>
+            
+                        </div>
+                    </div>
                 </div>
+
             </div>
     
             
     
     
-            <div class="row my-4">
-                <div class="col-md-12">
-    
-                    <nz-spin [nzSpinning]="loadingTotalTrashWeightByType" nzTip="Chargement...">
-    
-                        <div *ngIf="loadingTotalTrashWeightByType" class="chart-loader"></div>
-                        <nz-card *ngIf="!loadingTotalTrashWeightByType" nzTitle="Poids total des déchets (classés par type)"
-                            [nzExtra]="extraTemplate1">
-                            <div class="chart chart-pie" [chart]="totalTrashWeightByTypeColumnChart"></div>
-    
-                        </nz-card>
-                        <ng-template #extraTemplate1>
-                            <span nz-icon nzType="info-circle" nzTheme="outline" nz-tooltip
-                                nzTooltipTitle="Poids total des déchets (classés par type)" nzTooltipPlacement="bottomLeft"
-                                [nzTooltipArrowPointAtCenter]="true"></span>
-                        </ng-template>
-    
-                    </nz-spin>
-    
-                </div>
-            </div>
+
         }
 </div>

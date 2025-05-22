@@ -29,20 +29,25 @@
                   <td>{{ data.name }}</td>
                   <td>{{ data.unit }}</td>
                   <td>
+                      @if (data.prices.length !== 0) {
                         <div class="time-line">
-                            <nz-timeline>
-                                @for (item of data.prices; track $index) {
-                                <nz-timeline-item>
-                                    <nz-tag nzColor="blue">
-                                        Point : {{item.point}} 
-                                        <nz-divider nzType="vertical"></nz-divider>
-                                        Dirhams : {{item.dirhams}} 
-                                    </nz-tag>
-                                    {{item.effectiveFrom | date}}
-                                </nz-timeline-item>
-                                }
-                            </nz-timeline>
+                          <nz-timeline>
+                              @for (item of data.prices; track $index) {
+                              <nz-timeline-item>
+                                  <nz-tag nzColor="blue">
+                                      Point : {{item.point}} 
+                                      <nz-divider nzType="vertical"></nz-divider>
+                                      Dirhams : {{item.dirhams}} 
+                                  </nz-tag>
+                                  {{item.effectiveFrom | date}}
+                              </nz-timeline-item>
+                              }
+                          </nz-timeline>
                         </div>
+                      }
+                      @else {
+                        Hello
+                      }
                   </td>
                   <td>
                     <div class="action-btn">

@@ -30,4 +30,9 @@ export class KioskService {
   {
     return this.http.post<any>(this.baseURL + '/KioskAssignment/assign' , data)
   }
+
+  unassignKiosk(data): Observable<any>
+  {
+    return this.http.put(this.baseURL + '/KioskAssignment/unassign-agent' , data)
+  }
 }

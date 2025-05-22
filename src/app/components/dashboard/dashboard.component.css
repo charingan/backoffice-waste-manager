@@ -37,3 +37,25 @@ nz-spin nz-card{
     gap: 1rem;
     margin-top: 3rem;
 }
+
+.cont{
+    display: grid;
+    grid-template-columns: 1fr 4fr;
+}
+
+.mini-cont{
+    text-align: center;
+    /* align-self: center; */
+}
+
+.mini-cont nz-row{
+    display: grid;
+    grid-template-columns: 1fr;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+    width: fit-content;
+}
+
+nz-statistic{
+}

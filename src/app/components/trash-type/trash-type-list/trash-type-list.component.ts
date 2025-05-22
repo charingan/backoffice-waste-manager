@@ -51,6 +51,8 @@ export class TrashTypeListComponent {
   {
     this.trashTypeService.getAll().subscribe({
       next: (response) => {
+        console.log(response);
+        
         this.listOfTrashTypes.set(response)
         this.allData = response;
         this.updateDisplayData();
