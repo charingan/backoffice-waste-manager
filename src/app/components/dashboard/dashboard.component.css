@@ -55,7 +55,25 @@ nz-spin nz-card{
     align-items: center;
     height: 100%;
     width: fit-content;
+    min-width: 0;
 }
 
 nz-statistic{
+}
+
+@media (max-width: 1600px) {
+    .cont{
+        display: grid;
+        grid-template-columns: 1fr;
+    }   
+
+    .mini-cont{
+        display: flex;
+        justify-content: center;
+    }
+
+    .mini-cont nz-row{
+        display: flex;
+        gap: 1rem;
+    }   
 }

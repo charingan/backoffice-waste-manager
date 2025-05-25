@@ -46,7 +46,30 @@
                         </div>
                       }
                       @else {
-                        Hello
+                        @if (!editCache[data.id].edit) {
+                          <a class="relative inline-block px-4 py-2 font-medium text-blue-600 group" (click)="togglePrice(data.id)">
+                          <span class="absolute inset-0 w-0 bg-blue-100 transition-all duration-300 ease-out group-hover:w-full rounded-md"></span>
+                          <span class="relative z-10">
+                            <span nz-icon nzType="plus"></span>
+                            Ajouter les points avec son prix
+                          </span>
+                        </a>
+                        }
+                        @else {
+                          <nz-input-number nzPlaceHolder="Points" type="text" nz-input [(ngModel)]="editCache[data.id].points" style="width:100px; text-align: center;" />
+                          <input
+                            type="text"
+                            disabled
+                            nz-input
+                            placeholder="~"
+                            class="demo-input-split"
+                            style="width: 30px; border-left: 0px; border-right: 0px; pointer-events: none; background-color: rgb(255, 255, 255);"
+                          />
+                          <nz-input-number nzPlaceHolder="Prix (DH)" type="text" nz-input [(ngModel)]="editCache[data.id].price" style="width:100px; text-align: center;"/>
+
+                          <button nz-popconfirm nzPopconfirmTitle="Êtes-vous sûr de sauvegarder?" style="margin-right: .5rem;margin-left: 1rem;" nz-button nzType="primary" (nzOnConfirm)="savePrice(data.id)"><span nz-icon nzType="check"></span>Valider</button>
+                          <button nz-popconfirm nzPopconfirmTitle="Êtes-vous sûr d'annuler?" nz-button nzType="default" (nzOnConfirm)="cancelPrice(data.id)"><span nz-icon nzType="close"></span>Annuler</button>
+                        }
                       }
                   </td>
                   <td>
@@ -109,21 +132,6 @@
                             <nz-option [nzLabel]="item.name" [nzValue]="item.id"></nz-option>
                         }
                     </nz-select>
-                </nz-form-control>
-            </nz-form-item>
-
-
-            <nz-form-item nzLayout="vertical">
-                <nz-form-label [nzSpan]="7">Les points</nz-form-label>
-                <nz-form-control [nzSpan]="24" nzErrorTip="Veuillez saisir les points">
-                  <input formControlName="points" nz-input placeholder="Entrez les point" />
-                </nz-form-control>
-            </nz-form-item>
-
-            <nz-form-item nzLayout="vertical">
-                <nz-form-label [nzSpan]="7">Valeur en dirhams</nz-form-label>
-                <nz-form-control [nzSpan]="24" nzErrorTip="Veuillez saisir la valeur">
-                  <input formControlName="value" nz-input placeholder="Entrez la valeur de dechet" />
                 </nz-form-control>
             </nz-form-item>
         </form>
