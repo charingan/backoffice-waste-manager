@@ -3,6 +3,7 @@ import { Component, inject, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { CitizenService } from '../../services/citizen.service';
 import { firstValueFrom } from 'rxjs';
+import { NzTableQueryParams } from 'ng-zorro-antd/table';
 
 @Component({
   selector: 'app-history',
@@ -14,6 +15,14 @@ export class HistoryComponent implements OnInit{
   userId : any
   historyData:any
   combinedHistory:any
+
+
+  pageIndex = 1;
+  pageSize = 5;
+  displayData : any
+  allData : any
+  total = 0;
+  listOfData: any[] = [];
 
 
   private route = inject(ActivatedRoute)
@@ -51,6 +60,29 @@ export class HistoryComponent implements OnInit{
 
     console.log("Array : ",this.combinedHistory);
     
+  }
+
+
+    updateDisplayData(): void {
+    const startIndex = (this.pageIndex - 1) * this.pageSize;
+    const endIndex = startIndex + this.pageSize;
+    this.displayData = this.allData.slice(startIndex, endIndex);
+  }
+
+  onPageChange(index: number): void {
+    this.pageIndex = index;
+    this.updateDisplayData();
+  }
+
+  onPageSizeChange(size: number): void {
+    this.pageSize = size;
+    this.pageIndex = 1; // reset to first page
+    this.updateDisplayData();
+  }
+
+  onQueryParamsChange(params: NzTableQueryParams): void
+  {
+    const { pageSize, pageIndex } = params;
   }
 
 

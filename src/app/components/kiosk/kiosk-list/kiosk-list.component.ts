@@ -61,6 +61,21 @@ export class KioskListComponent {
       identityCard : null,
       phoneNumber : null
     }
+
+    this.getKiosks()
+
+    this.agentService.getAgents(filterData).subscribe({
+      next : (response) => {
+        this.agentsList = response.filter(agent => agent.isAssignedToKiosk === false && agent.agentType === 'kiosk');
+      },
+      error : (error) => {
+        console.log("Error : ",error);
+      }
+    })
+  }
+
+  getKiosks()
+  {
     this.kioskService.getKiosks().subscribe({
       next: (response) => {
         console.log(response);
@@ -72,15 +87,6 @@ export class KioskListComponent {
       },
       error: (error) => {
         console.log("Error :",error);
-      }
-    })
-
-    this.agentService.getAgents(filterData).subscribe({
-      next : (response) => {
-        this.agentsList = response.filter(agent => agent.isAssignedToKiosk === false && agent.agentType === 'kiosk');
-      },
-      error : (error) => {
-        console.log("Error : ",error);
       }
     })
   }
@@ -190,6 +196,7 @@ export class KioskListComponent {
     this.kioskService.unassignKiosk({assignmentId : kiosk.id}).subscribe({
       next : (response) => {
         console.log(response);
+        this.getKiosks()
       },
       error : (error) => {
         console.log("Error : ",error);

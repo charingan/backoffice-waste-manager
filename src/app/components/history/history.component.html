@@ -12,7 +12,15 @@
 </nz-breadcrumb>
 
 
-<nz-table style="width: 95%;margin: 0 auto;" #middleTable nzBordered [nzData]="combinedHistory" [nzShowPagination]="false">
+<nz-table style="width: 95%;margin: 0 auto;" #middleTable nzBordered [nzData]="combinedHistory"
+    [nzPageSize]="pageSize"
+    [nzPageIndex]="pageIndex"
+    [nzShowSizeChanger]="true"
+    [nzShowPagination]="true"
+    (nzPageIndexChange)="onPageChange($event)"
+    (nzPageSizeChange)="onPageSizeChange($event)"
+    (nzQueryParams)="onQueryParamsChange($event)" [nzPageSizeOptions]="[5,10, 20, 30, 40]"
+>
       <thead>
         <tr>
           <th colspan="2">Deposit History</th>

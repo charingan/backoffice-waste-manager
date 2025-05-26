@@ -57,7 +57,7 @@
                             <nz-spin [nzSpinning]="loadingTotalTrashWeightByType" nzTip="Chargement...">
             
                                 <div *ngIf="loadingTotalTrashWeightByType" class="chart-loader"></div>
-                                <nz-card *ngIf="!loadingTotalTrashWeightByType" nzTitle="Poids total des déchets (classés par type)"
+                                <nz-card style="width: 99%;" *ngIf="!loadingTotalTrashWeightByType" nzTitle="Poids total des déchets (classés par type)"
                                     [nzExtra]="extraTemplate1">
                                     <div class="chart chart-pie" [chart]="totalTrashWeightByTypeColumnChart"></div>
             

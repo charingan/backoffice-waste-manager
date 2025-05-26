@@ -17,6 +17,7 @@ export class TrashTypeListComponent {
   categories:any[] = []
 
   editCache: { [key: string]: { edit: boolean; points: number ; price : number} } = {};
+  // todaysDate = new Date().toISOString()
 
 
 
@@ -174,7 +175,7 @@ export class TrashTypeListComponent {
     this.trashTypeService.postPriceForTrashType(trashTypeWithPrice).subscribe({
       next : (response) => {
         console.log(response);
-        
+        this.getListTrashTypes()
         // const addedTrashType = {
         //   name : this.trashTypeForm.controls['name'].value,
         //   unit : Number.parseInt(this.trashTypeForm.controls['unit'].value) ==0 ? 'Kg' : 'Unit',
@@ -206,4 +207,5 @@ export class TrashTypeListComponent {
   {
     this.editCache[trashId].edit = false
   }
+
 }

@@ -16,5 +16,14 @@
 }
 
 .time-line{
-    transform: translate(0, 10%);
+    transform: translate(0, 0%);
+}
+
+.edit-a{
+    color: green;
+}
+
+a:hover .text-span{
+    color: rgb(31, 169, 31);
+    transition: .3s ease-in-out;
 }
