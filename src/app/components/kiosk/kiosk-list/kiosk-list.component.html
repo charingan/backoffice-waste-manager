@@ -6,13 +6,14 @@
         <nz-divider></nz-divider>
 
         <nz-table #basicTable [nzData]="listOfKiosks()"
-          [nzPageSize]="pageSize"
-          [nzPageIndex]="pageIndex"
-          [nzShowSizeChanger]="true"
-          [nzShowPagination]="true"
-          (nzPageIndexChange)="onPageChange($event)"
-          (nzPageSizeChange)="onPageSizeChange($event)"
-          (nzQueryParams)="onQueryParamsChange($event)" [nzPageSizeOptions]="[5,10, 20, 30, 40]">
+            [nzPageSize]="pageSize"
+            [nzPageIndex]="pageIndex"
+            [nzShowSizeChanger]="true"
+            [nzShowPagination]="true"
+            (nzPageIndexChange)="onPageChange($event)"
+            (nzPageSizeChange)="onPageSizeChange($event)"
+            (nzQueryParams)="onQueryParamsChange($event)" [nzPageSizeOptions]="[5,10, 20, 30, 40]"
+          >
             <thead>
               <tr>
                 <th>Numéro de kiosk</th>
@@ -30,9 +31,13 @@
                   </td>
                   <td>
                     @if (data.isAssigned) {
-                      <nz-tag nzColor="green"><span nz-icon nzType="check-square"></span> Affecté</nz-tag>
+                      <nz-tag nzColor="green"><span nz-icon nzType="check-square"></span> Affecté
+                        <nz-divider nzType="vertical"></nz-divider>
+                        {{ data.agentName }}
+                      </nz-tag>
+                      
                       <nz-divider nzType="vertical"></nz-divider>
-                      {{ data.agentName }}
+                      <button nz-button nzType="link" nzDanger nz-popconfirm nzPopconfirmTitle="Êtes-vous sûr?" (nzOnConfirm)="unassign(data)"><span nz-icon nzType="stop"></span> Annuler l'affectation</button>
                     }
                     @else {
                       <nz-tag nzColor="red"><span nz-icon nzType="close-square"></span> Non affecté</nz-tag>
@@ -43,11 +48,11 @@
                             <nz-option [nzLabel]="agent.fullName" [nzValue]="agent.id"></nz-option>
                           }
                         </nz-select>
-                        <button nz-popconfirm nzPopconfirmTitle="Êtes-vous sûr de sauvegarder?" style="margin-right: 1rem;margin-left: 1rem;" nz-button nzType="primary" (nzOnConfirm)="saveAssign(data.id , data.agentName)"><span nz-icon nzType="check"></span>Sauvegarder</button>
+                        <button nz-popconfirm nzPopconfirmTitle="Êtes-vous sûr de sauvegarder?" style="margin-right: 1rem;margin-left: 1rem;" nz-button nzType="primary" (nzOnConfirm)="saveAssign(data.id , data.agentName)"><span nz-icon nzType="check"></span>Affecter</button>
                         <button nz-popconfirm nzPopconfirmTitle="Êtes-vous sûr d'annuler?" nz-button nzType="default" (nzOnConfirm)="cancelAssign(data.id)"><span nz-icon nzType="close"></span>Annuler</button>
                       }
                       @else {
-                        <a (click)="assign(data.id)"><span nz-icon nzType="swap"></span> Affecté</a>
+                        <button nz-button nzType="link" (click)="assign(data.id)"><span nz-icon nzType="swap"></span> Affecté</button>
                       }
                     }
                   </td>
@@ -56,16 +61,16 @@
                         <button nz-button nzSize="large" nzType="dashed"><span nz-icon [nzType]="'edit'"></span>Modifier</button>
                         <button nz-button nzSize="large" nzType="dashed" nzDanger><span nz-icon [nzType]="'close'"></span>Supprimer</button>
                     </div>
-                    <!-- <nz-divider nzType="vertical"></nz-divider> -->
                   </td>
                 </tr>
               }
             </tbody>
             <tfoot nzSummary>
-                <tr>
+                <tr style="background-color: #fafafa;">
                   <td>
                     <button nz-button nzType="default" (click)="showModal()"><span nz-icon [nzType]="'plus'"></span>Nouveau kiosk</button>
                   </td>
+                  <td></td>
                   <td></td>
                   <td></td>
                 </tr>

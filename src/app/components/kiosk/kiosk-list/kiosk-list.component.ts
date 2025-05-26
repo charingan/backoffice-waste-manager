@@ -185,6 +185,18 @@ export class KioskListComponent {
     this.editCache[agentId].edit = true
   }
 
+  unassign(kiosk)
+  {
+    this.kioskService.unassignKiosk({assignmentId : kiosk.id}).subscribe({
+      next : (response) => {
+        console.log(response);
+      },
+      error : (error) => {
+        console.log("Error : ",error);
+      }
+    })
+  }
+
 
   lastestAgentSaved:any
   lastestAgentNameSaved:any

@@ -3,6 +3,7 @@ import { TrashTypeService } from '../../../services/trashType.service';
 import { Location } from '@angular/common';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { TrashCategoryService } from '../../../services/trash-category.service';
+import { NotificationService } from '../../../services/notification.service';
 
 @Component({
   selector: 'app-trash-type-list',
@@ -14,6 +15,9 @@ export class TrashTypeListComponent {
   listOfTrashTypes = signal<any[]>([])
   units:any[] = ['unit' , 'kg']
   categories:any[] = []
+
+  editCache: { [key: string]: { edit: boolean; points: number ; price : number} } = {};
+
 
 
   pageIndex = 1;
@@ -27,6 +31,7 @@ export class TrashTypeListComponent {
   private fb = inject(FormBuilder)
   private trashTypeService = inject(TrashTypeService)
   private categoryService = inject(TrashCategoryService)
+  private notificationService = inject(NotificationService)
 
   constructor()
   {
@@ -34,8 +39,6 @@ export class TrashTypeListComponent {
       name : [null , [Validators.required]],
       unit : [null , [Validators.required]],
       trashCategory : [null , [Validators.required]],
-      points : [null , [Validators.required]],
-      value : [null , [Validators.required]],
     })
   }
 
@@ -51,9 +54,13 @@ export class TrashTypeListComponent {
   {
     this.trashTypeService.getAll().subscribe({
       next: (response) => {
+        console.log(response);
+        
         this.listOfTrashTypes.set(response)
         this.allData = response;
         this.updateDisplayData();
+        this.updateEditCache();
+
       },
       error: (error) => {
         console.log("Error :",error);
@@ -117,39 +124,6 @@ export class TrashTypeListComponent {
       this.trashTypeService.postTrashType(trashType).subscribe({
         next: (response) => {
           console.log(response);
-
-          const trashTypeWithPrice = {
-            value : 1,
-            effectiveFrom : new Date().toISOString(),
-            point : Number.parseFloat(this.trashTypeForm.controls['points'].value),
-            dirhams : Number.parseFloat(this.trashTypeForm.controls['value'].value),
-            wasteTypeId : this.trashTypeForm.controls['trashCategory'].value
-          }
-          this.trashTypeService.postPriceForTrashType(trashTypeWithPrice).subscribe({
-            next : (secondResponse) => {
-              console.log(secondResponse);
-              const addedTrashType = {
-                name : this.trashTypeForm.controls['name'].value,
-                unit : Number.parseInt(this.trashTypeForm.controls['unit'].value) ==0 ? 'Kg' : 'Unit',
-                gatogoreId : this.trashTypeForm.controls['trashCategory'].value,
-                prices : [
-                  {
-                    value: 1,
-                    effectiveFrom: "2025-05-12T14:47:22.049096Z",
-                    point: 10,
-                    dirhams: 1,
-                  }
-                ]
-              }
-              this.listOfTrashTypes.update(oldTrashType => [...oldTrashType,addedTrashType])
-              this.isVisible = false;
-            },
-            error : (secondError) => {
-              console.log(secondError);
-            }
-          })
-          
-          
         },
         error: (error) => {
           console.log("Error: ",error);
@@ -172,4 +146,64 @@ export class TrashTypeListComponent {
 
 
 
+  togglePrice(trashId)
+  {
+    this.editCache[trashId].edit = true
+  }
+
+
+  updateEditCache(): void {
+    this.listOfTrashTypes().forEach(item => {
+      this.editCache[item.id] = {
+        edit: false,
+        points: 0,
+        price: 0
+      };
+    });
+  }
+
+  savePrice(trashId)
+  {
+    const trashTypeWithPrice = {
+      value : 1,
+      effectiveFrom : new Date().toISOString(),
+      point : this.editCache[trashId].points,
+      dirhams : this.editCache[trashId].price,
+      wasteTypeId : trashId
+    }
+    this.trashTypeService.postPriceForTrashType(trashTypeWithPrice).subscribe({
+      next : (response) => {
+        console.log(response);
+        
+        // const addedTrashType = {
+        //   name : this.trashTypeForm.controls['name'].value,
+        //   unit : Number.parseInt(this.trashTypeForm.controls['unit'].value) ==0 ? 'Kg' : 'Unit',
+        //   gatogoreId : this.trashTypeForm.controls['trashCategory'].value,
+        //   prices : [
+        //     {
+        //       value: 1,
+        //       effectiveFrom: "2025-05-12T14:47:22.049096Z",
+        //       point: 10,
+        //       dirhams: 1,
+        //     }
+        //   ]
+        // }
+        // this.listOfTrashTypes.update(oldTrashType => [...oldTrashType,addedTrashType])
+
+        this.notificationService.notify(this.notificationService.messages.success, "Le prix a été affecté avec success", "Prix affecté!");
+        this.editCache[trashId].edit = false
+      },
+      error : (secondError) => {
+        console.log(secondError);
+        this.notificationService.notify(this.notificationService.messages.error, "Le Prix n'été pas affecté", "Prix pas affecté!");
+        this.editCache[trashId].edit = false
+      }
+    })
+  }
+
+
+  cancelPrice(trashId)
+  {
+    this.editCache[trashId].edit = false
+  }
 }
