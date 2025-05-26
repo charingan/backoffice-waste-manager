@@ -193,13 +193,15 @@ export class KioskListComponent {
 
   unassign(kiosk)
   {
-    this.kioskService.unassignKiosk({assignmentId : kiosk.id}).subscribe({
+    this.kioskService.unassignKiosk({assignmentId : kiosk.assignedId}).subscribe({
       next : (response) => {
+        this.notificationService.notify(this.notificationService.messages.success, "Kiosk a été désaffecté avec success", "Kiosk désaffecté!");
         console.log(response);
         this.getKiosks()
       },
       error : (error) => {
         console.log("Error : ",error);
+        this.notificationService.notify(this.notificationService.messages.error, "Kiosk n'été pas désaffecté", "Kiosk pas désaffecté!");
       }
     })
   }
@@ -228,7 +230,7 @@ export class KioskListComponent {
         );
         this.notificationService.notify(this.notificationService.messages.success, "Kiosk a été affecté avec success", "Kiosk affecté!");
         this.editCache[kioskId].edit = false
-
+        this.getKiosks()
       },
       error : (error) => {
         console.log("Error :",error);
