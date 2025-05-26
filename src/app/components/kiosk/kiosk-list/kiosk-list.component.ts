@@ -121,7 +121,8 @@ export class KioskListComponent {
 
   removeSelectedAgent(selectedAgent)
   {
-    // this.agentsList.filter(agent =|)
+    const agentIndex = this.agentsList.findIndex(agent => agent === selectedAgent)
+    this.agentsList.slice(agentIndex)
   }
 
   handleOk(): void {
