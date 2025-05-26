@@ -13,13 +13,59 @@ export class AppComponent {
   userFullName: any;
   userFullNameAbbr: any;
 
-  tnbFilterRoutes = ["tnb-filter",
-    "tnb-article/info",
-    "tnb-article/file"];
+  userTrackingrRoutes = ["users-tracking",
+  "users-tracking/Casper/history"];
+
+  dashboardRoutes = ["dashboard"];
+
+  agentListRoutes = ["account-list"];
+
+  kioskListRoutes = ["kiosks"];
+
+  rewardListRoutes = ["rewards"];
+
+  TrashTypeListRoutes = ["trash-type-list"];
+
+  trashTypeCategoryRoutes = ["category-list"];
+
+
+
+
+
   
-  isFilter(): boolean {
+  isDashboard(): boolean {
     const substring = this.router.url;
-    return this.tnbFilterRoutes.some(item => substring.slice(1).includes(item));
+    return this.dashboardRoutes.some(item => substring.slice(1).includes(item));
+  }
+
+  isUserTracking(): boolean {
+    const substring = this.router.url;
+    return this.userTrackingrRoutes.some(item => substring.slice(1).includes(item));
+  }
+
+  isAgentList(): boolean {
+    const substring = this.router.url;
+    return this.agentListRoutes.some(item => substring.slice(1).includes(item));
+  }
+
+  isKioskList(): boolean {
+    const substring = this.router.url;
+    return this.kioskListRoutes.some(item => substring.slice(1).includes(item));
+  }
+
+  isRewardList(): boolean {
+    const substring = this.router.url;
+    return this.rewardListRoutes.some(item => substring.slice(1).includes(item));
+  }
+
+  isTrashTypeList(): boolean {
+    const substring = this.router.url;
+    return this.TrashTypeListRoutes.some(item => substring.slice(1).includes(item));
+  }
+
+  isTrashCategoryList(): boolean {
+    const substring = this.router.url;
+    return this.trashTypeCategoryRoutes.some(item => substring.slice(1).includes(item));
   }
 
   constructor(public accountService: AccountService, private route: ActivatedRoute, private router: Router, private permissionsService: NgxPermissionsService) {

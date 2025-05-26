@@ -37,10 +37,30 @@
         @for (data of middleTable.data; track $index) {
           <tr>
             <td nz-typography><mark>{{ data.deposit?.date | date }}</mark></td>
-            <td>{{ data.deposit?.trashType }} {{ data.deposit?.depositQunatity }}</td>
+            @if (data.deposit?.trashType) {
+              <td><span nz-typography nzType="success">{{ data.deposit?.trashType }}</span> ( <span nz-typography><u>{{ data.deposit?.quantity }} Unité</u></span> - <span nz-typography><u>{{ data.deposit?.unit }} KG</u></span> )</td>
+            }
+            @else {
+              <td></td>
+            }
             <td nz-typography><mark>{{ data.reward?.assignedDate | date }}</mark></td>
-            <td>{{ data.reward?.rewardName }} {{ data.reward?.rewardQuantity }}</td>
+            @if (data.reward?.rewardName) {
+              <td><span nz-typography nzType="success">{{ data.reward?.rewardName }}</span> ( <span nz-typography><u>{{ data.reward?.quantity }} Unité</u></span> )</td>
+            }
+            @else {
+              <td></td>
+            }
           </tr>
         }
       </tbody>
+      <!-- <tfoot nzSummary style="background-color: #fafafa;">
+          <tr>
+            <td>
+
+            </td>
+            <td></td>
+            <td></td>
+            <td></td>
+          </tr>
+      </tfoot> -->
 </nz-table>

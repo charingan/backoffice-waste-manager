@@ -64,31 +64,31 @@
       border: none;
     "
   >
-    <li nz-menu-item [nzSelected]="isFilter()" routerLink="/dashboard">
+    <li nz-menu-item [nzSelected]="isDashboard()" routerLink="/dashboard">
       <span nz-icon nzType="line-chart"></span>
       <span>Tableau de bord</span>
     </li>
-    <li nz-menu-item [nzSelected]="isFilter()" routerLink="/account-list">
+    <li nz-menu-item [nzSelected]="isAgentList()" routerLink="/account-list">
       <span nz-icon nzType="user"></span>
       <span>Liste des agents</span>
     </li>
-    <li nz-menu-item [nzSelected]="isFilter()" routerLink="/users-tracking">
+    <li nz-menu-item [nzSelected]="isUserTracking()" routerLink="/users-tracking">
       <span nz-icon nzType="user-add"></span>
       <span>Liste des citoyen</span>
     </li>
-    <li nz-menu-item [nzSelected]="isFilter()" routerLink="/kiosks">
+    <li nz-menu-item [nzSelected]="isKioskList()" routerLink="/kiosks">
       <span nz-icon nzType="bank"></span>
       <span>Liste des kiosks</span>
     </li>
-    <li nz-menu-item [nzSelected]="isFilter()" routerLink="/rewards">
+    <li nz-menu-item [nzSelected]="isRewardList()" routerLink="/rewards">
       <span nz-icon nzType="product"></span>
       <span>Liste des recomponses</span>
     </li>
-    <li nz-menu-item [nzSelected]="isFilter()" routerLink="/trash-type-list">
+    <li nz-menu-item [nzSelected]="isTrashTypeList()" routerLink="/trash-type-list">
       <span nz-icon nzType="delete"></span>
       <span>Liste des déchets</span>
     </li>
-    <li nz-menu-item [nzSelected]="isFilter()" routerLink="/category-list">
+    <li nz-menu-item [nzSelected]="isTrashCategoryList()" routerLink="/category-list">
       <span nz-icon nzType="tags"></span>
       <span>Les categories de déchet</span>
     </li>
