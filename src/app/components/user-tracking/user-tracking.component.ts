@@ -7,6 +7,7 @@ import { Location } from '@angular/common';
 import { CitizenService } from '../../services/citizen.service';
 
 interface IFilter {
+  id : string | null,
   cin : string | null,
   fullName : string | null,
   status : string | null,
@@ -29,6 +30,7 @@ export class UserTrackingComponent {
   listOfData: any[] = [];
 
   citizenFilter : IFilter = {
+    id : null,
     cin : null,
     fullName : null,
     status : null,
@@ -88,7 +90,7 @@ export class UserTrackingComponent {
 
   async reset(): Promise<void>
   {
-    this.citizenFilter = {fullName:null, cin: null, status: null, phoneNumber: null , address : null };
+    this.citizenFilter = {id : null, fullName:null, cin: null, status: null, phoneNumber: null , address : null };
     this.citizenService.getCitizens(this.citizenFilter).subscribe({
       next : (response) => {
         this.listOfData = response
@@ -111,9 +113,9 @@ export class UserTrackingComponent {
     this.filterForm.reset();
     this.isVisibleMiddle = false;
   }
-  showHistory(citizenIdentityCard)
+  showHistory(citizenId)
   {
-    this.router.navigate(['/users-tracking' , citizenIdentityCard , 'history'])
+    this.router.navigate(['/users-tracking' , citizenId , 'history'])
   }
   async search(): Promise<void>
   {
@@ -122,6 +124,7 @@ export class UserTrackingComponent {
     this.citizenTable.nzPageIndex = 1;
     
     this.citizenFilter = {
+      id : null,
       address : this.filterForm.controls['address'].value,
       cin : this.filterForm.controls['cin'].value,
       fullName : this.filterForm.controls['fullName'].value,

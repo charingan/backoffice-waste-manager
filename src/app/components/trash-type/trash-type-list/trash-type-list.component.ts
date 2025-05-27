@@ -13,7 +13,6 @@ import { NotificationService } from '../../../services/notification.service';
 export class TrashTypeListComponent {
   trashTypeForm!:FormGroup
   listOfTrashTypes = signal<any[]>([])
-  units:any[] = ['unit' , 'kg']
   categories:any[] = []
 
   editCache: { [key: string]: { edit: boolean; points: number | null ; price : number | null} } = {};
@@ -206,6 +205,65 @@ export class TrashTypeListComponent {
   cancelPrice(trashId)
   {
     this.editCache[trashId].edit = false
+  }
+
+
+  deleteTrashType(id)
+  {
+    console.log(id);
+    this.trashTypeService.deleteTrashType(id).subscribe({
+      next : (response) => {
+        console.log(response);
+        this.notificationService.notify(this.notificationService.messages.success, "Le type de dechet a été supprimé avec success", "Type de dechet supprimé!");
+        this.getListTrashTypes()
+      },
+      error : (error) => {
+        console.log("Error :",error);
+        this.notificationService.notify(this.notificationService.messages.error, "Le type de dechet a n'été pas supprimé", "Type de dechet pas supprimé!");
+      }
+    })
+  }
+
+
+  isEditModalVisible : boolean = false
+  editedTrashType : any
+  showEditModal(id , name , unit , category)
+  {
+    this.editedTrashType = id
+    this.isEditModalVisible = true
+    this.trashTypeForm.controls['name'].patchValue(name)
+    this.trashTypeForm.controls['unit'].patchValue(unit)
+    this.trashTypeForm.controls['trashCategory'].patchValue(category)
+  }
+
+
+  handleEditOk()
+  {
+    const newData = {
+      id : this.editedTrashType,
+      name : this.trashTypeForm.controls['name'].value,
+      unit : this.trashTypeForm.controls['unit'].value,
+      category : this.trashTypeForm.controls['trashCategory'].value
+    }
+
+    this.trashTypeService.updateTrashType(newData).subscribe({
+      next : (response) => {
+        console.log(response);
+        this.notificationService.notify(this.notificationService.messages.success, "Dechet a été modifié avec success", "Dechet modifié!");
+        this.isEditModalVisible = false
+        this.getListTrashTypes()
+      },
+      error : (error) => {
+        console.log("Error : ",error);
+        this.notificationService.notify(this.notificationService.messages.error, "Dechet a n'été pas modifié", "Dechet pas modifié!");
+        this.isEditModalVisible = false
+      }
+    })
+  }
+
+  handleEditCancel()
+  {
+    this.isEditModalVisible = false
   }
 
 }

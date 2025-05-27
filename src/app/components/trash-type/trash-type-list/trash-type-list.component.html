@@ -99,8 +99,8 @@
                   </td>
                   <td>
                     <div class="action-btn">
-                        <button nz-button nzSize="large" nzType="dashed"><span nz-icon [nzType]="'edit'"></span> Modifier</button>
-                        <button nz-button nzSize="large" nzType="dashed" nzDanger><span nz-icon [nzType]="'close'"></span> Supprimer</button>
+                        <button nz-button nzSize="large" nzType="dashed" (click)="showEditModal(data.id , data.name , data.unit , data.category)"><span nz-icon [nzType]="'edit'"></span> Modifier</button>
+                        <button nz-popconfirm nzPopconfirmTitle="Êtes-vous sûr de vouloir supprimer?" nz-button nzSize="large" nzType="dashed" (nzOnConfirm)="deleteTrashType(data.id)" nzDanger><span nz-icon [nzType]="'close'"></span> Supprimer</button>
                     </div>
                   </td>
                 </tr>
@@ -143,8 +143,53 @@
                 <nz-form-label [nzSpan]="7">Unit</nz-form-label>
                 <nz-form-control [nzSpan]="24" nzErrorTip="Veuillez saisir l'unit du dechet">
                     <nz-select nzShowSearch nzAllowClear formControlName="unit" nzPlaceHolder="Selectioné l'unit du dechet">
-                            <nz-option nzLabel="Kg" [nzValue]="0"></nz-option>
-                            <nz-option nzLabel="Unit" [nzValue]="1"></nz-option>
+                            <nz-option nzLabel="Kg" nzValue="Kg"></nz-option>
+                            <nz-option nzLabel="Unit" nzValue="Unit"></nz-option>
+                    </nz-select>
+                </nz-form-control>
+            </nz-form-item>
+
+            <nz-form-item nzLayout="vertical">
+                <nz-form-label [nzSpan]="7">Nom de catégorie</nz-form-label>
+                <nz-form-control [nzSpan]="24" nzErrorTip="Veuillez saisir la catégorie">
+                    <nz-select nzShowSearch nzAllowClear formControlName="trashCategory" nzPlaceHolder="Selectioné une catégorie">
+                        @for (item of categories; track $index) {
+                            <nz-option [nzLabel]="item.name" [nzValue]="item.id"></nz-option>
+                        }
+                    </nz-select>
+                </nz-form-control>
+            </nz-form-item>
+        </form>
+      </ng-container>
+</nz-modal>
+
+
+
+<nz-modal
+      nzDraggable
+      nzWidth="700px"
+      nzCentered
+      [(nzVisible)]="isEditModalVisible"
+      nzTitle="Modification d'un type de dechet"
+      (nzOnCancel)="handleEditCancel()"
+      (nzOnOk)="handleEditOk()"
+      [nzOkText]="'Modifier'"
+    >
+      <ng-container *nzModalContent>
+        <form nz-form [formGroup]="trashTypeForm">
+            <nz-form-item nzLayout="vertical">
+                <nz-form-label [nzSpan]="7">Nom de type du dechet</nz-form-label>
+                <nz-form-control [nzSpan]="24" nzErrorTip="Veuillez saisir le nom de type du dechet">
+                  <input formControlName="name" nz-input placeholder="Entrez le nom de type du dechet" />
+                </nz-form-control>
+            </nz-form-item>
+
+            <nz-form-item nzLayout="vertical">
+                <nz-form-label [nzSpan]="7">Unit</nz-form-label>
+                <nz-form-control [nzSpan]="24" nzErrorTip="Veuillez saisir l'unit du dechet">
+                    <nz-select nzShowSearch nzAllowClear formControlName="unit" nzPlaceHolder="Selectioné l'unit du dechet">
+                            <nz-option nzLabel="Kg" nzValue="Kg"></nz-option>
+                            <nz-option nzLabel="Unit" nzValue="Unit"></nz-option>
                     </nz-select>
                 </nz-form-control>
             </nz-form-item>

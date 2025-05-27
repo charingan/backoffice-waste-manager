@@ -25,8 +25,8 @@
                   </td>
                   <td>
                     <div class="action-btn">
-                        <button nz-button nzSize="large" nzType="dashed"><span nz-icon [nzType]="'edit'"></span> Modifier</button>
-                        <button nz-button nzSize="large" nzType="dashed" nzDanger><span nz-icon [nzType]="'close'"></span> Supprimer</button>
+                        <button nz-button nzSize="large" nzType="dashed" (click)="showEditModal(data.id , data.name)"><span nz-icon [nzType]="'edit'"></span> Modifier</button>
+                        <button nz-popconfirm nzPopconfirmTitle="Êtes-vous sûr de vouloir supprimer?" (nzOnConfirm)="deleteTrashCategory(data.id)" nz-button nzSize="large" nzType="dashed" nzDanger><span nz-icon [nzType]="'close'"></span> Supprimer</button>
                     </div>
                   </td>
                 </tr>
@@ -54,6 +54,28 @@
       (nzOnCancel)="handleCancel()"
       (nzOnOk)="handleOk()"
       [nzOkText]="'Créer'"
+    >
+      <ng-container *nzModalContent>
+        <form nz-form [formGroup]="categoryForm">
+            <nz-form-item nzLayout="vertical">
+                <nz-form-label [nzSpan]="7">Nom de catégorie</nz-form-label>
+                <nz-form-control [nzSpan]="24" nzErrorTip="Veuillez saisir le nom de la catégorie">
+                  <input formControlName="name" nz-input placeholder="Entrez le nom de la catégorie" />
+                </nz-form-control>
+            </nz-form-item>
+        </form>
+      </ng-container>
+</nz-modal>
+
+
+<nz-modal
+      nzDraggable
+      nzCentered
+      [(nzVisible)]="isEditModalVisible"
+      nzTitle="Modification d'une catégorie"
+      (nzOnCancel)="handleEditCancel()"
+      (nzOnOk)="handleEditOk()"
+      [nzOkText]="'Modifier'"
     >
       <ng-container *nzModalContent>
         <form nz-form [formGroup]="categoryForm">

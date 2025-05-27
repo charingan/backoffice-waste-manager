@@ -58,8 +58,8 @@
                   </td>
                   <td>
                     <div class="action-btn">
-                        <button nz-button nzSize="large" nzType="dashed"><span nz-icon [nzType]="'edit'"></span>Modifier</button>
-                        <button nz-button nzSize="large" nzType="dashed" nzDanger><span nz-icon [nzType]="'close'"></span>Supprimer</button>
+                        <button nz-button nzSize="large" nzType="dashed" (click)="showEditModal(data.id , data.kioskNumber , data.location)"><span nz-icon [nzType]="'edit'"></span>Modifier</button>
+                        <button nz-popconfirm nzPopconfirmTitle="Êtes-vous sûr de vouloir supprimer?" nz-button nzSize="large" nzType="dashed" (nzOnConfirm)="deleteKiosk(data.id)" nzDanger><span nz-icon [nzType]="'close'"></span>Supprimer</button>
                     </div>
                   </td>
                 </tr>
@@ -88,6 +88,35 @@
       (nzOnCancel)="handleCancel()"
       (nzOnOk)="handleOk()"
       [nzOkText]="'Créer'"
+    >
+      <ng-container *nzModalContent>
+        <form nz-form [formGroup]="kioskForm">
+            <nz-form-item nzLayout="vertical">
+                <nz-form-label [nzSpan]="7">Numéro du kiosk</nz-form-label>
+                <nz-form-control [nzSpan]="24" nzErrorTip="Veuillez saisir le numero du kiosk">
+                  <input formControlName="kioskNumber" nz-input placeholder="Entrez le numero" />
+                </nz-form-control>
+            </nz-form-item>
+            <nz-form-item nzLayout="vertical">
+                <nz-form-label [nzSpan]="7">Location</nz-form-label>
+                <nz-form-control [nzSpan]="24" nzErrorTip="Veuillez saisir la localisation du kiosk">
+                  <input formControlName="location" nz-input placeholder="Entrez la localisation" />
+                </nz-form-control>
+            </nz-form-item>
+        </form>
+      </ng-container>
+</nz-modal>
+
+
+
+<nz-modal
+      nzDraggable
+      nzCentered
+      [(nzVisible)]="isEditModalVisible"
+      nzTitle="Modification d'un kiosk"
+      (nzOnCancel)="handleEditCancel()"
+      (nzOnOk)="handleEditOk()"
+      [nzOkText]="'Modifier'"
     >
       <ng-container *nzModalContent>
         <form nz-form [formGroup]="kioskForm">

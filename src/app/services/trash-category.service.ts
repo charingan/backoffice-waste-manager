@@ -12,16 +12,26 @@ export class TrashCategoryService {
 
 
   private baseURL = environment.baseURL;
-  private controllerName = "TrashTypeGategorie";
+  private controllerName = "TrashTypeGategorie/";
 
   getCategories(): Observable<any>
   {
-    return this.http.get<any>(this.baseURL + '/' + this.controllerName + '/categories-with-trash-types')
+    return this.http.get<any>(this.baseURL + '/' + this.controllerName + 'categories-with-trash-types')
   }
 
   postCategory(name:any): Observable<any>
   {
     return this.http.post<any>(this.baseURL + '/' + this.controllerName, name)
+  }
+
+  deleteCategory(id): Observable<any>
+  {
+    return this.http.delete<any>(this.baseURL + '/' + this.controllerName + id)
+  }
+
+  updateCategory(data): Observable<any>
+  {
+    return this.http.put<any>(this.baseURL + '/' + this.controllerName , data)
   }
 
 }

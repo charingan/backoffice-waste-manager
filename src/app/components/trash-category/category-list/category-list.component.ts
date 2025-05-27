@@ -3,6 +3,7 @@ import { ChangeDetectionStrategy, ChangeDetectorRef, Component, computed, inject
 import { TrashCategoryService } from '../../../services/trash-category.service';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { HttpHeaders } from '@angular/common/http';
+import { NotificationService } from '../../../services/notification.service';
 
 @Component({
   selector: 'app-category-list',
@@ -22,6 +23,8 @@ export class CategoryListComponent implements OnInit{
   private location = inject(Location)
   private fb = inject(FormBuilder)
   private categoryService = inject(TrashCategoryService)
+  private notificationService = inject(NotificationService)
+
 
   constructor()
   {
@@ -32,14 +35,19 @@ export class CategoryListComponent implements OnInit{
 
 
   ngOnInit(): void {
-      this.categoryService.getCategories().subscribe({
-        next: (response) => {
-          this.listOfCategories.set(response)
-        },
-        error: (error) => {
-          console.log("Error :",error);
-        }
-      })
+    this.getCategoriesList()
+  }
+
+  getCategoriesList()
+  {
+    this.categoryService.getCategories().subscribe({
+      next: (response) => {
+        this.listOfCategories.set(response)
+      },
+      error: (error) => {
+        console.log("Error :",error);
+      }
+    })
   }
 
 
@@ -77,6 +85,7 @@ export class CategoryListComponent implements OnInit{
         next: (response) => {
           this.listOfCategories.update(categories => [...categories, nameCategory]);
           this.isVisible = false;
+          this.getCategoriesList()
         },
         error: (error) => {
           console.log("Error: ",error);
@@ -95,6 +104,60 @@ export class CategoryListComponent implements OnInit{
   handleCancel(): void {
     console.log('Button cancel clicked!');
     this.isVisible = false;
+  }
+
+  deleteTrashCategory(id)
+  {
+    console.log(id);
+    this.categoryService.deleteCategory(id).subscribe({
+      next : (response) => {
+        console.log(response);
+        this.notificationService.notify(this.notificationService.messages.success, "La category a été supprimé avec success", "Category supprimé!");
+        this.getCategoriesList()
+      },
+      error : (error) => {
+        this.notificationService.notify(this.notificationService.messages.error, "La category a n'été pas supprimé", "Category pas supprimé!");
+      }
+    })
+  }
+
+  isEditModalVisible : boolean = false
+  editedCategory : any
+  showEditModal(id , CategoryName)
+  {
+    this.editedCategory = id
+    this.isEditModalVisible = true
+    this.categoryForm.controls['name'].patchValue(CategoryName)
+  }
+
+
+  handleEditOk()
+  {
+    const newData = {
+      id : this.editedCategory,
+      name : this.categoryForm.controls['name'].value,
+    }
+    console.log('New data : ',newData);
+    
+
+    this.categoryService.updateCategory(newData).subscribe({
+      next : (response) => {
+        console.log(response);
+        this.notificationService.notify(this.notificationService.messages.success, "Category a été modifié avec success", "Category modifié!");
+        this.isEditModalVisible = false
+        this.getCategoriesList()
+      },
+      error : (error) => {
+        console.log("Error : ",error);
+        this.notificationService.notify(this.notificationService.messages.error, "Category a n'été pas modifié", "Category pas modifié!");
+        this.isEditModalVisible = false
+      }
+    })
+  }
+
+  handleEditCancel()
+  {
+    this.isEditModalVisible = false
   }
 
 }

@@ -26,4 +26,14 @@ export class TrashTypeService {
   {
     return this.http.post<any>(this.baseURL +  '/' + 'PriceTrash' , trashPrice)
   }
+
+  deleteTrashType(id): Observable<any>
+  {
+    return this.http.delete<any>(this.baseURL + '/' + this.controllerName + id)
+  }
+
+  updateTrashType(data): Observable<any>
+  {
+    return this.http.put<any>(this.baseURL + '/' + this.controllerName , data)
+  }
 }

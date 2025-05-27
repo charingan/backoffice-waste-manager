@@ -252,4 +252,58 @@ export class KioskListComponent {
     this.editCache[kioskId].edit = false
   }
 
+  deleteKiosk(id)
+  {
+    console.log(id);
+    this.kioskService.deleteKiosk(id).subscribe({
+      next : (response) => {
+        console.log(response);
+        this.notificationService.notify(this.notificationService.messages.success, "Kiosk a été supprimé avec success", "Kiosk supprimé!");
+        this.getKiosks()
+      },
+      error : (error) => {
+        this.notificationService.notify(this.notificationService.messages.error, "Kiosk n'été pas supprimé", "Kiosk pas supprimé!");
+      }
+    })
+  }
+
+  isEditModalVisible : boolean = false
+  editedKiosk : any
+  showEditModal(id , kioskNumber , location)
+  {
+    this.editedKiosk = id
+    this.isEditModalVisible = true
+    this.kioskForm.controls['kioskNumber'].patchValue(kioskNumber)
+    this.kioskForm.controls['location'].patchValue(location)
+  }
+
+
+  handleEditOk()
+  {
+    const newData = {
+      id : this.editedKiosk,
+      kioskNumber : this.kioskForm.controls['kioskNumber'].value,
+      location : this.kioskForm.controls['location'].value
+    }
+
+    this.kioskService.updateKiosk(newData).subscribe({
+      next : (response) => {
+        console.log(response);
+        this.notificationService.notify(this.notificationService.messages.success, "Kiosk a été modifié avec success", "Kiosk modifié!");
+        this.isEditModalVisible = false
+        this.getKiosks()
+      },
+      error : (error) => {
+        console.log("Error : ",error);
+        this.notificationService.notify(this.notificationService.messages.error, "Kiosk a n'été pas modifié", "Kiosk pas modifié!");
+        this.isEditModalVisible = false
+      }
+    })
+  }
+
+  handleEditCancel()
+  {
+    this.isEditModalVisible = false
+  }
+
 }

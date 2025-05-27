@@ -35,4 +35,14 @@ export class KioskService {
   {
     return this.http.put(this.baseURL + '/KioskAssignment/unassign-agent' , data)
   }
+
+  deleteKiosk(id): Observable<any>
+  {
+    return this.http.delete<any>(this.baseURL + '/' + this.controllerName + id)
+  }
+
+  updateKiosk(data): Observable<any>
+  {
+    return this.http.put(this.baseURL + '/' + this.controllerName , data)
+  }
 }

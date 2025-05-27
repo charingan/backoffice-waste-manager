@@ -26,7 +26,7 @@ const routes: Routes = [
   { path: 'trash-type-list', component: TrashTypeListComponent, pathMatch: 'full', canActivate: [AuthGuard] },
   { path: 'rewards', component: RewardListComponent, pathMatch: 'full', canActivate: [AuthGuard] },
   { path: 'kiosks', component: KioskListComponent, pathMatch: 'full', canActivate: [AuthGuard] },
-  { path: 'users-tracking/:cin/history', component: HistoryComponent, pathMatch: 'full', canActivate: [AuthGuard] },
+  { path: 'users-tracking/:id/history', component: HistoryComponent, pathMatch: 'full', canActivate: [AuthGuard] },
 ];
 
 @NgModule({
