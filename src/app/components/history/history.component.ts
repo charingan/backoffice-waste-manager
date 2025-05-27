@@ -34,8 +34,8 @@ export class HistoryComponent implements OnInit{
     this.userId = this.route.snapshot.paramMap.get('cin');
 
     const citizenFilter = {
-      cin : null,
-      fullName : this.userId,
+      cin : this.userId,
+      fullName : null,
       status : null,
       phoneNumber : null,
       address : null

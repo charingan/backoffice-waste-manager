@@ -55,23 +55,10 @@ export class KioskListComponent {
 
 
   ngOnInit(): void {
-    const filterData = {
-      agentType : null,
-      fullName : null,
-      identityCard : null,
-      phoneNumber : null
-    }
 
     this.getKiosks()
 
-    this.agentService.getAgents(filterData).subscribe({
-      next : (response) => {
-        this.agentsList = response.filter(agent => agent.isAssignedToKiosk === false && agent.agentType === 'kiosk');
-      },
-      error : (error) => {
-        console.log("Error : ",error);
-      }
-    })
+    this.getAgents()
   }
 
   getKiosks()
@@ -87,6 +74,26 @@ export class KioskListComponent {
       },
       error: (error) => {
         console.log("Error :",error);
+      }
+    })
+  }
+
+  getAgents()
+  {
+    const filterData = {
+      agentType : null,
+      fullName : null,
+      identityCard : null,
+      phoneNumber : null
+    }
+
+
+    this.agentService.getAgents(filterData).subscribe({
+      next : (response) => {
+        this.agentsList = response.filter(agent => agent.isAssignedToKiosk === false && agent.agentType === 'kiosk');
+      },
+      error : (error) => {
+        console.log("Error : ",error);
       }
     })
   }
@@ -195,6 +202,7 @@ export class KioskListComponent {
   {
     this.kioskService.unassignKiosk({assignmentId : kiosk.assignedId}).subscribe({
       next : (response) => {
+        this.getAgents()
         this.notificationService.notify(this.notificationService.messages.success, "Kiosk a été désaffecté avec success", "Kiosk désaffecté!");
         console.log(response);
         this.getKiosks()

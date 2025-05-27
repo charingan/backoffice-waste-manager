@@ -88,6 +88,7 @@
                     <th nzAlign="center" nzWidth="auto">CIN</th>
                     <th nzAlign="center" nzWidth="auto">Nom complet</th>
                     <th nzAlign="center" nzWidth="auto">Status</th>
+                    <th nzAlign="center" nzWidth="auto">Type de compte</th>
                     <th nzAlign="center" nzWidth="auto">Numero de telephone</th>
                     <th nzAlign="center" nzWidth="auto">Nombre de dépôts</th>
                     <th nzAlign="center" nzWidth="auto">Points accumulés</th>
@@ -100,6 +101,7 @@
                 <tr *ngFor="let data of citizenTable.data">
                     <td nzAlign="center">{{ data.cin }}</td>
                     <td nzAlign="center">{{ data.firstName + ' ' + data.lastName }}</td>
+                    <td nzAlign="center">{{ data.accountType }}</td>
                     <td nzAlign="center">{{ data.status }}</td>
                     <td nzAlign="center">{{ data.phoneNumber }}</td>
                     <td nzAlign="center">{{ data.depositCount }}</td>
@@ -107,7 +109,7 @@
                     <td nzAlign="center">{{ data.totalPointsUsed }}</td>
                     <td nzAlign="center">{{ data.pointsRemaining }}</td>
                     <td nzAlign="center">
-                        <a nz-button nzType="link" (click)="showHistory(data.firstName)"><span nz-icon nzType="field-time"></span>Historique</a>
+                        <a nz-button nzType="link" (click)="showHistory(data.cin)"><span nz-icon nzType="field-time"></span>Historique</a>
                     </td>
                 </tr>
             </tbody>

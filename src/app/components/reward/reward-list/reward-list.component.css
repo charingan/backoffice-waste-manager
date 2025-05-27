@@ -73,4 +73,11 @@
     font-size: 1.1rem;
   }
 
+  ::ng-deep .ant-list-item-meta-avatar .ant-avatar {
+    width: 64px;
+    height: 64px;
+    line-height: 64px;
+    font-size: 32px;
+}
+
   
