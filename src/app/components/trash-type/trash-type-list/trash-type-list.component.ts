@@ -16,7 +16,7 @@ export class TrashTypeListComponent {
   units:any[] = ['unit' , 'kg']
   categories:any[] = []
 
-  editCache: { [key: string]: { edit: boolean; points: number ; price : number} } = {};
+  editCache: { [key: string]: { edit: boolean; points: number | null ; price : number | null} } = {};
   // todaysDate = new Date().toISOString()
 
 
@@ -157,8 +157,8 @@ export class TrashTypeListComponent {
     this.listOfTrashTypes().forEach(item => {
       this.editCache[item.id] = {
         edit: false,
-        points: 0,
-        price: 0
+        points: null,
+        price: null
       };
     });
   }

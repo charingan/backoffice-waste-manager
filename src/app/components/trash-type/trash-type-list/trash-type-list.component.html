@@ -33,11 +33,11 @@
                         <div class="time-line">
                           <nz-timeline>
                               @for (item of data.prices; track $index) {
-                              <nz-timeline-item [nzColor]="item.currentPrice ? 'green' : 'blue'">
-                                  <nz-tag [nzColor]="item.currentPrice ? 'green' : 'blue'">
-                                      Point : {{item.point}} 
+                              <nz-timeline-item [nzColor]="$index === 0 ? 'green' : 'blue'">
+                                  <nz-tag [nzColor]="$index === 0 ? 'green' : 'blue'">
+                                      Points : {{item.point}} 
                                       <nz-divider nzType="vertical"></nz-divider>
-                                      Dirhams : {{item.dirhams}} 
+                                      MAD : {{item.dirhams}} 
                                   </nz-tag>
                                   {{item.effectiveFrom | date}}
                               </nz-timeline-item>
@@ -54,7 +54,7 @@
                           }
                           @else 
                           {
-                            <nz-input-number nzPlaceHolder="Points" type="text" nz-input [(ngModel)]="editCache[data.id].points" style="width:100px; text-align: center;" />
+                            <nz-input-number [nzMin]="1" nzPlaceHolder="Points" type="text" nz-input [(ngModel)]="editCache[data.id].points" style="width:100px; text-align: center;" />
                             <input
                               type="text"
                               disabled
@@ -63,7 +63,7 @@
                               class="demo-input-split"
                               style="width: 30px; border-left: 0px; border-right: 0px; pointer-events: none; background-color: rgb(255, 255, 255);"
                             />
-                            <nz-input-number nzPlaceHolder="Prix (DH)" type="text" nz-input [(ngModel)]="editCache[data.id].price" style="width:100px; text-align: center;"/>
+                            <nz-input-number [nzMin]="1" nzPlaceHolder="Prix (DH)" type="text" nz-input [(ngModel)]="editCache[data.id].price" style="width:100px; text-align: center;"/>
 
                             <button nz-popconfirm nzPopconfirmTitle="Êtes-vous sûr de sauvegarder?" style="margin-right: .5rem;margin-left: 1rem;" nz-button nzType="primary" (nzOnConfirm)="savePrice(data.id)"><span nz-icon nzType="edit"></span>Modifier</button>
                             <button nz-popconfirm nzPopconfirmTitle="Êtes-vous sûr d'annuler?" nz-button nzType="default" (nzOnConfirm)="cancelPrice(data.id)"><span nz-icon nzType="close"></span>Annuler</button>

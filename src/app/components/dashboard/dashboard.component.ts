@@ -106,11 +106,10 @@ export class DashboardComponent
   search()
   {
     this.filterData = {
-      agentId : this.selectedUser?.id ?? null,
+      agentId : this.selectedUser ?? null,
       startDate : this.formatDate(this.date[0]),
       endDate : this.formatDate(this.date[1]),
     }
-
     this.transactionService.getCountOfDeposits(this.filterData).subscribe({
       next : (response) => {
         console.log(response);
