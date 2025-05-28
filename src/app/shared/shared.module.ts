@@ -150,7 +150,7 @@ import { NzBreadCrumbModule } from 'ng-zorro-antd/breadcrumb';
     NzResizableModule,
     NzPipesModule,
     NzSpaceModule,
-    NzBreadCrumbModule
+    NzBreadCrumbModule,
   ],
 })
 export class SharedModule { }

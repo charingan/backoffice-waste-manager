@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { environment } from '../../environments/environment';
-import { BehaviorSubject } from 'rxjs';
+import { BehaviorSubject, Observable } from 'rxjs';
 import { map, tap } from 'rxjs/operators';
 
 @Injectable({
@@ -46,5 +46,15 @@ export class AccountService
   {
     sessionStorage.removeItem('user');
     this.currentUserSource.next(null);
+  }
+
+  changePassword(data): Observable<any>
+  {
+    return this.http.post<any>(this.baseURL + '/' + this.controllerName + '/change-password' , data)
+  }
+
+  resetPassword(data): Observable<any>
+  {
+    return this.http.post<any>(this.baseURL + '/' + this.controllerName + '/reset-password' , data)
   }
 }

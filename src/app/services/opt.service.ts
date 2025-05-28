@@ -15,6 +15,7 @@ export class OtpService {
   send(data) {
     return this.http.post(this.baseURL + this.controllerName + 'send', data);
   }
+  
   verify(data) {
     return this.http.post(this.baseURL + this.controllerName + 'verify', data);
   }

@@ -20,7 +20,7 @@
             <span nz-icon [nzType]="passwordVisible ? 'eye-invisible' : 'eye'"
               (click)="passwordVisible = !passwordVisible"></span>
           </ng-template>
-          <nz-form-item style="width: 300px;">
+          <nz-form-item style="width: 300px;margin-bottom: 0;padding-bottom: 0;">
             <nz-form-control nzErrorTip="Veuillez saisir votre mot de passe (Minimum 4 caractères)">
               <nz-input-group [nzPrefix]="prefixTemplatePass" [nzSuffix]="suffixTemplate">
                 <input  formControlName="password" [type]="passwordVisible ? 'text' : 'password'"
@@ -28,6 +28,7 @@
               </nz-input-group>
             </nz-form-control>
           </nz-form-item>
+          <a style="padding: 0;" nz-button nzType="link" routerLink="/reset-password">Mot de passe oublié!</a>
           <div class="loginBtn">
             <button nz-button nzType="primary">
               <span *ngIf="isLoading" nz-icon [nzType]="'loading'"></span>
