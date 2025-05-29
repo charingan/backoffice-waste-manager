@@ -35,8 +35,6 @@ export class KioskListComponent {
   private notificationService = inject(NotificationService)
   private fb = inject(FormBuilder)
 
-
-
   listOfKiosks =  signal<IKioskData[]>([])   
   kioskForm!:FormGroup
   assignedAgent:any
