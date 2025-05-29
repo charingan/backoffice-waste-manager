@@ -46,16 +46,25 @@
   height: 100%;
   object-fit: cover;
 }
-.login-footer{
+/* .login-footer{
   position: absolute;
   bottom: 0px;
   height: 50px;
   width: 100vw;
-  /* background-color: rgb(255, 255, 255); */
   border-top: 1px solid rgb(224, 224, 224);
   display: flex;
   justify-content: center;
   align-items: center;
+} */
+
+.login-footer{
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  text-align: center;
+  background-color: #fafafa;
+  padding: 1rem;
 }
 
 @media (max-width: 768px) {

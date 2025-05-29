@@ -41,12 +41,14 @@ export class AccountListComponent implements OnInit {
   listOfAgents = signal<IAgent[]>([])
   agentForm : FormGroup;
   agentFilterForm : FormGroup
+  modificationAccountForm : FormGroup
   passwordVisible = false;
   isLoading = false;
   confirmPasswordVisible = false;
   pagingParams = { fullName: null, identityCard: null, phoneNumber: null, agentType : null , pageSize: this.pageSize, pageNumber: this.pageIndex };
+  isAgentModificationVisible:boolean = false
 
-    @ViewChild('basicTable', { static: false }) agentTable!: NzTableComponent<any>;
+  @ViewChild('basicTable', { static: false }) agentTable!: NzTableComponent<any>;
   
 
   private location = inject(Location)
@@ -57,12 +59,14 @@ export class AccountListComponent implements OnInit {
   private fb = inject(FormBuilder)
   private notification = inject(NotificationService)
 
+
   constructor() 
   {
     this.agentForm = this.fb.group({
       firstName : [null , [Validators.required]],
       lastName : [null , [Validators.required]],
-      phoneNumber : [null , [Validators.required]],
+      phoneNumber : [null , [Validators.required , Validators.maxLength(9) , Validators.minLength(9) , Validators.pattern(/^\d{9}$/)]],
+      prefix : ['+212'],
       identityCard : [null , [Validators.required]],
       agentType : [null , [Validators.required]],
       password : [null , [Validators.required]],
@@ -74,6 +78,15 @@ export class AccountListComponent implements OnInit {
       agentType : [null , [Validators.required]],
       identityCard : [null , [Validators.required]],
       fullName : [null , [Validators.required]],
+    })
+
+    this.modificationAccountForm = this.fb.group({
+      firstName : [null , [Validators.required]],
+      lastName : [null , [Validators.required]],
+      phoneNumber : [null , [Validators.required , Validators.maxLength(9) , Validators.minLength(9)]],
+      identityCard : [null , [Validators.required]],
+      agentType : [null , [Validators.required]],
+      prefix : ['+212']
     })
   }
 
@@ -136,6 +149,7 @@ export class AccountListComponent implements OnInit {
   {
     this.agentFilterForm.reset();
     this.isFilterVisible = false;
+    this.isAgentModificationVisible = false
   }
 
   async search(): Promise<void>
@@ -179,10 +193,17 @@ export class AccountListComponent implements OnInit {
     this.updateDisplayData();
   }
 
-
-  editAgent(id:any)
+  modifiedAgent : any
+  showEditModal(id:any , fullName , phoneNumber , identityCard , agentType)
   {
-    this.router.navigate(['/account-modification' , id])
+    this.isAgentModificationVisible = true
+    this.modifiedAgent = id
+
+    this.modificationAccountForm.controls['firstName'].patchValue(fullName.split(' ')[0])
+    this.modificationAccountForm.controls['lastName'].patchValue(fullName.split(' ')[1])
+    this.modificationAccountForm.controls['phoneNumber'].patchValue(phoneNumber.split('+212')[1])
+    this.modificationAccountForm.controls['identityCard'].patchValue(identityCard)
+    this.modificationAccountForm.controls['agentType'].patchValue(agentType)
   }
 
   deleteAgent(id:any)
@@ -213,7 +234,7 @@ export class AccountListComponent implements OnInit {
       const newAgent = {
         firstName : this.agentForm.controls['firstName'].value,
         lastName : this.agentForm.controls['lastName'].value,
-        phoneNumber : "+212" + (this.agentForm.controls['phoneNumber'].value as string).substring(1),
+        phoneNumber : "+212" + this.agentForm.controls['phoneNumber'].value,
         identityCard : this.agentForm.controls['identityCard'].value,
         agentType : this.agentForm.controls['agentType'].value,
         password : this.agentForm.controls['password'].value,
@@ -272,5 +293,11 @@ export class AccountListComponent implements OnInit {
   
       return null;
     };
+  }
+
+
+  editAgent()
+  {
+
   }
 }

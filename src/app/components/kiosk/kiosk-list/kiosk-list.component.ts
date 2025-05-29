@@ -90,7 +90,7 @@ export class KioskListComponent {
 
     this.agentService.getAgents(filterData).subscribe({
       next : (response) => {
-        this.agentsList = response.filter(agent => agent.isAssignedToKiosk === false && agent.agentType === 'kiosk');
+        this.agentsList = response.filter(agent => agent.isAssignedToKiosk === false && agent.agentType === 'kiosk' || agent.agentType === 'Kiosk');
       },
       error : (error) => {
         console.log("Error : ",error);

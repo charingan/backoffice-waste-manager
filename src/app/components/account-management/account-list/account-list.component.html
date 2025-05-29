@@ -44,10 +44,10 @@
                   <td>{{ data.identityCard }}</td>
                   <td>{{ data.phoneNumber }}</td>
                   <td>
-                    <nz-tag [nzColor]="data.agentType == 'Kiosk' ? 'blue' : 'green'">{{ data.agentType }}</nz-tag>
+                    <nz-tag [nzColor]="data.agentType == 'kiosk' || data.agentType == 'Kiosk' ? 'blue' : 'green'">{{ data.agentType }}</nz-tag>
                   </td>
                   <td>
-                    <button style="margin-right: 1rem;" nz-button nzType="dashed" (click)="editAgent(data.id)"><span nz-icon nzType="edit"></span>Modifier</button>
+                    <button style="margin-right: 1rem;" nz-button nzType="dashed" (click)="showEditModal(data.id , data.fullName , data.phoneNumber ,  data.identityCard , data.agentType)"><span nz-icon nzType="edit"></span>Modifier</button>
                     <button nz-button nzType="dashed" nzDanger (click)="deleteAgent(data.id)"><span nz-icon nzType="close"></span>Supprimer</button>
                   </td>
                 </tr>
@@ -95,8 +95,38 @@
             </nz-form-item>
             <nz-form-item nzLayout="vertical">
               <nz-form-label [nzSpan]="7">Numéro de telephone</nz-form-label>
-              <nz-form-control [nzSpan]="24" nzErrorTip="Veuillez saisir votre numéro de telephone">
-                <input formControlName="phoneNumber" nz-input placeholder="Entrez votre numéro de telephone" />
+              <nz-form-control [nzSpan]="24" [nzErrorTip]="phoneErrors">
+                <!-- <input formControlName="phoneNumber" nz-input placeholder="Entrez votre numéro de telephone" /> -->
+                 <nz-input-group [nzAddOnBefore]="addOnBeforeTemplate">
+                      <ng-template #addOnBeforeTemplate>
+                        <nz-select
+                            style="width: 80px"
+                            nzDisabled
+                            class="phone-select"
+                            formControlName="prefix"
+                        >
+                            <nz-option nzLabel="+212" nzValue="+212"></nz-option>
+                        </nz-select>
+                      </ng-template>
+                      <input
+                      class="phoneNumber"
+                      placeholder="Saisir numéro de téléphone"
+                      formControlName="phoneNumber"
+                      id="phoneNumber"
+                      nz-input
+                      />
+                      <ng-template #phoneErrors let-control>
+                        @if (control.errors?.['required']) {
+                          Veuillez entrer le numéro de telephone
+                        }
+                        @if (control.errors?.['minLength'] || control.errors?.['maxLength']) {
+                          Le numéro de téléphone doit contenir exactement 9 chiffres
+                        }
+                        @if (control.errors?.['pattern']) {
+                          Le numéro de téléphone ne contient que des chiffres
+                        }
+                      </ng-template>
+                  </nz-input-group>
               </nz-form-control>
             </nz-form-item>
             <nz-form-item nzLayout="vertical">
@@ -154,53 +184,118 @@
 
 <nz-modal nzWidth="800px" [(nzVisible)]="isFilterVisible" (nzOnCancel)="hideModal()" nzTitle="Rechercher d'agent"
                     nzCentered>
-                    <ng-container *nzModalContent>
-                      <form nz-form [formGroup]="agentFilterForm">
-                        <nz-form-item>
-                            <nz-form-label [nzSm]="6" [nzXs]="24" nzFor="cin">
-                                <span>CIN</span>
-                            </nz-form-label>
-                            <nz-form-control [nzSm]="14" [nzXs]="24" nzErrorTip="Veuillez saisir le CIN">
-                                <input placeholder="Cin" nz-input id="cin" formControlName="identityCard" />
-                            </nz-form-control>
-                        </nz-form-item>
+    <ng-container *nzModalContent>
+      <form nz-form [formGroup]="agentFilterForm">
+        <nz-form-item>
+            <nz-form-label [nzSm]="6" [nzXs]="24" nzFor="cin">
+                <span>CIN</span>
+            </nz-form-label>
+            <nz-form-control [nzSm]="14" [nzXs]="24" nzErrorTip="Veuillez saisir le CIN">
+                <input placeholder="Cin" nz-input id="cin" formControlName="identityCard" />
+            </nz-form-control>
+        </nz-form-item>
 
 
-                        <nz-form-item>
-                            <nz-form-label [nzSm]="6" [nzXs]="24">
-                                <span>Nom complet</span>
-                            </nz-form-label>
-                            <nz-form-control [nzSm]="14" [nzXs]="24" nzErrorTip="Veuillez saisir le nom et prenom">
-                                <input placeholder="Nom Complet" nz-input formControlName="fullName" />
-                            </nz-form-control>
-                        </nz-form-item>
+        <nz-form-item>
+            <nz-form-label [nzSm]="6" [nzXs]="24">
+                <span>Nom complet</span>
+            </nz-form-label>
+            <nz-form-control [nzSm]="14" [nzXs]="24" nzErrorTip="Veuillez saisir le nom et prenom">
+                <input placeholder="Nom Complet" nz-input formControlName="fullName" />
+            </nz-form-control>
+        </nz-form-item>
 
-                        <nz-form-item>
-                            <nz-form-label [nzSm]="6" [nzXs]="24">
-                                <span>Type</span>
-                            </nz-form-label>
-                            <nz-form-control [nzSm]="14" [nzSpan]="24" nzErrorTip="Veuillez saisir votre cin">
-                              <nz-select nzShowSearch nzAllowClear nzPlaceHolder="Selectioné le type de l'agent" formControlName="agentType">
-                                <nz-option nzLabel="Back-office" nzValue="backoffice"></nz-option>
-                                <nz-option nzLabel="Kiosk" nzValue="kiosk"></nz-option>
-                              </nz-select>
-                            </nz-form-control>
-                        </nz-form-item>
+        <nz-form-item>
+            <nz-form-label [nzSm]="6" [nzXs]="24">
+                <span>Type</span>
+            </nz-form-label>
+            <nz-form-control [nzSm]="14" [nzSpan]="24" nzErrorTip="Veuillez selectioné le type">
+              <nz-select nzShowSearch nzAllowClear nzPlaceHolder="Selectioné le type de l'agent" formControlName="agentType">
+                <nz-option nzLabel="Back-office" nzValue="backoffice"></nz-option>
+                <nz-option nzLabel="Kiosk" nzValue="kiosk"></nz-option>
+              </nz-select>
+            </nz-form-control>
+        </nz-form-item>
 
-                        <nz-form-item>
-                            <nz-form-label [nzSm]="6" [nzXs]="24">
-                                <span>Numero de telephone</span>
-                            </nz-form-label>
-                            <nz-form-control [nzSm]="14" [nzXs]="24" nzErrorTip="Veuillez saisir le numero de telephone">
-                                <nz-input-group nzAddOnBefore="+212">
-                                    <input type="text" placeholder="Numero de telephone" nz-input formControlName="phoneNumber" />
-                                </nz-input-group>
-                            </nz-form-control>
-                        </nz-form-item>
-                      </form>
-                    </ng-container>
-                    <div *nzModalFooter>
-                        <button nz-button nzType="default" (click)="hideModal()">Annuler</button>
-                        <button nz-button nzType="primary" (click)="search()">Rechercher</button>
-                    </div>
-                </nz-modal>
+        <nz-form-item>
+            <nz-form-label [nzSm]="6" [nzXs]="24">
+                <span>Numero de telephone</span>
+            </nz-form-label>
+            <nz-form-control [nzSm]="14" [nzXs]="24" nzErrorTip="Veuillez saisir le numero de telephone">
+                <nz-input-group nzAddOnBefore="+212">
+                    <input type="text" placeholder="Numero de telephone" nz-input formControlName="phoneNumber" />
+                </nz-input-group>
+            </nz-form-control>
+        </nz-form-item>
+      </form>
+    </ng-container>
+    <div *nzModalFooter>
+        <button nz-button nzType="default" (click)="hideModal()">Annuler</button>
+        <button nz-button nzType="primary" (click)="search()">Rechercher</button>
+    </div>
+</nz-modal>
+
+<nz-modal nzWidth="800px" nzOkText="Modifier" (nzOnOk)="editAgent()" [(nzVisible)]="isAgentModificationVisible" (nzOnCancel)="hideModal()" nzTitle="Modification d'agent" nzCentered>
+  <ng-container *nzModalContent>
+      <form [formGroup]="modificationAccountForm">
+      <nz-form-item>
+          <nz-form-label [nzSm]="6" [nzXs]="24" nzRequired nzFor="firstName">Prénom</nz-form-label>
+          <nz-form-control [nzSm]="14" [nzXs]="24" nzErrorTip="Veuillez saisir le Prénom">
+            <input nz-input formControlName="firstName" id="firstName" placeholder="Enter le prénom"/>
+          </nz-form-control>
+      </nz-form-item>
+
+      <nz-form-item>
+          <nz-form-label [nzSm]="6" [nzXs]="24" nzRequired nzFor="lastName">Nom</nz-form-label>
+          <nz-form-control [nzSm]="14" [nzXs]="24" nzErrorTip="Veuillez saisir votre Nom">
+            <input nz-input formControlName="lastName" id="lastName" placeholder="Enter le nom"/>
+          </nz-form-control>
+      </nz-form-item>
+
+      <nz-form-item>
+          <nz-form-label [nzSm]="6" [nzXs]="24" nzRequired nzFor="lastName">CIN</nz-form-label>
+          <nz-form-control [nzSm]="14" [nzXs]="24" nzErrorTip="Veuillez saisir votre Nom">
+            <input nz-input formControlName="identityCard" id="lastName" placeholder="Enter le cin"/>
+          </nz-form-control>
+      </nz-form-item>
+
+      <nz-form-item>
+          <nz-form-label [nzSm]="6" [nzXs]="24" nzRequired nzFor="username">Numéro de telephoner</nz-form-label>
+          <nz-form-control [nzSm]="14" [nzXs]="24" nzErrorTip="Veuillez saisir le numéro de telephone">
+              <nz-input-group [nzAddOnBefore]="addOnBeforeTemplate">
+                <ng-template #addOnBeforeTemplate>
+                <nz-select
+                    style="width: 80px"
+                    nzDisabled
+                    class="phone-select"
+                    formControlName="prefix"
+                >
+                    <nz-option nzLabel="+212" nzValue="+212"></nz-option>
+                </nz-select>
+                </ng-template>
+                <input
+                class="phoneNumber"
+                placeholder="Saisir numéro de téléphone"
+                formControlName="phoneNumber"
+                id="phoneNumber"
+                nz-input
+                />
+            </nz-input-group>
+          </nz-form-control>
+      </nz-form-item>
+
+        <nz-form-item>
+            <nz-form-label [nzSm]="6" [nzXs]="24">
+                <span>Type</span>
+            </nz-form-label>
+            <nz-form-control [nzSm]="14" [nzSpan]="24" nzErrorTip="Veuillez selectioné le type">
+              <nz-select nzShowSearch nzAllowClear nzPlaceHolder="Selectioné le type de l'agent" formControlName="agentType">
+                <nz-option nzLabel="Back-office" nzValue="backoffice"></nz-option>
+                <nz-option nzLabel="Kiosk" nzValue="kiosk"></nz-option>
+              </nz-select>
+            </nz-form-control>
+        </nz-form-item>
+    </form>
+  </ng-container>
+  
+</nz-modal>

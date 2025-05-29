@@ -35,6 +35,8 @@ export class ResetPasswordComponent {
   isPasswordVisible : boolean = false
   isConfirmPasswordVisible : boolean = false
 
+  currentYear = new Date()
+
   steps = [
     { title: 'Numero de telephone', description: 'Entrer votre numero de telephone' },
     { title: 'Code de verification', description: 'Entrer le code envoyé sur votre téléphone' },
@@ -42,7 +44,7 @@ export class ResetPasswordComponent {
   ];
 
   phoneForm = this.fb.group({
-    phone : ['' , [Validators.required , Validators.maxLength(9)]],
+    phone : ['' , [Validators.required , Validators.maxLength(9) , Validators.minLength(9) , Validators.pattern(/^\d{9}$/)]],
     prefix : ['+212']
   });
 
