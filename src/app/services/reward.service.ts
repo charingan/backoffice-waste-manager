@@ -19,4 +19,9 @@ export class RewardService {
   {
     return this.http.get<any>(this.apiUrl + "/" + this.controllerName)
   }
+
+  addReward(data): Observable<any>
+  {
+    return this.http.post<any>(this.apiUrl + "/" + this.controllerName , data)
+  }
 }

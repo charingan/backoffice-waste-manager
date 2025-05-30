@@ -6,7 +6,7 @@
             <h1>Récompenses</h1>
 
             <!-- Bon d'Achat Section -->
-            <nz-card nzTitle="Bons d'Achat" class="reward-card" *ngIf="receiptList">
+            <nz-card nzTitle="Bons d'Achat" class="reward-card" *ngIf="receiptList" [nzExtra]="extraTemplateReceipt">
                 <nz-list [nzBordered]="false">
                     @for (receipt of receiptList; track $index) {
                         <nz-list-item>
@@ -30,19 +30,27 @@
                 </nz-list>
             </nz-card>
             <ng-template #extraTemplateReceipt>
-                <button nz-button nzType="default" [nzSize]="'large'">
+                <!-- <button nz-button nzType="primary" [nzSize]="'large'">
                     <span nz-icon nzType="edit"></span>
+                </button> -->
+                <button (click)="addReceipt()" nz-button nzType="default" [nzSize]="'large'">
+                    <span nz-icon nzType="plus"></span>Ajouter un bon d'achat
                 </button>
-                <button style="margin-left: 1rem;" nz-button nzType="default" [nzSize]="'large'">
-                    <span nz-icon nzType="plus"></span>
+                <button style="margin-left: 1rem;" nz-button nzType="primary" [nzSize]="'large'">
+                    <span nz-icon nzType="edit"></span>Modifier
                 </button>
             </ng-template>
 
             <!-- Products Section -->
-            <nz-card nzTitle="Produits" class="reward-card" *ngIf="productList">
+            <nz-card nzTitle="Produits" class="reward-card" *ngIf="productList" [nzExtra]="extraTemplateProduct">
                 @for (category of productList; track $index) {
                     <div>
-                    <h3><nz-avatar [nzShape]="'square'" [nzSize]="64" *ngIf="category.image" [nzSrc]="'logos/produit-' + $index + '.png'"></nz-avatar><span class="reward-name">{{ category.name }}</span> </h3>
+                    <span class="flex justify-between items-center">
+                        <h3><nz-avatar [nzShape]="'square'" [nzSize]="64" *ngIf="category.image" [nzSrc]="'logos/produit-' + $index + '.png'"></nz-avatar><span class="reward-name">{{ category.name }}</span> </h3>
+                        <button (click)="addReceipt()" nz-button nzType="default" [nzSize]="'large'">
+                            <span nz-icon nzType="plus"></span>Ajouter un {{ category.name | lowercase }}
+                        </button>
+                    </span>
                     <nz-list [nzBordered]="false" class="mb-5">
                         @for (service of category.services; track $index) {
                             <nz-list-item>
@@ -68,15 +76,15 @@
             </nz-card>
             <ng-template #extraTemplateProduct>
                 <button nz-button nzType="default" [nzSize]="'large'">
-                    <span nz-icon nzType="edit"></span>
+                    <span nz-icon nzType="plus"></span>Ajouter un produit
                 </button>
-                <button style="margin-left: 1rem;" nz-button nzType="default" [nzSize]="'large'">
-                    <span nz-icon nzType="plus"></span>
+                <button style="margin-left: 1rem;" nz-button nzType="primary" [nzSize]="'large'">
+                    <span nz-icon nzType="edit"></span>Modifier
                 </button>
             </ng-template>
 
             <!-- Service Access Section -->
-            <nz-card nzTitle="Accès aux Services" class="reward-card" *ngIf="serviceList">
+            <nz-card nzTitle="Accès aux Services" class="reward-card" *ngIf="serviceList" [nzExtra]="extraTemplateService">
                 <nz-list [nzBordered]="false">
                     @for (service of serviceList; track $index) {
                         <nz-list-item>
@@ -98,10 +106,10 @@
             </nz-card>
             <ng-template #extraTemplateService>
                 <button nz-button nzType="default" [nzSize]="'large'">
-                    <span nz-icon nzType="edit"></span>
+                    <span nz-icon nzType="plus"></span>Ajouter un service
                 </button>
-                <button style="margin-left: 1rem;" nz-button nzType="default" [nzSize]="'large'">
-                    <span nz-icon nzType="plus"></span>
+                <button style="margin-left: 1rem;" nz-button nzType="primary" [nzSize]="'large'">
+                    <span nz-icon nzType="edit"></span>Modifier
                 </button>
             </ng-template>
         </div>
