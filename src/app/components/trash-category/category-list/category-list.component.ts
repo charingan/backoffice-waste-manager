@@ -70,6 +70,7 @@ export class CategoryListComponent implements OnInit{
 
   showModal(): void {
     this.isVisible = true;
+    this.categoryForm.controls['name'].patchValue(null)
   }
 
   handleOk(): void {

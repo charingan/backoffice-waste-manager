@@ -111,6 +111,9 @@ export class TrashTypeListComponent {
 
   showModal(): void {
     this.isVisible = true;
+    this.trashTypeForm.controls['name'].patchValue(null)
+    this.trashTypeForm.controls['unit'].patchValue(null)
+    this.trashTypeForm.controls['trashCategory'].patchValue(null)
   }
 
   handleOk(): void {

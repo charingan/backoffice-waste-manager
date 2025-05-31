@@ -48,7 +48,6 @@ export class HistoryComponent implements OnInit{
 
 
     console.log("Data : ",this.historyData);
-    
     const deposits = this.historyData[0].depositHistory ?? [];
     const rewards = this.historyData[0].rewardHistory ?? [];
 
