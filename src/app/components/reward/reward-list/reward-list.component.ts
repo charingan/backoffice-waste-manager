@@ -1,6 +1,7 @@
 import { Location } from '@angular/common';
 import { Component, inject, OnInit } from '@angular/core';
 import { RewardService } from '../../../services/reward.service';
+import { FormBuilder } from '@angular/forms';
 
 @Component({
   selector: 'app-reward-list',
@@ -13,9 +14,17 @@ export class RewardListComponent implements OnInit {
   productList:any[]=[]
   serviceList:any[]=[]
   isFetched:boolean = false
+  
 
   private location = inject(Location)
   private rewardService = inject(RewardService)
+  private fb = inject(FormBuilder)
+
+
+  constructor()
+  {
+    
+  }
 
   ngOnInit(): void {
       this.rewardService.getAllRewards().subscribe({
@@ -40,6 +49,20 @@ export class RewardListComponent implements OnInit {
   cancel()
   {
     this.location.back()
+  }
+
+
+  addReceipt()
+  {
+    const rewardData = {
+      name : null,
+      description : null,
+      quantity : null,
+      value : null,
+      rewardTypeId : null,
+      productCategoryId : null
+    }
+    this.rewardService.addReward
   }
 
 
