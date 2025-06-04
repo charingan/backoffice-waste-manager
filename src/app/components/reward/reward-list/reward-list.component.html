@@ -47,7 +47,7 @@
                     <div>
                     <span class="flex justify-between items-center">
                         <h3><nz-avatar [nzShape]="'square'" [nzSize]="64" *ngIf="category.image" [nzSrc]="'logos/produit-' + $index + '.png'"></nz-avatar><span class="reward-name">{{ category.name }}</span> </h3>
-                        <button (click)="addReceipt()" nz-button nzType="default" [nzSize]="'large'">
+                        <button style="color: rgb(187, 185, 185);" (click)="addReceipt()" nz-button nzType="text" [nzSize]="'large'">
                             <span nz-icon nzType="plus"></span>Ajouter un {{ category.name | lowercase }}
                         </button>
                     </span>

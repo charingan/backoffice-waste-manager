@@ -99,7 +99,7 @@
                   </td>
                   <td>
                     <div class="action-btn">
-                        <button nz-button nzSize="large" nzType="dashed" (click)="showEditModal(data.id , data.name , data.unit , data.category)"><span nz-icon [nzType]="'edit'"></span> Modifier</button>
+                        <button nz-button nzSize="large" nzType="dashed" (click)="showEditModal(data.id , data.name , data.unit , '7e66245f-3cbd-45e6-b38f-545cf98a498c')"><span nz-icon [nzType]="'edit'"></span> Modifier</button>
                         <button nz-popconfirm nzPopconfirmTitle="Êtes-vous sûr de vouloir supprimer?" nz-button nzSize="large" nzType="dashed" (nzOnConfirm)="deleteTrashType(data.id)" nzDanger><span nz-icon [nzType]="'close'"></span> Supprimer</button>
                     </div>
                   </td>
@@ -207,5 +207,3 @@
         </form>
       </ng-container>
 </nz-modal>
-
-
