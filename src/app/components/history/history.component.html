@@ -4,7 +4,7 @@
     <nz-page-header (nzBack)="cancel()" nzBackIcon class="site-page-header" nzTitle="Historique" nzSubtitle=""></nz-page-header>
   </nz-breadcrumb-item>
   <nz-breadcrumb-item>
-    Citoyen ( {{ historyData.firstName + ' ' + historyData.lastName }} )
+    Citoyen ( {{ historyData[0].firstName + ' ' + historyData[0].lastName }} )
   </nz-breadcrumb-item>
   <nz-breadcrumb-item>
     Historique

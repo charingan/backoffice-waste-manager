@@ -31,7 +31,7 @@ export class HistoryComponent implements OnInit{
 
   async ngOnInit(): Promise<void> {
 
-    this.userId = this.route.snapshot.paramMap.get('cin');
+    this.userId = this.route.snapshot.paramMap.get('id');
 
     const citizenFilter = {
       id : this.userId,
