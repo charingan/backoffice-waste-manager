@@ -25,6 +25,12 @@
                             
                             <nz-tag nzColor="blue">{{ receipt.pointsRequired }} Points</nz-tag>
                             <nz-tag *ngIf="receipt.dirhams" nzColor="green">{{ receipt.dirhams }} MAD</nz-tag>
+                            <button (click)="editReward(receipt.id , receipt.name , receipt.pointsRequired , receipt.dirhams)" style="margin-left: 1rem;" nz-button nzType="dashed" [nzSize]="'large'">
+                                <span nz-icon nzType="edit"></span>
+                            </button>
+                            <button nzDanger nz-popconfirm nzPopconfirmTitle="Êtes-vous sûr de vouloir supprimer?" (nzOnConfirm)="deleteReward(receipt.id)" style="margin-left: 1rem;" nz-button nzType="dashed" [nzSize]="'large'">
+                                <span nz-icon nzType="close"></span>
+                            </button>
                         </nz-list-item>
                     }
                 </nz-list>
@@ -36,9 +42,9 @@
                 <button (click)="addReceipt()" nz-button nzType="default" [nzSize]="'large'">
                     <span nz-icon nzType="plus"></span>Ajouter un bon d'achat
                 </button>
-                <button style="margin-left: 1rem;" nz-button nzType="primary" [nzSize]="'large'">
+                <!-- <button style="margin-left: 1rem;" nz-button nzType="primary" [nzSize]="'large'">
                     <span nz-icon nzType="edit"></span>Modifier
-                </button>
+                </button> -->
             </ng-template>
 
             <!-- Products Section -->
@@ -47,7 +53,7 @@
                     <div>
                     <span class="flex justify-between items-center">
                         <h3><nz-avatar [nzShape]="'square'" [nzSize]="64" *ngIf="category.image" [nzSrc]="'logos/produit-' + $index + '.png'"></nz-avatar><span class="reward-name">{{ category.name }}</span> </h3>
-                        <button style="color: rgb(187, 185, 185);" (click)="addReceipt()" nz-button nzType="text" [nzSize]="'large'">
+                        <button style="color: rgb(187, 185, 185);" (click)="showInnerProductModal(category)" nz-button nzType="text" [nzSize]="'large'">
                             <span nz-icon nzType="plus"></span>Ajouter un {{ category.name | lowercase }}
                         </button>
                     </span>
@@ -68,6 +74,12 @@
                                 
                                 <nz-tag nzColor="blue">{{ service.pointsRequired }} Points</nz-tag>
                                 <nz-tag *ngIf="service.dirhams" nzColor="green">{{ service.dirhams }} MAD</nz-tag>
+                                <button (click)="editReward(service.id , service.name , service.pointsRequired , service.dirhams)" style="margin-left: 1rem;" nz-button nzType="dashed" [nzSize]="'large'">
+                                    <span nz-icon nzType="edit"></span>
+                                </button>
+                                <button nzDanger nz-popconfirm nzPopconfirmTitle="Êtes-vous sûr de vouloir supprimer?" (nzOnConfirm)="deleteReward(service.id)" style="margin-left: 1rem;" nz-button nzType="dashed" [nzSize]="'large'">
+                                    <span nz-icon nzType="close"></span>
+                                </button>
                             </nz-list-item>
                         }
                     </nz-list>
@@ -75,12 +87,12 @@
                 }
             </nz-card>
             <ng-template #extraTemplateProduct>
-                <button nz-button nzType="default" [nzSize]="'large'">
+                <button (click)="addProduct()" nz-button nzType="default" [nzSize]="'large'">
                     <span nz-icon nzType="plus"></span>Ajouter un produit
                 </button>
-                <button style="margin-left: 1rem;" nz-button nzType="primary" [nzSize]="'large'">
+                <!-- <button style="margin-left: 1rem;" nz-button nzType="primary" [nzSize]="'large'">
                     <span nz-icon nzType="edit"></span>Modifier
-                </button>
+                </button> -->
             </ng-template>
 
             <!-- Service Access Section -->
@@ -100,17 +112,23 @@
                                 </nz-list-item-meta-description>
                             </nz-list-item-meta>
                             <nz-tag nzColor="blue" style="min-width: 100px;text-align: center;">{{ service.pointsRequired }} Points</nz-tag>
+                            <button (click)="editReward(service.id , service.name , service.pointsRequired , service.dirhams)" style="margin-left: 1rem;" nz-button nzType="dashed" [nzSize]="'large'">
+                                <span nz-icon nzType="edit"></span>
+                            </button>
+                            <button nzDanger nz-popconfirm nzPopconfirmTitle="Êtes-vous sûr de vouloir supprimer?" (nzOnConfirm)="deleteReward(service.id)" style="margin-left: 1rem;" nz-button nzType="dashed" [nzSize]="'large'">
+                                <span nz-icon nzType="close"></span>
+                            </button>
                         </nz-list-item>
                     }
                 </nz-list>
             </nz-card>
             <ng-template #extraTemplateService>
-                <button nz-button nzType="default" [nzSize]="'large'">
+                <button (click)="addService()" nz-button nzType="default" [nzSize]="'large'">
                     <span nz-icon nzType="plus"></span>Ajouter un service
                 </button>
-                <button style="margin-left: 1rem;" nz-button nzType="primary" [nzSize]="'large'">
+                <!-- <button style="margin-left: 1rem;" nz-button nzType="primary" [nzSize]="'large'">
                     <span nz-icon nzType="edit"></span>Modifier
-                </button>
+                </button> -->
             </ng-template>
         </div>
 
@@ -119,3 +137,269 @@
             </nz-spin>
         </div>
 </div>
+
+
+
+<nz-modal
+      nzDraggable
+      nzWidth="700px"
+      nzCentered
+      [(nzVisible)]="isReceiptModalVisible"
+      nzTitle="Nouveau bon d'achat"
+      (nzOnCancel)="handleCancel()"
+      (nzOnOk)="handleNewReceipt()"
+      [nzOkText]="'Ajouter'"
+    >
+      <ng-container *nzModalContent>
+        <form [formGroup]="receiptForm" form nz-form>
+            <nz-form-item nzLayout="vertical">
+                <nz-form-label [nzSpan]="7">Produit</nz-form-label>
+                <nz-form-control [nzSpan]="24" nzErrorTip="Veuillez saisir le nom du nouveau bon d'achat">
+                  <input formControlName="name" nz-input placeholder="Entrez le nom du nouveau bon d'achat" />
+                </nz-form-control>
+            </nz-form-item>
+
+            <nz-form-item nzLayout="vertical">
+                <nz-form-label [nzSpan]="7" >Valeur (DH)</nz-form-label>
+                <nz-form-control [nzSpan]="24" nzErrorTip="Veuillez saisir la valeur du nouveau bon d'achat">
+                <nz-input-number nzMin="1" formControlName="value" nz-input placeholder="Entrez la valeur du nouveau bon d'achat" />
+                </nz-form-control>
+            </nz-form-item>
+
+            <nz-form-item nzLayout="vertical">
+                <nz-form-label [nzSpan]="7">Points</nz-form-label>
+                <nz-form-control [nzSpan]="24" nzErrorTip="Veuillez saisir les points du nouveau bon d'achat">
+                <nz-input-number nzMin="1" formControlName="quantity" nz-input placeholder="Entrez les points du nouveau bon d'achat" />
+                </nz-form-control>
+            </nz-form-item>
+
+            <nz-form-item nzLayout="vertical">
+                <nz-form-label [nzSpan]="7">Description</nz-form-label>
+                <nz-form-control [nzSpan]="24" nzErrorTip="Veuillez saisir la description du nouveau bon d'achat">
+                    <textarea formControlName="description" nz-input placeholder="Entrez la description du nouveau bon d'achat" [nzAutosize]="{ minRows: 2, maxRows: 6 }"></textarea>
+                </nz-form-control>
+            </nz-form-item>
+        </form>
+      </ng-container>
+</nz-modal>
+
+<!-- product modal -->
+<nz-modal
+      nzDraggable
+      nzWidth="700px"
+      nzCentered
+      [(nzVisible)]="isProductModalVisible"
+      nzTitle="Nouveau produit"
+      (nzOnCancel)="handleCancel()"
+      (nzOnOk)="handleNewProduct()"
+      [nzOkText]="'Ajouter'"
+    >
+      <ng-container *nzModalContent>
+        <form [formGroup]="productForm" form nz-form>
+            <nz-form-item nzLayout="vertical">
+                <nz-form-label [nzSpan]="7">Produit</nz-form-label>
+                <nz-form-control [nzSpan]="24" nzErrorTip="Veuillez saisir le nom du nouveau produit">
+                  <input formControlName="name" nz-input placeholder="Entrez le nom du nouveau produit" />
+                </nz-form-control>
+            </nz-form-item>
+
+            <nz-form-item nzLayout="vertical">
+                <nz-form-label [nzSpan]="7" >Valeur (DH)</nz-form-label>
+                <nz-form-control [nzSpan]="24" nzErrorTip="Veuillez saisir la valeur du nouveau produit">
+                <nz-input-number nzMin="1" formControlName="value" nz-input placeholder="Entrez la valeur du nouveau produit" />
+                </nz-form-control>
+            </nz-form-item>
+
+            <nz-form-item nzLayout="vertical">
+                <nz-form-label [nzSpan]="7">Points</nz-form-label>
+                <nz-form-control [nzSpan]="24" nzErrorTip="Veuillez saisir les points du nouveau produit">
+                <nz-input-number nzMin="1" formControlName="quantity" nz-input placeholder="Entrez les points du nouveau produit" />
+                </nz-form-control>
+            </nz-form-item>
+
+            <nz-form-item nzLayout="vertical">
+                <nz-form-label [nzSpan]="7">Description</nz-form-label>
+                <nz-form-control [nzSpan]="24" nzErrorTip="Veuillez saisir la description du nouveau produit">
+                    <textarea formControlName="description" nz-input placeholder="Entrez la description du nouveau produit" [nzAutosize]="{ minRows: 2, maxRows: 6 }"></textarea>
+                </nz-form-control>
+            </nz-form-item>
+        </form>
+      </ng-container>
+</nz-modal>
+
+<!-- inner product modal -->
+ <nz-modal
+      nzDraggable
+      nzWidth="700px"
+      nzCentered
+      [(nzVisible)]="isEditModalVisible"
+      nzTitle="Nouveau produit"
+      (nzOnCancel)="handleCancel()"
+      (nzOnOk)="handleNewInnerProduct()"
+      [nzOkText]="'Ajouter'"
+    >
+      <ng-container *nzModalContent>
+        <form [formGroup]="productForm" form nz-form>
+            <nz-form-item nzLayout="vertical">
+                <nz-form-label [nzSpan]="7">Produit</nz-form-label>
+                <nz-form-control [nzSpan]="24" nzErrorTip="Veuillez saisir le nom du nouveau produit">
+                  <input formControlName="name" nz-input placeholder="Entrez le nom du nouveau produit" />
+                </nz-form-control>
+            </nz-form-item>
+
+            <nz-form-item nzLayout="vertical">
+                <nz-form-label [nzSpan]="7" >Valeur (DH)</nz-form-label>
+                <nz-form-control [nzSpan]="24" nzErrorTip="Veuillez saisir la valeur du nouveau produit">
+                <nz-input-number nzMin="1" formControlName="value" nz-input placeholder="Entrez la valeur du nouveau produit" />
+                </nz-form-control>
+            </nz-form-item>
+
+            <nz-form-item nzLayout="vertical">
+                <nz-form-label [nzSpan]="7">Points</nz-form-label>
+                <nz-form-control [nzSpan]="24" nzErrorTip="Veuillez saisir les points du nouveau produit">
+                <nz-input-number nzMin="1" formControlName="quantity" nz-input placeholder="Entrez les points du nouveau produit" />
+                </nz-form-control>
+            </nz-form-item>
+
+            <nz-form-item nzLayout="vertical">
+                <nz-form-label [nzSpan]="7">Description</nz-form-label>
+                <nz-form-control [nzSpan]="24" nzErrorTip="Veuillez saisir la description du nouveau produit">
+                    <textarea formControlName="description" nz-input placeholder="Entrez la description du nouveau produit" [nzAutosize]="{ minRows: 2, maxRows: 6 }"></textarea>
+                </nz-form-control>
+            </nz-form-item>
+        </form>
+      </ng-container>
+</nz-modal>
+
+<!-- service modal -->
+<nz-modal
+      nzDraggable
+      nzWidth="700px"
+      nzCentered
+      [(nzVisible)]="isServiceModalVisible"
+      nzTitle="Nouveau service"
+      (nzOnCancel)="handleCancel()"
+      (nzOnOk)="handleNewService()"
+      [nzOkText]="'Ajouter'"
+    >
+      <ng-container *nzModalContent>
+        <form [formGroup]="serviceForm" form nz-form>
+            <nz-form-item nzLayout="vertical">
+                <nz-form-label [nzSpan]="7">Produit</nz-form-label>
+                <nz-form-control [nzSpan]="24" nzErrorTip="Veuillez saisir le nom du nouveau produit">
+                  <input formControlName="name" nz-input placeholder="Entrez le nom du nouveau produit" />
+                </nz-form-control>
+            </nz-form-item>
+
+            <nz-form-item nzLayout="vertical">
+                <nz-form-label [nzSpan]="7" >Valeur (DH)</nz-form-label>
+                <nz-form-control [nzSpan]="24" nzErrorTip="Veuillez saisir la valeur du nouveau produit">
+                <nz-input-number nzMin="1" formControlName="value" nz-input placeholder="Entrez la valeur du nouveau produit" />
+                </nz-form-control>
+            </nz-form-item>
+
+            <nz-form-item nzLayout="vertical">
+                <nz-form-label [nzSpan]="7">Points</nz-form-label>
+                <nz-form-control [nzSpan]="24" nzErrorTip="Veuillez saisir les points du nouveau produit">
+                <nz-input-number nzMin="1" formControlName="quantity" nz-input placeholder="Entrez les points du nouveau produit" />
+                </nz-form-control>
+            </nz-form-item>
+
+            <nz-form-item nzLayout="vertical">
+                <nz-form-label [nzSpan]="7">Description</nz-form-label>
+                <nz-form-control [nzSpan]="24" nzErrorTip="Veuillez saisir la description du nouveau produit">
+                    <textarea formControlName="description" nz-input placeholder="Entrez la description du nouveau produit" [nzAutosize]="{ minRows: 2, maxRows: 6 }"></textarea>
+                </nz-form-control>
+            </nz-form-item>
+        </form>
+      </ng-container>
+</nz-modal>
+
+<!-- edit modal -->
+<nz-modal
+      nzDraggable
+      nzWidth="700px"
+      nzCentered
+      [(nzVisible)]="isEditModalVisible"
+      nzTitle="Modification"
+      (nzOnCancel)="handleCancel()"
+      (nzOnOk)="handleEdit()"
+      [nzOkText]="'Modifier'"
+    >
+      <ng-container *nzModalContent>
+        <form [formGroup]="editForm" form nz-form>
+            <nz-form-item nzLayout="vertical">
+                <nz-form-label [nzSpan]="7">Produit</nz-form-label>
+                <nz-form-control [nzSpan]="24" nzErrorTip="Veuillez saisir le nom">
+                  <input formControlName="name" nz-input placeholder="Entrez le nom" />
+                </nz-form-control>
+            </nz-form-item>
+
+            <nz-form-item nzLayout="vertical">
+                <nz-form-label [nzSpan]="7" >Valeur (DH)</nz-form-label>
+                <nz-form-control [nzSpan]="24" nzErrorTip="Veuillez saisir la valeur">
+                <nz-input-number nzMin="1" formControlName="value" nz-input placeholder="Entrez la valeur" />
+                </nz-form-control>
+            </nz-form-item>
+
+            <nz-form-item nzLayout="vertical">
+                <nz-form-label [nzSpan]="7">Points</nz-form-label>
+                <nz-form-control [nzSpan]="24" nzErrorTip="Veuillez saisir les points">
+                <nz-input-number nzMin="1" formControlName="quantity" nz-input placeholder="Entrez les points" />
+                </nz-form-control>
+            </nz-form-item>
+
+            <nz-form-item nzLayout="vertical">
+                <nz-form-label [nzSpan]="7">Description</nz-form-label>
+                <nz-form-control [nzSpan]="24" nzErrorTip="Veuillez saisir la description">
+                    <textarea formControlName="description" nz-input placeholder="Entrez la description" [nzAutosize]="{ minRows: 2, maxRows: 6 }"></textarea>
+                </nz-form-control>
+            </nz-form-item>
+        </form>
+      </ng-container>
+</nz-modal>
+
+
+
+<nz-modal
+      nzDraggable
+      nzWidth="700px"
+      nzCentered
+      [(nzVisible)]="isInnerProductModalVisible"
+      nzTitle="Nouveau produit"
+      (nzOnCancel)="handleCancel()"
+      (nzOnOk)="handleNewInnerProduct()"
+      [nzOkText]="'Créer'"
+    >
+      <ng-container *nzModalContent>
+        <form [formGroup]="innerProductForm" form nz-form>
+            <nz-form-item nzLayout="vertical">
+                <nz-form-label [nzSpan]="7">Produit</nz-form-label>
+                <nz-form-control [nzSpan]="24" nzErrorTip="Veuillez saisir le nom du nouveau produit">
+                  <input formControlName="name" nz-input placeholder="Entrez le nom du nouveau produit" />
+                </nz-form-control>
+            </nz-form-item>
+
+            <nz-form-item nzLayout="vertical">
+                <nz-form-label [nzSpan]="7" >Valeur (DH)</nz-form-label>
+                <nz-form-control [nzSpan]="24" nzErrorTip="Veuillez saisir la valeur du nouveau produit">
+                <nz-input-number nzMin="1" formControlName="value" nz-input placeholder="Entrez la valeur du nouveau produit" />
+                </nz-form-control>
+            </nz-form-item>
+
+            <nz-form-item nzLayout="vertical">
+                <nz-form-label [nzSpan]="7">Points</nz-form-label>
+                <nz-form-control [nzSpan]="24" nzErrorTip="Veuillez saisir les points du nouveau produit">
+                <nz-input-number nzMin="1" formControlName="quantity" nz-input placeholder="Entrez les points du nouveau produit" />
+                </nz-form-control>
+            </nz-form-item>
+
+            <nz-form-item nzLayout="vertical">
+                <nz-form-label [nzSpan]="7">Description</nz-form-label>
+                <nz-form-control [nzSpan]="24" nzErrorTip="Veuillez saisir la description du nouveau produit">
+                    <textarea formControlName="description" nz-input placeholder="Entrez la description du nouveau produit" [nzAutosize]="{ minRows: 2, maxRows: 6 }"></textarea>
+                </nz-form-control>
+            </nz-form-item>
+        </form>
+      </ng-container>
+</nz-modal>
