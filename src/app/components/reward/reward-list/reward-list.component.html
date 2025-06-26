@@ -197,7 +197,14 @@
       <ng-container *nzModalContent>
         <form [formGroup]="productForm" form nz-form>
             <nz-form-item nzLayout="vertical">
-                <nz-form-label [nzSpan]="7">Produit</nz-form-label>
+                <nz-form-label [nzSpan]="7">Nom du categorie</nz-form-label>
+                <nz-form-control [nzSpan]="24" nzErrorTip="Veuillez saisir le nom du nouveau categorie">
+                  <input formControlName="productCategoryName" nz-input placeholder="Entrez le nom du nouveau categorie" />
+                </nz-form-control>
+            </nz-form-item>
+
+            <nz-form-item nzLayout="vertical">
+                <nz-form-label [nzSpan]="7">Nom du produit</nz-form-label>
                 <nz-form-control [nzSpan]="24" nzErrorTip="Veuillez saisir le nom du nouveau produit">
                   <input formControlName="name" nz-input placeholder="Entrez le nom du nouveau produit" />
                 </nz-form-control>

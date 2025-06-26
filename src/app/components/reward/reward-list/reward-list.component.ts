@@ -48,6 +48,7 @@ export class RewardListComponent implements OnInit {
     })
 
     this.productForm = this.fb.group({
+      productCategoryName : [null , [Validators.required]],
       name : [null , [Validators.required]],
       description : [null , [Validators.required]],
       quantity : [null , [Validators.required]],
@@ -169,7 +170,7 @@ export class RewardListComponent implements OnInit {
     }
     if(this.productForm.valid)
     {
-      this.rewardService.addProductCategory({createProductCategoryRequest : this.productForm.controls['name'].value}).subscribe({
+      this.rewardService.addProductCategory({createProductCategoryRequest : this.productForm.controls['productCategoryName'].value}).subscribe({
         next : (response) => {
           console.log("Response : ",response);
           receiptData.productCategoryId = response
