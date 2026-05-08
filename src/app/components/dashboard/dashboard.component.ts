@@ -64,29 +64,23 @@ export class DashboardComponent
 
   async ngOnInit(): Promise<void>
   {
-    const filterData = {
-      agentType : null,
-      fullName : null,
-      identityCard : null,
-      phoneNumber : null
-    }
-    console.log(this.filterData);
-    
-    this.getTotalTrashWeightByType = await firstValueFrom(
-        this.transactionService.getTransactionsWithTrashTypeCategoryWithWeight(this.filterData)
-    );
+      this.getTotalTrashWeightByType = [
+        { categoryName: "Plastique", totalWeight: 120 },
+        { categoryName: "Métal", totalWeight: 75 },
+        { categoryName: "Verre", totalWeight: 50 },
+        { categoryName: "Papier", totalWeight: 90 }
+      ];
 
-    this.deposits = await firstValueFrom(
-      this.transactionService.getCountOfDeposits(this.filterData)
-    );
+      this.deposits = 250; // nombre total de dépôts
 
-    this.agents = await firstValueFrom(
-      this.agentService.getAgents(filterData).pipe(
-        map(data => data.filter(agent => agent.agentType === 'kiosk'))
-      )
-    )
+      this.agents = [
+        { id: 1, fullName: "Hamza Boughrara", identityCard: "AB12345", phoneNumber: "0612345678", agentType: "kiosk" },
+        { id: 2, fullName: "Agent Kiosk 2", identityCard: "BC23456", phoneNumber: "0623456789", agentType: "kiosk" },
+        { id: 3, fullName: "Agent Backoffice", identityCard: "CD34567", phoneNumber: "0634567890", agentType: "backoffice" }
+      ];
 
-    this.setupTotalTrashWeightByTypeColumnChart();
+      // Call chart setup with fake data
+      this.setupTotalTrashWeightByTypeColumnChart();
   }
 
   cancel()
@@ -110,6 +104,7 @@ export class DashboardComponent
       startDate : this.formatDate(this.date[0]),
       endDate : this.formatDate(this.date[1]),
     }
+    return
     this.transactionService.getCountOfDeposits(this.filterData).subscribe({
       next : (response) => {
         console.log(response);

@@ -13,7 +13,52 @@ import { NotificationService } from '../../../services/notification.service';
 })
 export class CategoryListComponent implements OnInit{
 
-  listOfCategories =  signal<any[]>([])
+  listOfCategories =  [
+  {
+    id: 1,
+    name: "Métaux",
+    trashTypes: [
+      { id: 1, name: "Fer" },
+      { id: 2, name: "Aluminium" },
+      { id: 3, name: "Cuivre" }
+    ]
+  },
+  {
+    id: 2,
+    name: "Plastiques",
+    trashTypes: [
+      { id: 4, name: "PET" },
+      { id: 5, name: "PVC" },
+      { id: 6, name: "Polyéthylène" }
+    ]
+  },
+  {
+    id: 3,
+    name: "Verre",
+    trashTypes: [
+      { id: 7, name: "Bouteilles" },
+      { id: 8, name: "Vitre" }
+    ]
+  },
+  {
+    id: 4,
+    name: "Papier / Carton",
+    trashTypes: [
+      { id: 9, name: "Journaux" },
+      { id: 10, name: "Cartons" },
+      { id: 11, name: "Magazines" }
+    ]
+  },
+  {
+    id: 5,
+    name: "Déchets électroniques",
+    trashTypes: [
+      { id: 12, name: "Batteries" },
+      { id: 13, name: "Téléphones" },
+      { id: 14, name: "Ordinateurs" }
+    ]
+  }
+];
   nameCategory:any
   colors = ['magenta', 'red', 'volcano', 'orange', 'gold', 'lime', 'green', 'cyan', 'blue', 'geekblue', 'purple']
 
@@ -35,6 +80,7 @@ export class CategoryListComponent implements OnInit{
 
 
   ngOnInit(): void {
+    return
     this.getCategoriesList()
   }
 
@@ -42,7 +88,7 @@ export class CategoryListComponent implements OnInit{
   {
     this.categoryService.getCategories().subscribe({
       next: (response) => {
-        this.listOfCategories.set(response)
+        // this.listOfCategories.set(response)
       },
       error: (error) => {
         console.log("Error :",error);
@@ -84,7 +130,7 @@ export class CategoryListComponent implements OnInit{
 
       this.categoryService.postCategory(nameCategory).subscribe({
         next: (response) => {
-          this.listOfCategories.update(categories => [...categories, nameCategory]);
+          // this.listOfCategories.update(categories => [...categories, nameCategory]);
           this.isVisible = false;
           this.getCategoriesList()
         },

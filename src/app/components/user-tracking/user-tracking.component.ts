@@ -27,7 +27,74 @@ export class UserTrackingComponent {
   displayData : any
   allData : any
   total = 0;
-  listOfData: any[] = [];
+  listOfData = [
+  {
+    id: 1,
+    cin: 'AB123456',
+    firstName: 'Mohamed',
+    lastName: 'El Amrani',
+    accountType: 'Standard',
+    status: 'Actif',
+    phoneNumber: '0612345678',
+    depositCount: 12,
+    totalPointsGathered: 120,
+    totalPointsUsed: 40,
+    pointsRemaining: 80
+  },
+  {
+    id: 2,
+    cin: 'CD234567',
+    firstName: 'Sara',
+    lastName: 'Benali',
+    accountType: 'Standard',
+    status: 'Actif',
+    phoneNumber: '0623456789',
+    depositCount: 8,
+    totalPointsGathered: 75,
+    totalPointsUsed: 20,
+    pointsRemaining: 55
+  },
+  {
+    id: 3,
+    cin: 'EF345678',
+    firstName: 'Youssef',
+    lastName: 'Najib',
+    accountType: 'Premium',
+    status: 'Actif',
+    phoneNumber: '0634567890',
+    depositCount: 15,
+    totalPointsGathered: 200,
+    totalPointsUsed: 60,
+    pointsRemaining: 140
+  },
+  {
+    id: 4,
+    cin: 'GH456789',
+    firstName: 'Leila',
+    lastName: 'Amouri',
+    accountType: 'Standard',
+    status: 'Actif',
+    phoneNumber: '0645678901',
+    depositCount: 5,
+    totalPointsGathered: 50,
+    totalPointsUsed: 10,
+    pointsRemaining: 40
+  },
+  {
+    id: 5,
+    cin: 'IJ567890',
+    firstName: 'Anas',
+    lastName: 'Kabbaj',
+    accountType: 'Premium',
+    status: 'Actif',
+    phoneNumber: '0656789012',
+    depositCount: 20,
+    totalPointsGathered: 300,
+    totalPointsUsed: 100,
+    pointsRemaining: 200
+  }
+];
+
 
   citizenFilter : IFilter = {
     id : null,
@@ -56,8 +123,11 @@ export class UserTrackingComponent {
     });
   }
 
+  
+
   async ngOnInit(): Promise<void>
   {
+    return
     this.citizenService.getCitizens(this.citizenFilter).subscribe({
       next : (response) => {
         this.listOfData = response

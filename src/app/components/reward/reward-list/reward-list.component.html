@@ -2,7 +2,7 @@
         <nz-page-header class="site-page-header" (nzBack)="cancel()" nzBackIcon nzTitle="Liste des récompenses" nzSubtitle="">
         </nz-page-header>
 
-        <div class="reward-container" *ngIf="isFetched">
+        <div class="reward-container" *ngIf="true">
             <h1>Récompenses</h1>
 
             <!-- Bon d'Achat Section -->
@@ -132,7 +132,7 @@
             </ng-template>
         </div>
 
-        <div *ngIf="!isFetched">
+        <div *ngIf="false">
             <nz-spin nzTip="Chargement des récompenses..." style="height: 80vh;">
             </nz-spin>
         </div>

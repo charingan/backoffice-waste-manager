@@ -35,7 +35,16 @@ export class KioskListComponent {
   private notificationService = inject(NotificationService)
   private fb = inject(FormBuilder)
 
-  listOfKiosks =  signal<IKioskData[]>([])   
+  listOfKiosks =  [
+  { id: 1, kioskNumber: 'K001', location: 'Avenue Mohammed V, Berkane', isAssigned: true, agentName: 'Ahmed Benali' },
+  { id: 2, kioskNumber: 'K002', location: 'Rue Al Qods, Berkane', isAssigned: false, agentName: null },
+  { id: 3, kioskNumber: 'K003', location: 'Place de la Gare, Berkane', isAssigned: true, agentName: 'Sara El Mansouri' },
+  { id: 4, kioskNumber: 'K004', location: 'Boulevard Hassan II, Berkane', isAssigned: false, agentName: null },
+  { id: 5, kioskNumber: 'K005', location: 'Quartier Al Amal, Berkane', isAssigned: true, agentName: 'Mohamed HAMDAOUI' },
+  { id: 6, kioskNumber: 'K006', location: 'Zone Industrielle, Berkane', isAssigned: false, agentName: null },
+  { id: 7, kioskNumber: 'K007', location: 'Centre Commercial, Berkane', isAssigned: true, agentName: 'Fatima Zahra' },
+  { id: 8, kioskNumber: 'K008', location: 'Rue de la Liberté, Berkane', isAssigned: false, agentName: null }
+]; 
   kioskForm!:FormGroup
   assignedAgent:any
   agentsList:any[] = []
@@ -64,10 +73,10 @@ export class KioskListComponent {
     this.kioskService.getKiosks().subscribe({
       next: (response) => {
         console.log(response);
-        this.listOfKiosks.set(response)
+        // this.listOfKiosks.set(response)
         this.allData = response
         this.updateEditCache()
-        console.log("kiosk signal : ",Object.values(this.listOfKiosks()));
+        // console.log("kiosk signal : ",Object.values(this.listOfKiosks()));
         
       },
       error: (error) => {
@@ -157,7 +166,7 @@ export class KioskListComponent {
             location : this.kioskForm.controls['location'].value
           }
           console.log(response);
-          this.listOfKiosks.update(kiosks => [...kiosks, signalKiosk]);
+          // this.listOfKiosks.update(kiosks => [...kiosks, signalKiosk]);
           this.isVisible = false;
           this.updateEditCache()
           this.notificationService.notify(this.notificationService.messages.success, "Kiosk a été ajouter avec success", "Kiosk ajouté!");
@@ -183,12 +192,12 @@ export class KioskListComponent {
   }
 
   updateEditCache(): void {
-    this.listOfKiosks().forEach(item => {
-      this.editCache[item.id] = {
-        edit: false,
-        agent: item.agentId ?? null
-      };
-    });
+    // this.listOfKiosks().forEach(item => {
+    //   this.editCache[item.id] = {
+    //     edit: false,
+    //     agent: item.agentId ?? null
+    //   };
+    // });
   }
 
   assign(agentId)
@@ -229,11 +238,11 @@ export class KioskListComponent {
     this.kioskService.assignKioskToAgent(data).subscribe({
       next : (response) => {
         console.log(response);
-        this.listOfKiosks.update(kiosks =>
-          kiosks.map(kiosk =>
-            kiosk.id === kioskId ? { ...kiosk, isAssigned: true , agentId : this.editCache[kioskId].agent , agentName : agentName} : kiosk
-          )
-        );
+        // this.listOfKiosks.update(kiosks =>
+        //   kiosks.map(kiosk =>
+        //     kiosk.id === kioskId ? { ...kiosk, isAssigned: true , agentId : this.editCache[kioskId].agent , agentName : agentName} : kiosk
+        //   )
+        // );
         this.notificationService.notify(this.notificationService.messages.success, "Kiosk a été affecté avec success", "Kiosk affecté!");
         this.editCache[kioskId].edit = false
         this.getKiosks()

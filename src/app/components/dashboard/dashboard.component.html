@@ -19,7 +19,7 @@
             <button nz-button nzType="primary" (click)="search()"><span nz-icon [nzType]="'search'"></span> Recherché</button>
         </div>
 
-        @if (deposits != null) {
+        @if (true) {
             <div class="row my-4">
                 <div class="cont">
                     <div class="mini-cont">
@@ -39,13 +39,13 @@
                         <nz-row>
                             <nz-card>
                                 <nz-col>
-                                    <nz-statistic [nzValue]="(deposits | number: '1.0-2')!" nzTitle="Total des dépôts" [nzPrefix]="prefixTpl"></nz-statistic>
+                                    <nz-statistic nzValue="30" nzTitle="Total des dépôts" [nzPrefix]="prefixTpl"></nz-statistic>
                                     <ng-template #prefixTpl><span nz-icon nzType="rise"></span></ng-template>
                                 </nz-col>
                             </nz-card>
                             <nz-col>
                                 <nz-card>
-                                    <nz-statistic [nzValue]="93" nzTitle="Total d'affectation" [nzSuffix]="suffixTpl"></nz-statistic>
+                                    <nz-statistic [nzValue]="23" nzTitle="Total d'affectation" [nzSuffix]="suffixTpl"></nz-statistic>
                                     <ng-template #suffixTpl><span nz-icon nzType="highlight"></span></ng-template>
                                 </nz-card>
                             </nz-col>

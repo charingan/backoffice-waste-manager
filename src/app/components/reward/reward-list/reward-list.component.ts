@@ -12,9 +12,51 @@ import { Logger } from 'html2canvas/dist/types/core/logger';
 })
 export class RewardListComponent implements OnInit {
 
-  receiptList:any[]=[]
-  productList:any[]=[]
-  serviceList:any[]=[]
+  receiptList:any[]=[
+  { id: 1, name: 'Bon d’achat Carrefour', pointsRequired: 100, dirhams: 50 },
+  { id: 2, name: 'Bon d’achat Marjane', pointsRequired: 200, dirhams: 100 },
+  { id: 3, name: 'Bon d’achat Aswak', pointsRequired: 150, dirhams: 75 },
+  { id: 4, name: 'Bon d’achat Ikea', pointsRequired: 300, dirhams: 150 },
+  { id: 5, name: 'Bon d’achat Decathlon', pointsRequired: 250, dirhams: 125 }
+];
+  productList:any[]=[
+  { 
+    id: 1,
+    name: 'Aliments',
+    image: 'produit-0.png',
+    services: [
+      { id: 101, name: 'Pâtes', pointsRequired: 10, dirhams: 5 },
+      { id: 102, name: 'Riz', pointsRequired: 15, dirhams: 8 },
+      { id: 103, name: 'Huile', pointsRequired: 20, dirhams: 10 }
+    ]
+  },
+  {
+    id: 2,
+    name: 'Boissons',
+    image: 'produit-1.png',
+    services: [
+      { id: 201, name: 'Eau minérale', pointsRequired: 5, dirhams: 2 },
+      { id: 202, name: 'Jus', pointsRequired: 10, dirhams: 5 },
+      { id: 203, name: 'Soda', pointsRequired: 12, dirhams: 6 }
+    ]
+  },
+  {
+    id: 3,
+    name: 'Produits d’entretien',
+    image: 'produit-2.png',
+    services: [
+      { id: 301, name: 'Savon', pointsRequired: 8, dirhams: 4 },
+      { id: 302, name: 'Lessive', pointsRequired: 20, dirhams: 10 }
+    ]
+  }
+];
+  serviceList:any[]=[
+  { id: 1, name: 'Accès à la piscine', pointsRequired: 50 },
+  { id: 2, name: 'Accès au gym', pointsRequired: 100 },
+  { id: 3, name: 'Cours de yoga', pointsRequired: 75 },
+  { id: 4, name: 'Billet cinéma', pointsRequired: 30 },
+  { id: 5, name: 'Billet théâtre', pointsRequired: 40 }
+];
   isFetched:boolean = false
 
   isReceiptModalVisible:boolean = false
@@ -79,6 +121,7 @@ export class RewardListComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    return
     this.getRewards()
   }
 

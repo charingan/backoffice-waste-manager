@@ -12,7 +12,51 @@ import { NotificationService } from '../../../services/notification.service';
 })
 export class TrashTypeListComponent {
   trashTypeForm!:FormGroup
-  listOfTrashTypes = signal<any[]>([])
+  listOfTrashTypes = [
+  {
+    id: 1,
+    name: "Fer",
+    unit: "Kg",
+    prices: [
+      { point: 10, dirhams: 5, effectiveFrom: new Date('2025-01-01') },
+      { point: 8, dirhams: 4, effectiveFrom: new Date('2024-12-01') }
+    ]
+  },
+  {
+    id: 2,
+    name: "Plastique PET",
+    unit: "Kg",
+    prices: [
+      { point: 5, dirhams: 3, effectiveFrom: new Date('2025-02-01') },
+      { point: 4, dirhams: 2.5, effectiveFrom: new Date('2024-12-15') }
+    ]
+  },
+  {
+    id: 3,
+    name: "Verre",
+    unit: "Kg",
+    prices: [
+      { point: 2, dirhams: 1, effectiveFrom: new Date('2025-01-20') }
+    ]
+  },
+  {
+    id: 4,
+    name: "Carton",
+    unit: "Kg",
+    prices: [
+      { point: 3, dirhams: 1.5, effectiveFrom: new Date('2025-03-01') }
+    ]
+  },
+  {
+    id: 5,
+    name: "Batteries",
+    unit: "Kg",
+    prices: [
+      { point: 20, dirhams: 10, effectiveFrom: new Date('2025-01-10') },
+      { point: 18, dirhams: 9, effectiveFrom: new Date('2024-11-01') }
+    ]
+  }
+];
   categories:any[] = []
 
   editCache: { [key: string]: { edit: boolean; points: number | null ; price : number | null} } = {};
@@ -44,7 +88,7 @@ export class TrashTypeListComponent {
 
 
   ngOnInit(): void {
-
+    return
     this.getListTrashTypes()
     this.getListCategories()
 
@@ -56,7 +100,7 @@ export class TrashTypeListComponent {
       next: (response) => {
         console.log(response);
         
-        this.listOfTrashTypes.set(response)
+        // this.listOfTrashTypes.set(response)
         this.allData = response;
         this.updateDisplayData();
         this.updateEditCache();
@@ -156,13 +200,13 @@ export class TrashTypeListComponent {
 
 
   updateEditCache(): void {
-    this.listOfTrashTypes().forEach(item => {
-      this.editCache[item.id] = {
-        edit: false,
-        points: null,
-        price: null
-      };
-    });
+    // this.listOfTrashTypes().forEach(item => {
+    //   this.editCache[item.id] = {
+    //     edit: false,
+    //     points: null,
+    //     price: null
+    //   };
+    // });
   }
 
   savePrice(trashId)

@@ -22,7 +22,24 @@ export class HistoryComponent implements OnInit{
   displayData : any
   allData : any
   total = 0;
-  listOfData: any[] = [];
+  listOfData: any[] = [
+  {
+    deposit: { date: new Date('2025-02-20'), trashType: 'Iron', quantity: 5, unit: 'Kg' },
+    reward: { assignedDate: new Date('2025-02-22'), rewardName: 'Food Voucher', quantity: 1 }
+  },
+  {
+    deposit: { date: new Date('2025-03-05'), trashType: 'Plastic', quantity: 10, unit: 'Kg' },
+    reward: { assignedDate: new Date('2025-03-06'), rewardName: 'Bus Ticket', quantity: 2 }
+  },
+  {
+    deposit: { date: new Date('2025-03-15'), trashType: 'Glass', quantity: 3, unit: 'Kg' },
+    reward: { assignedDate: new Date('2025-03-20'), rewardName: 'Football Match Ticket', quantity: 1 }
+  },
+  {
+    deposit: { date: new Date('2025-04-01'), trashType: 'Aluminium', quantity: 2, unit: 'Kg' },
+    reward: null
+  }
+];
 
 
   private route = inject(ActivatedRoute)
@@ -31,6 +48,7 @@ export class HistoryComponent implements OnInit{
 
   async ngOnInit(): Promise<void> {
 
+    return
     this.userId = this.route.snapshot.paramMap.get('id');
 
     const citizenFilter = {

@@ -4,7 +4,7 @@
     <nz-page-header (nzBack)="cancel()" nzBackIcon class="site-page-header" nzTitle="Historique" nzSubtitle=""></nz-page-header>
   </nz-breadcrumb-item>
   <nz-breadcrumb-item>
-    Citoyen ( {{ historyData[0].firstName + ' ' + historyData[0].lastName }} )
+    Citoyen ( {{ listOfData[0].firstName + ' ' + listOfData[0].lastName }} )
   </nz-breadcrumb-item>
   <nz-breadcrumb-item>
     Historique
@@ -12,7 +12,7 @@
 </nz-breadcrumb>
 
 
-<nz-table style="width: 95%;margin: 0 auto;" #middleTable nzBordered [nzData]="combinedHistory"
+<nz-table style="width: 95%;margin: 0 auto;" #middleTable nzBordered [nzData]="listOfData"
     [nzPageSize]="pageSize"
     [nzPageIndex]="pageIndex"
     [nzShowSizeChanger]="true"
@@ -34,24 +34,26 @@
         </tr>
       </thead>
       <tbody>
-        @for (data of middleTable.data; track $index) {
-          <tr>
-            <td nz-typography><mark>{{ data.deposit?.date | date }}</mark></td>
-            @if (data.deposit?.trashType) {
-              <td><span nz-typography nzType="success">{{ data.deposit?.trashType }}</span> ( <span nz-typography><u>{{ data.deposit?.quantity }} Unité</u></span> - <span nz-typography><u>{{ data.deposit?.unit }} KG</u></span> )</td>
-            }
-            @else {
-              <td></td>
-            }
-            <td nz-typography><mark>{{ data.reward?.assignedDate | date }}</mark></td>
-            @if (data.reward?.rewardName) {
-              <td><span nz-typography nzType="success">{{ data.reward?.rewardName }}</span> ( <span nz-typography><u>{{ data.reward?.quantity }} Unité</u></span> )</td>
-            }
-            @else {
-              <td></td>
-            }
-          </tr>
-        }
+        <tr *ngFor="let data of listOfData">
+          <td nz-typography><mark>{{ data.deposit?.date | date }}</mark></td>
+          <td *ngIf="data.deposit?.trashType; else noDeposit">
+            <span nz-typography nzType="success">{{ data.deposit?.trashType }}</span> 
+            ( <span nz-typography><u>{{ data.deposit?.quantity }} Unité</u></span> - 
+            <span nz-typography><u>{{ data.deposit?.unit }} KG</u></span> )
+          </td>
+          <ng-template #noDeposit>
+            <td></td>
+          </ng-template>
+
+          <td nz-typography><mark>{{ data.reward?.assignedDate | date }}</mark></td>
+          <td *ngIf="data.reward?.rewardName; else noReward">
+            <span nz-typography nzType="success">{{ data.reward?.rewardName }}</span> 
+            ( <span nz-typography><u>{{ data.reward?.quantity }} Unité</u></span> )
+          </td>
+          <ng-template #noReward>
+            <td></td>
+          </ng-template>
+        </tr>
       </tbody>
       <!-- <tfoot nzSummary style="background-color: #fafafa;">
           <tr>

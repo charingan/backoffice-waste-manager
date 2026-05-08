@@ -5,7 +5,7 @@
 
         <nz-divider></nz-divider>
 
-        <nz-table #basicTable [nzData]="listOfKiosks()"
+        <nz-table #basicTable [nzData]="listOfKiosks"
             [nzPageSize]="pageSize"
             [nzPageIndex]="pageIndex"
             [nzShowSizeChanger]="true"
@@ -42,14 +42,14 @@
                     @else {
                       <nz-tag nzColor="red"><span nz-icon nzType="close-square"></span> Non affecté</nz-tag>
                       <nz-divider nzType="vertical"></nz-divider>
-                      @if (editCache[data.id].edit) {
-                        <nz-select style="width: 30%;" (ngModelChange)="removeSelectedAgent(editCache[data.id].agent)" nzShowSearch nzAllowClear nzPlaceHolder="Selectioné l'agent" [(ngModel)]="editCache[data.id].agent">
+                      @if (true) {
+                        <!-- <nz-select style="width: 30%;" (ngModelChange)="removeSelectedAgent(editCache[data.id].agent)" nzShowSearch nzAllowClear nzPlaceHolder="Selectioné l'agent" [(ngModel)]="editCache[data.id].agent">
                           @for (agent of agentsList; track $index) {
                             <nz-option [nzLabel]="agent.fullName" [nzValue]="agent.id"></nz-option>
                           }
                         </nz-select>
                         <button nz-popconfirm nzPopconfirmTitle="Êtes-vous sûr de sauvegarder?" style="margin-right: 1rem;margin-left: 1rem;" nz-button nzType="primary" (nzOnConfirm)="saveAssign(data.id , data.agentName)"><span nz-icon nzType="check"></span>Affecter</button>
-                        <button nz-popconfirm nzPopconfirmTitle="Êtes-vous sûr d'annuler?" nz-button nzType="default" (nzOnConfirm)="cancelAssign(data.id)"><span nz-icon nzType="close"></span>Annuler</button>
+                        <button nz-popconfirm nzPopconfirmTitle="Êtes-vous sûr d'annuler?" nz-button nzType="default" (nzOnConfirm)="cancelAssign(data.id)"><span nz-icon nzType="close"></span>Annuler</button> -->
                       }
                       @else {
                         <button nz-button nzType="link" (click)="assign(data.id)"><span nz-icon nzType="swap"></span> Affecté</button>

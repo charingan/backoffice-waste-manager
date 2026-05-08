@@ -38,7 +38,43 @@ export class AccountListComponent implements OnInit {
   pageSize = 5;
   allData: any[] = [];
   displayData: any[] = [];
-  listOfAgents = signal<IAgent[]>([])
+  listOfAgents = [
+  {
+    id: 1,
+    fullName: "Mohamed Hamdaoui",
+    identityCard: "AB123456",
+    phoneNumber: "0612345678",
+    agentType: "kiosk"
+  },
+  {
+    id: 2,
+    fullName: "Sara Benali",
+    identityCard: "CD234567",
+    phoneNumber: "0623456789",
+    agentType: "kiosk"
+  },
+  {
+    id: 3,
+    fullName: "Youssef Najib",
+    identityCard: "EF345678",
+    phoneNumber: "0634567890",
+    agentType: "backoffice"
+  },
+  {
+    id: 4,
+    fullName: "Leila Amouri",
+    identityCard: "GH456789",
+    phoneNumber: "0645678901",
+    agentType: "backoffice"
+  },
+  {
+    id: 5,
+    fullName: "Anas Kabbaj",
+    identityCard: "IJ567890",
+    phoneNumber: "0656789012",
+    agentType: "kiosk"
+  }
+];
   agentForm : FormGroup;
   agentFilterForm : FormGroup
   modificationAccountForm : FormGroup
@@ -101,6 +137,7 @@ export class AccountListComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    return
     const filterData : IFilterAgent = {
       agentType : null,
       fullName : null,
@@ -109,7 +146,7 @@ export class AccountListComponent implements OnInit {
     }
     this.agentService.getAgents(filterData).subscribe({
       next: (data) => {
-        this.listOfAgents.set(data)
+        // this.listOfAgents.set(data)
         this.allData = data
       },
       error: (error) => {
@@ -121,21 +158,21 @@ export class AccountListComponent implements OnInit {
 
   reset()
   {
-    const filterData : IFilterAgent = {
-      agentType : null,
-      fullName : null,
-      identityCard : null,
-      phoneNumber : null
-    }
-    this.agentService.getAgents(filterData).subscribe({
-      next: (data) => {
-        this.listOfAgents.set(data)
-        this.allData = data
-      },
-      error: (error) => {
-        console.log("Error has occured :",error);
-      }
-    })
+    // const filterData : IFilterAgent = {
+    //   agentType : null,
+    //   fullName : null,
+    //   identityCard : null,
+    //   phoneNumber : null
+    // }
+    // this.agentService.getAgents(filterData).subscribe({
+    //   next: (data) => {
+    //     this.listOfAgents.set(data)
+    //     this.allData = data
+    //   },
+    //   error: (error) => {
+    //     console.log("Error has occured :",error);
+    //   }
+    // })
   }
 
 
@@ -165,7 +202,7 @@ export class AccountListComponent implements OnInit {
     this.agentService.getAgents(filterData).subscribe({
       next : (response) => {
         console.log(response);
-        this.listOfAgents.set(response)
+        // this.listOfAgents.set(response)
         this.hideModal();
       },
       error : (error) => {
@@ -254,7 +291,7 @@ export class AccountListComponent implements OnInit {
           console.log(response);
           console.log(this.agentForm.value);
 
-          this.listOfAgents.update(agents => [...agents, signalAgent]);
+          // this.listOfAgents.update(agents => [...agents, signalAgent]);
           this.isVisible = false;
           this.notification.notify('success' , "L'agent a ete ajouter" , "Creation d'agent")
         },

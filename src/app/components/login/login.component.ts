@@ -49,7 +49,6 @@ export class LoginComponent implements OnInit
         phoneNumber: "+212" + this.phoneNumber.substring(1),
         password: this.password
       }
-
       this.accountService.login(loginRequest).subscribe({
         next: () => {
           this.route.navigate(['/dashboard']).then(() =>
